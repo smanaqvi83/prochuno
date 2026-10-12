@@ -2,7 +2,7 @@
    Google Analytics 4: Admin -> Data streams -> your web stream -> Measurement ID (looks like G-XXXXXXXXXX).
    Microsoft Clarity: clarity.microsoft.com -> your project -> Settings -> Overview -> Project ID (about 10 letters/numbers).
    Leave an ID empty to switch that tool off. Nothing loads on local copies or previews, only on prochuno.com. */
-const PROCHUNO_GA4_ID = '';
+const PROCHUNO_GA4_ID = 'G-L2QNSP9KJ8';
 const PROCHUNO_CLARITY_ID = 'ywgwkyo321';
 
 (function () {
