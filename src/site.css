@@ -278,3 +278,4 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(84px + env(safe-area-inset-
 .tip.r{left:auto;right:0}
 .stwrap.open .tip,.info:focus-visible~.tip{display:block}
 @media (hover:hover){.info:hover~.tip{display:block}}
+.results{scroll-margin-top:90px}
