@@ -254,7 +254,7 @@ def cities_section(p, exclude=None):
         have = [c for c in cs if cities.get(c) and c != exclude]
         if not have: continue
         out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed, {cur_c.get(c,0)} valid</span></a></li>' for c in have) + '</ul></div>')
-    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><div class="prov">{"".join(out)}</div></section>'
+    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
 
 def latest_and_news():
     return ('<section class="block" id="latest" aria-labelledby="latest-h" hidden><div class="head"><h2 id="latest-h">Latest solar news</h2><a href="#news">All news</a></div><ol class="latest" id="latest-list"></ol></section>',
@@ -378,7 +378,7 @@ def city_page(c):
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <h1>Solar installers in {E(c)}</h1>
-  <p class="lede"><strong>{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</strong> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. Check each certificate and validity date, then call or WhatsApp them directly.</p>
+  <p class="lede"><strong>{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</strong> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. <strong>{nv} of {len(rs)}</strong> are marked Valid because the validity date printed on the PPIB list is {fdate(TODAY.isoformat())} or later; the other {len(rs)-nv} are Lapsed, which may only mean a renewal isn’t on the list yet, so ask for the current certificate. Then call or WhatsApp them directly.</p>
   {finder(city=c)}
   <p class="factline"><b>{sum(1 for r in rs if r['status']=='current')}</b> of these have a validity date still ahead. Data checked {fdate(DATA_DATE.isoformat())}.</p>
 </header>
