@@ -275,3 +275,18 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(84px + env(safe-area-inset-
 .stwrap.open .tip,.info:focus-visible~.tip{display:block}
 @media (hover:hover){.info:hover~.tip{display:block}}
 .results{scroll-margin-top:90px}
+
+/* solar size calculator */
+.calc{max-width:680px}
+.calc form{display:grid;gap:14px}
+.calc .row{display:grid;gap:14px}
+@media (min-width:600px){.calc .row{grid-template-columns:1fr 1fr}}
+.calc input,.calc select{width:100%;font:inherit;padding:11px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+.calc .err{margin:0;color:#B3261E;font-weight:600}
+.result{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.result p{margin:0}
+.bigkw{font:800 clamp(1.5rem,4.5vw,2.2rem)/1.15 var(--font);font-stretch:var(--wide);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+button.btn{cursor:pointer}
+.checks{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
+.calc .btn{white-space:normal;text-align:center;line-height:1.25}
