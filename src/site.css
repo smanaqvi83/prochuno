@@ -58,10 +58,6 @@ h2{font:800 1.5rem/1.15 var(--font);font-stretch:var(--wide);letter-spacing:-.01
 .finder .btn{flex:0 0 auto;padding:14px 22px;font-size:1rem}
 .factline{margin:0;font-size:.92rem;color:#AFC0D8;max-width:72ch}
 .factline b{color:#fff;font-weight:600}
-.cats{display:flex;flex-wrap:wrap;gap:8px}
-.cats span{font:500 .88rem/1 var(--font);padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#C6D2E4}
-.cats span.on{background:var(--sun);border-color:var(--sun);color:var(--sun-ink);font-weight:600}
-.cats small{font-size:.78rem;opacity:.8;margin-left:4px}
 
 /* Sections */
 section.block{padding-block:48px 0}
