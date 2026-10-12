@@ -164,7 +164,6 @@ def rail(city=None):
 <div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p></div>
 <div class="field"><label for="minrating">Rating</label><select id="minrating" disabled><option value="0">Any rating (no reviews yet)</option><option value="4">4★ and up</option><option value="4.5">4.5★ and up</option></select></div>
-<div class="field"><span class="lbl" id="cat-l">Category</span><div class="seg" role="group" aria-labelledby="cat-l"><button type="button" aria-pressed="true">Solar</button><button type="button" disabled title="Coming soon">CCTV</button><button type="button" disabled title="Coming soon">Batteries &amp; UPS</button><button type="button" disabled title="Coming soon">Inverters</button></div><p class="hint">CCTV, batteries and inverters are coming soon.</p></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 </aside>'''
 
@@ -351,7 +350,6 @@ def home_body(p=''):
   <p class="lede">Compare <strong>{N} solar installers in {len(cities)} cities</strong> for homes, shops, farms and factories. Every listing shows its PPIB certificate, validity date and the page of the list it came from.</p>
   {finder()}
   <p class="factline"><b>{NCUR}</b> listings have a validity date still ahead, and <b>{NHIST}</b> have lapsed and may have renewed. Data checked {fdate(DATA_DATE.isoformat())}; confirm certification with the installer before you book.</p>
-  <div class="cats"><span class="on">Solar</span><span>CCTV and security <small>soon</small></span><span>Batteries and UPS <small>soon</small></span><span>Inverters <small>soon</small></span></div>
 </header>
 <main>
 {latest}
