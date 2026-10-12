@@ -1,0 +1,31 @@
+
+<script>
+(function(){
+  const box=document.getElementById('hlp'), launch=document.getElementById('hlp-launch'); if(!box) return;
+  const qs=[...box.querySelectorAll('.hlp-q')], done=box.querySelector('.hlp-done'), steps=[...box.querySelectorAll('.hlp-steps i')], back=document.getElementById('hlp-back');
+  const LBL={need:'Need',city:'City',size:'System size',when:'Timeline'}; let ans={}, i=0;
+  const preset=box.dataset.city;
+  function show(){ qs.forEach((q,n)=>q.hidden=n!==i); done.hidden=i<qs.length; steps.forEach((s,n)=>s.classList.toggle('on',n<Math.min(i+1,qs.length)&&i<qs.length||i>=qs.length)); back.hidden=i===0||i>=qs.length;
+    if(i>=qs.length) finish(); else { const b=qs[i].querySelector('button'); b&&b.focus({preventScroll:true}); } }
+  function next(){ i++; while(i<qs.length && ans[qs[i].dataset.k]) i++; show(); }
+  function finish(){
+    box.querySelector('.hlp-sum').innerHTML=Object.keys(LBL).map(k=>`<div><dt>${LBL[k]}</dt><dd>${ans[k]||'—'}</dd></div>`).join('');
+    const msg=`Assalam o Alaikum ProChuno, I need help finding a solar installer.\nNeed: ${ans.need}\nCity: ${ans.city}\nSystem size: ${ans.size}\nTimeline: ${ans.when}`;
+    document.getElementById('hlp-wa').href='https://wa.me/'+'923457693106'+'?text='+encodeURIComponent(msg);
+    const br=document.getElementById('hlp-browse'), slug=ans.city&&ans.city!=='Other city'?'solar-installers-'+ans.city.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'';
+    br.href=box.dataset.base+(slug?slug+'.html':'index.html#installers'); br.textContent=slug?`Or browse ${ans.city} installers`:'Or browse all installers';
+    if(window.gtag) gtag('event','helper_complete',{need:ans.need,city:ans.city,size:ans.size,timeline:ans.when});
+  }
+  qs.forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(!b) return; ans[q.dataset.k]=b.dataset.v; next();}));
+  back.addEventListener('click',()=>{ i--; while(i>0 && preset && qs[i].dataset.k==='city') i--; delete ans[qs[i].dataset.k]; show(); });
+  function reset(){ ans={}; if(preset) ans.city=preset; i=0; show(); }
+  document.getElementById('hlp-reset').addEventListener('click',reset);
+  function open(o){ box.hidden=!o; launch.hidden=o; launch.setAttribute('aria-expanded',String(o)); if(o){ if(!Object.keys(ans).length||i===0) reset(); } else launch.focus(); }
+  launch.addEventListener('click',()=>open(true));
+  document.getElementById('hlp-x').addEventListener('click',()=>open(false));
+  box.addEventListener('keydown',e=>{ if(e.key==='Escape') open(false); });
+  document.getElementById('hlp-wa').addEventListener('click',()=>{ if(window.gtag) gtag('event','helper_whatsapp',{city:ans.city}); });
+  const bar=document.getElementById('cmpbar');
+  if(bar) new MutationObserver(()=>document.body.classList.toggle('cmp-on',!bar.hidden)).observe(bar,{attributes:true});
+})();
+</script>

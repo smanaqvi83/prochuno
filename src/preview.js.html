@@ -1,0 +1,9 @@
+
+<div class="pv-toast" id="pv-toast" role="status" hidden>Company and city pages open on the live site, prochuno.com. In this preview, the card’s details have been opened instead.</div>
+<script>
+(function(){ if(/prochuno\.com$|netlify\.app$/.test(location.hostname)) return;
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="installers/"],a[href^="solar-installers-"],a[href="methodology.html"],a[href="privacy.html"]'); if(!a) return;
+    e.preventDefault(); const card=a.closest('.card'); if(card){const d=card.querySelector('details'); if(d) d.open=true;}
+    const t=document.getElementById('pv-toast'); t.hidden=false; clearTimeout(t._h); t._h=setTimeout(()=>t.hidden=true,4000);});
+})();
+</script>
