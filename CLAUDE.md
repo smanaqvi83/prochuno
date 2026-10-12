@@ -1,7 +1,7 @@
 # ProChuno — project guide for Claude
 
 ProChuno (https://prochuno.com) is a free directory of PPIB/AEDB-certified solar installers in Pakistan.
-Owner: Syed (info@prochuno.com, WhatsApp +92 345 7693106). Repo: github.com/smanaqvi83/prochuno, branch `main`.
+Owner: Syed (info@prochuno.com, WhatsApp +92 310 4333672). Repo: github.com/smanaqvi83/prochuno, branch `main`.
 
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`

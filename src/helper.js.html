@@ -11,7 +11,7 @@
   function finish(){
     box.querySelector('.hlp-sum').innerHTML=Object.keys(LBL).map(k=>`<div><dt>${LBL[k]}</dt><dd>${ans[k]||'—'}</dd></div>`).join('');
     const msg=`Assalam o Alaikum ProChuno, I need help finding a solar installer.\nNeed: ${ans.need}\nCity: ${ans.city}\nSystem size: ${ans.size}\nTimeline: ${ans.when}`;
-    document.getElementById('hlp-wa').href='https://wa.me/'+'923457693106'+'?text='+encodeURIComponent(msg);
+    document.getElementById('hlp-wa').href='https://wa.me/'+'923104333672'+'?text='+encodeURIComponent(msg);
     const br=document.getElementById('hlp-browse'), slug=ans.city&&ans.city!=='Other city'?'solar-installers-'+ans.city.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'';
     br.href=box.dataset.base+(slug?slug+'.html':'index.html#installers'); br.textContent=slug?`Or browse ${ans.city} installers`:'Or browse all installers';
     if(window.gtag) gtag('event','helper_complete',{need:ans.need,city:ans.city,size:ans.size,timeline:ans.when});
