@@ -17,13 +17,15 @@ const PROCHUNO_CLARITY_ID = 'ywgwkyo321';
     // Count the actions that matter: calls, WhatsApp chats, Google reviews clicks, profile views, compares.
     document.addEventListener('click', function (e) {
       const a = e.target.closest('a,button'); if (!a) return;
-      const card = a.closest('[data-slug]'); const company = card ? card.dataset.slug : (document.querySelector('#g-rating') ? location.pathname.split('/').pop().replace('.html', '') : '');
+      const card = a.closest('[data-slug]'); let company = card ? card.dataset.slug : (document.querySelector('#g-rating') ? location.pathname.split('/').pop().replace('.html', '') : '');
       let ev = '';
       if (a.matches('a[href^="tel:"]')) ev = 'call_click';
       else if (a.matches('a[href*="wa.me"]')) ev = 'whatsapp_click';
       else if (a.matches('a[href*="google.com/maps"]')) ev = 'google_reviews_click';
       else if (a.id === 'cmpgo') ev = 'compare_open';
       else if (a.matches('a[href^="mailto:"]')) ev = 'email_click';
+      // ProChuno's own call/WhatsApp links (header, footer, helper) are not contacts with an installer.
+      if (ev && a.closest('nav,footer,.hlp')) { ev = 'site_contact_click'; company = ''; }
       if (ev) gtag('event', ev, { company: company, page_path: location.pathname });
     }, true);
   }
