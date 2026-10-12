@@ -187,6 +187,8 @@ JS = r'''
     }
     empty.hidden=n>0;
     count.textContent=`${n} installer${n===1?'':'s'}`+(cv?` in ${cv}`:'');
+    // Hiding cards shrinks the page and the browser clamps the scroll to the bottom (news/footer): bring the results back into view.
+    const rs=$('.results'); if(rs&&rs.getBoundingClientRect().bottom<120) rs.scrollIntoView({block:'start',behavior:'instant'});
   }
   function sortCards(){
     const by=sortSel.value, nm=c=>c.querySelector('h3').textContent;
