@@ -1,0 +1,51 @@
+# ProChuno
+
+> ProChuno is an independent directory of solar installers in Pakistan certified under the AEDB (Certification) Regulations, 2021. It lists 576 installers in 33 cities, built from the PPIB certified installer lists (categories C-1, C-2 and C-3). Each listing shows the certificate number, the validity date printed on the list, the coverage area, the registered address, phone and WhatsApp, and the exact source list and page.
+
+Key facts:
+- C-1 installers may install systems of any size, C-2 up to 500 kW, C-3 up to 250 kW.
+- "Valid" means the validity date on the PPIB list is on or after 11 Oct 2026; "Lapsed" means it has passed. 105 listings are valid.
+- Service tags come only from each company's own website. ProChuno does not rate installers itself.
+- Data last checked 11 Oct 2026. Contact: info@prochuno.com, phone and WhatsApp +92 345 7693106
+
+## Main pages
+- [Home: search and compare all installers](https://prochuno.com/)
+- [How this directory works: methodology and sources](https://prochuno.com/methodology.html)
+
+## Cities
+- [Solar installers in Karachi](https://prochuno.com/solar-installers-karachi.html): 178 listings
+- [Solar installers in Lahore](https://prochuno.com/solar-installers-lahore.html): 163 listings
+- [Solar installers in Islamabad](https://prochuno.com/solar-installers-islamabad.html): 102 listings
+- [Solar installers in Rawalpindi](https://prochuno.com/solar-installers-rawalpindi.html): 30 listings
+- [Solar installers in Faisalabad](https://prochuno.com/solar-installers-faisalabad.html): 23 listings
+- [Solar installers in Multan](https://prochuno.com/solar-installers-multan.html): 18 listings
+- [Solar installers in Peshawar](https://prochuno.com/solar-installers-peshawar.html): 12 listings
+- [Solar installers in Quetta](https://prochuno.com/solar-installers-quetta.html): 9 listings
+- [Solar installers in Gujranwala](https://prochuno.com/solar-installers-gujranwala.html): 7 listings
+- [Solar installers in Hyderabad](https://prochuno.com/solar-installers-hyderabad.html): 3 listings
+- [Solar installers in Rahim Yar Khan](https://prochuno.com/solar-installers-rahim-yar-khan.html): 3 listings
+- [Solar installers in Sialkot](https://prochuno.com/solar-installers-sialkot.html): 2 listings
+- [Solar installers in Bahawalpur](https://prochuno.com/solar-installers-bahawalpur.html): 2 listings
+- [Solar installers in Okara](https://prochuno.com/solar-installers-okara.html): 2 listings
+- [Solar installers in Sahiwal](https://prochuno.com/solar-installers-sahiwal.html): 2 listings
+- [Solar installers in Gujrat](https://prochuno.com/solar-installers-gujrat.html): 2 listings
+- [Solar installers in Kohat](https://prochuno.com/solar-installers-kohat.html): 2 listings
+- [Solar installers in Dadu](https://prochuno.com/solar-installers-dadu.html): 1 listings
+- [Solar installers in Hafizabad](https://prochuno.com/solar-installers-hafizabad.html): 1 listings
+- [Solar installers in Sukkur](https://prochuno.com/solar-installers-sukkur.html): 1 listings
+- [Solar installers in Sheikhupura](https://prochuno.com/solar-installers-sheikhupura.html): 1 listings
+- [Solar installers in Layyah](https://prochuno.com/solar-installers-layyah.html): 1 listings
+- [Solar installers in Abbottabad](https://prochuno.com/solar-installers-abbottabad.html): 1 listings
+- [Solar installers in Khyber](https://prochuno.com/solar-installers-khyber.html): 1 listings
+- [Solar installers in Chakwal](https://prochuno.com/solar-installers-chakwal.html): 1 listings
+- [Solar installers in Charsadda](https://prochuno.com/solar-installers-charsadda.html): 1 listings
+- [Solar installers in Muzaffargarh](https://prochuno.com/solar-installers-muzaffargarh.html): 1 listings
+- [Solar installers in Pattoki](https://prochuno.com/solar-installers-pattoki.html): 1 listings
+- [Solar installers in Swabi](https://prochuno.com/solar-installers-swabi.html): 1 listings
+- [Solar installers in Zhob](https://prochuno.com/solar-installers-zhob.html): 1 listings
+- [Solar installers in Khanewal](https://prochuno.com/solar-installers-khanewal.html): 1 listings
+- [Solar installers in Khairpur](https://prochuno.com/solar-installers-khairpur.html): 1 listings
+- [Solar installers in Lakki Marwat](https://prochuno.com/solar-installers-lakki-marwat.html): 1 listings
+
+## Installer profiles
+Each installer has a profile at https://prochuno.com/installers/<company-name>.html, listed in https://prochuno.com/sitemap.xml
