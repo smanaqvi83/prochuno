@@ -363,14 +363,15 @@ def home_ld():
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
 
 HOME_TITLE = 'ProChuno — Certified Solar Installers in Pakistan'
-HOME_DESC = f'Compare {N} PPIB/AEDB-certified solar installers in {len(cities)} Pakistani cities, including Lahore, Karachi, Islamabad and Rawalpindi. Certificate, validity date, address, phone and WhatsApp for each, plus the latest solar and net billing news.'
+HOME_DESC = f'Compare {N} solar installers from PPIB/AEDB certified lists ({NCUR} currently valid) in {len(cities)} Pakistani cities, including Lahore, Karachi, Islamabad and Rawalpindi. Certificate, validity date, address, phone and WhatsApp for each, plus the latest solar and net billing news.'
 
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
     latest, news = latest_and_news()
     url = f'{SITE}{cslug(c)}.html'
-    title = f'Solar installers in {c} | {len(rs)} certified companies | ProChuno'
-    desc = f'{len(rs)} PPIB/AEDB-certified solar installers in {c} with certificate, validity date, address, phone and WhatsApp. Compare and contact them directly on ProChuno.'
+    nv = sum(1 for r in rs if r['status'] == 'current')
+    title = f'Solar installers in {c} | {len(rs)} listed, {nv} valid | ProChuno'
+    desc = f'{len(rs)} solar installers in {c} from PPIB/AEDB certified lists, {nv} with a validity date still ahead. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
     body = f'''<div class="wrap">
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
@@ -419,7 +420,7 @@ def profile(r, others):
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"},{"@type":"ListItem","position":3,"name":name,"item":url}]},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
     title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
-    desc = f'{name}: PPIB/AEDB-certified ({r["cat"]}, {CATTXT[r["cat"]]}) solar installer in {c}. Certificate {r["cert"]}, validity date, address, phone and WhatsApp.'
+    desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
     sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {"valid" if o["status"]=="current" else "lapsed"}</span></a></li>' for o in others)
     acts = (f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews and map on Google</a>'
     body = f'''<div class="wrap">

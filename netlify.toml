@@ -15,3 +15,7 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Serve pages exactly as built: keep the .html links that match canonical tags and sitemap.
+[build.processing.html]
+  pretty_urls = false
