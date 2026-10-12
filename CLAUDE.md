@@ -1,0 +1,42 @@
+# ProChuno — project guide for Claude
+
+ProChuno (https://prochuno.com) is a free directory of PPIB/AEDB-certified solar installers in Pakistan.
+Owner: Syed (info@prochuno.com, WhatsApp +92 345 7693106). Repo: github.com/smanaqvi83/prochuno, branch `main`.
+
+## How the site works
+- **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
+  (home, 33 city pages, ~576 installer profiles, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
+- **Netlify builds on every push to `main`** (see `netlify.toml`). Never commit `prochuno-site/` — it is gitignored.
+- Domain DNS and HTTPS are on Netlify DNS. Email (Spacemail) MX/TXT records live in Netlify DNS too — never delete them.
+
+## Files you may edit
+| File | What it is | Rules |
+|---|---|---|
+| `src/news.html` | One `<ol class="news" id="news-list">` block | Newest first, max 30 items, exact item markup below |
+| `src/reviews.json` | Approved customer reviews `{slug: [{rating, name, text, date}]}` | Only add reviews Syed has approved |
+| `src/data.json` | Installer records from PPIB lists | Only change when Syed provides a new PPIB list; never invent fields |
+| `src/site.css`, `build.py` | Design and templates | Only when Syed asks for a design or page change |
+| `static/analytics.js` | GA4 and Clarity IDs | Only paste IDs Syed gives you |
+
+## News item markup (exact)
+```html
+<li class="news-item"><time datetime="YYYY-MM-DD">D Mon YYYY</time><h3><a href="ARTICLE_URL" target="_blank" rel="noopener">HEADLINE IN YOUR OWN WORDS</a></h3><p>2-3 sentence summary in your own words.</p><p class="src">Source: PUBLICATION</p></li>
+```
+- Use the article's publication date. HTML-escape `&`, `<`, `>`.
+- **Copyright:** never copy article text. Own-words headline and summary, at most one quote of a few words, always link the original.
+- Prefer original reporting: Dawn, Express Tribune, Business Recorder, Arab News, Profit, The News, official NEPRA/PPIB/AEDB pages.
+
+## Data honesty rules (non-negotiable)
+- Never invent ratings, review counts, services, websites, testimonials or "verified" badges.
+- Service tags only when the company's own website lists the service; keep the source URL.
+- "Valid"/"Lapsed" is computed from the validity date at build time — don't hand-edit status.
+- Google ratings must not be copied into the site (Google terms). Link to Google instead.
+
+## Commands
+- Build and check: `python3 build.py` → must print `records … cities … urls …` with no traceback.
+- Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist.
+- Commit style: short imperative subject, e.g. `News: 13 Oct 2026 (2 new)`. Push to `main`.
+
+## Agents in this repo
+- `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
+- `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked.
