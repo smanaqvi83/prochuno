@@ -93,7 +93,7 @@ def helper(p, city=''):
 
 def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
-  <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span>Pro<b>Chuno</b></span></a>
+  <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro · <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
   <a class="btn" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
@@ -370,8 +370,8 @@ def home_body(p=''):
 {HELPER_JS}'''
 
 def home_ld():
-    return [{"@context":"https://schema.org","@type":"Organization","name":"ProChuno","url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923104333672","contactPoint":{"@type":"ContactPoint","telephone":"+923104333672","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
-            {"@context":"https://schema.org","@type":"WebSite","name":"ProChuno","alternateName":"Pakistan Solar Installers","url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
+    return [{"@context":"https://schema.org","@type":"Organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923104333672","contactPoint":{"@type":"ContactPoint","telephone":"+923104333672","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
+            {"@context":"https://schema.org","@type":"WebSite","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
 
 HOME_TITLE = 'ProChuno — Certified Solar Installers in Pakistan'

@@ -24,6 +24,9 @@ h2{font:800 1.5rem/1.15 var(--font);font-stretch:var(--wide);letter-spacing:-.01
 .brand{display:inline-flex;align-items:center;gap:10px;font:800 1.2rem/1 var(--font);font-stretch:var(--wide);color:var(--ink);text-decoration:none;margin-right:auto}
 .brand svg{width:28px;height:28px;flex:none}
 .brand b{font-weight:800;color:var(--sun)}
+.brand-txt{display:grid;gap:3px}
+.brand-sub{font:500 .72rem/1.2 var(--font);font-stretch:100%;color:var(--muted);white-space:nowrap}
+.brand-sub [lang=ur]{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",system-ui,sans-serif;font-size:.8rem;unicode-bidi:isolate}
 .nav{display:flex;gap:22px;font-weight:500;font-size:.95rem}
 .nav a{color:var(--muted);text-decoration:none}
 .nav a:hover{color:var(--ink)}
