@@ -41,6 +41,14 @@ def source_line(r):
 def status_tip(r):
     return (f"Valid: the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later." if r['status'] == 'current'
             else "Lapsed: the validity date printed on the PPIB list has passed. Many companies renew, so ask the company for its current certificate.")
+def status_badge(r):
+    return (f'<span class="stwrap"><span class="status {r["status"]}">{status_txt(r)}</span>'
+            f'<button type="button" class="info" aria-label="What does {"Valid" if r["status"]=="current" else "Lapsed"} mean?" aria-expanded="false">i</button>'
+            f'<span class="tip" role="tooltip">{status_tip(r)}</span></span>')
+INFO_JS = """<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.info');document.querySelectorAll('.stwrap.open').forEach(function(w){if(!b||w!==b.parentNode){w.classList.remove('open');w.querySelector('.info').setAttribute('aria-expanded','false')}});if(!b)return;var w=b.parentNode,t=w.classList.toggle('open'),tp=w.querySelector('.tip');b.setAttribute('aria-expanded',t);tp.classList.remove('r');if(t&&tp.getBoundingClientRect().right>innerWidth-8)tp.classList.add('r')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.stwrap.open').forEach(function(w){w.classList.remove('open')})});
+</script>"""
 def status_txt(r):
     return f"Valid to {fdate(r['valid'])}" if r['status'] == 'current' else f"Validity lapsed {fdate(r['valid'])}"
 
@@ -97,7 +105,8 @@ def footer(p):
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
   <p><a href="{p}methodology.html">How this directory works</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
   <p>© 2026 ProChuno, prochuno.com</p>
-</footer>'''
+</footer>
+{INFO_JS}'''
 
 def card(r, p):
     avg, cnt = rstats(r['slug'])
@@ -113,7 +122,7 @@ def card(r, p):
     return f'''<li class="card" data-slug="{r['slug']}" data-city="{E(r['city'])}" data-status="{r['status']}" data-cat="{r['cat']}" data-svc="{' '.join(r['svc'])}" data-valid="{r['valid']}"{f' data-rating="{avg}" data-reviews="{cnt}"' if cnt else ''} data-hay="{E(hay)}">
 <div class="card-top">
 <label class="cmp"><input type="checkbox" class="cmpbox" value="{r['slug']}" aria-label="Compare {E(r['name'])}">Compare</label>
-<div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3><span class="status {r['status']}" title="{status_tip(r)}" tabindex="0">{status_txt(r)}</span></div>
+<div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3>{status_badge(r)}</div>
 <p class="place">{E(r['city'])}, {E(r['province'])}</p>
 <div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}</div>
 {rated}{svc}<p class="src">Source: {E(source_line(r))}</p>
@@ -431,7 +440,7 @@ def profile(r, others):
 <p class="crumb"><a href="../index.html">Home</a> / <a href="../{cslug(c)}.html">{E(c)}</a> / {E(name)}</p>
 <main>
 <header class="phead">
-  <div class="badges"><span class="status {r['status']}" title="{status_tip(r)}" tabindex="0">{status_txt(r)}</span><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
+  <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
   <h1>{E(name)}</h1>
   <p class="note">{E(r['addr'])}</p>
   {f'<p class="rated" style="grid-column:auto"><b>★ {avg}</b> <span>· {cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''}

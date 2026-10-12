@@ -269,3 +269,12 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(84px + env(safe-area-inset-
 .hlp-reset,.hlp-back{justify-self:center;background:transparent;border:0;color:var(--muted);font:600 .9rem var(--font);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .hlp-back{justify-self:start}
 .pv-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:50;background:var(--cell);color:#fff;padding:12px 16px;border-radius:12px;font-size:.92rem;max-width:calc(100vw - 32px);box-shadow:0 8px 30px rgba(19,33,58,.3)}
+
+/* (i) info icon next to Valid / Lapsed: instant on hover, toggles on click or tap */
+.stwrap{position:relative;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.info{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--muted);font:700 .72rem/1 var(--font);padding:0;cursor:pointer;display:inline-grid;place-items:center}
+.info:hover,.info:focus-visible{border-color:var(--link);color:var(--link)}
+.tip{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(280px,calc(100vw - 32px));background:var(--ink);color:#fff;font:500 .82rem/1.4 var(--font);padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(19,33,58,.25);display:none;white-space:normal}
+.tip.r{left:auto;right:0}
+.stwrap.open .tip,.info:focus-visible~.tip{display:block}
+@media (hover:hover){.info:hover~.tip{display:block}}
