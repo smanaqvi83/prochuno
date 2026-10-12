@@ -94,7 +94,7 @@ def helper(p, city=''):
 def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
   <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro · <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
-  <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
+  <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
   <a class="btn" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
 </nav>'''
@@ -534,6 +534,75 @@ simple_page('methodology.html','How ProChuno works | Methodology and sources','H
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
   '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 310 4333672.</p></div>')
+CALC_JS = open('src/calc.js').read()
+CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": cslug(c) + ".html"} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
+CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
+<header class="phead"><h1>How big a solar system do I need?</h1><p class="note">A rough size from your electricity bill. It is an estimate, not a design or a quote: an installer confirms it with a site survey.</p></header>
+<section class="panel calc" aria-labelledby="calc-h"><h2 id="calc-h">Your numbers</h2>
+<form id="calc" novalidate>
+<div class="row">
+<div class="field"><label for="c-city">Your city</label><select id="c-city"></select></div>
+<div class="field"><label for="c-units">Units used per month (kWh)</label><input id="c-units" type="number" inputmode="numeric" min="50" max="20000" step="1" placeholder="e.g. 1000" autocomplete="off"></div>
+</div>
+<p class="hint">Find “Units consumed” on your electricity bill. Use the average of your last 6 to 12 bills; summer months are higher because of air conditioners.</p>
+<div class="field"><label for="c-type">What do you want?</label><select id="c-type"><option value="grid">Grid-tied system with net metering</option><option value="hybrid">Hybrid system with battery backup</option></select></div>
+<div class="actions"><button class="btn" type="submit">Estimate size</button></div>
+<p class="err" id="c-err" role="alert" hidden>Enter your monthly units as a number between 50 and 20,000.</p>
+</form>
+<div class="result" id="c-out" aria-live="polite" hidden>
+<p class="bigkw" id="c-kw"></p>
+<p id="c-why"></p>
+<p id="c-hyb" hidden>A hybrid system also needs a battery and inverter sized to the appliances you want to run during outages. This estimate covers the panels only, so tell each installer which appliances those are.</p>
+<p id="c-roof"></p>
+<p id="c-inst"></p>
+<div class="actions"><a class="btn" id="c-list" href="index.html#installers">See valid installers</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
+<p class="hint">Net-metering and net-billing terms change. Ask the installer and your electricity distribution company what applies to you today.</p>
+</div></section>
+<section class="panel" aria-labelledby="chk-h"><h2 id="chk-h">Before you sign with an installer</h2>
+<ul class="checks">
+<li>Check the certificate and validity date on the installer’s ProChuno profile, then confirm it with the company or PPIB.</li>
+<li>Get at least three written quotes for the same size and the same backup, so you can compare them.</li>
+<li>Ask for the panel and inverter brand and model, and the warranty on each, in writing.</li>
+<li>Ask who applies for net metering with your distribution company, and what terms apply today.</li>
+<li>Ask for a site survey before you pay, and don’t pay the full amount in advance.</li>
+</ul></section>
+<script>
+__CALC_JS__
+(function(){
+  const C=__CITIES__, WA='__WA__', $=id=>document.getElementById(id);
+  const city=$('c-city'), units=$('c-units'), type=$('c-type'), out=$('c-out'), err=$('c-err');
+  Object.keys(C).forEach(c=>city.add(new Option(c,c)));
+  try{const sv=localStorage.getItem('city'); if(sv&&C[sv]) city.value=sv; else city.value='Lahore';}catch(e){city.value='Lahore'}
+  const ev=(n,p)=>{try{window.gtag&&gtag('event',n,p)}catch(e){}};
+  let last=null;
+  $('calc').addEventListener('submit',e=>{
+    e.preventDefault();
+    const u=Number(units.value), r=solarSize(u);
+    err.hidden=!!r; out.hidden=!r; if(!r){last=null; return;}
+    const c=city.value, d=C[c], hyb=type.value==='hybrid', kw=r.lo===r.hi?`${r.lo}`:`${r.lo}–${r.hi}`;
+    last={c,u,kw,hyb};
+    $('c-kw').textContent=`Roughly ${kw} kW of solar panels`;
+    $('c-why').textContent=`This offsets about ${u.toLocaleString('en')} units a month, assuming 1 kW of panels makes about 120 to 135 units a month. Your roof direction, tilt, dust and shading change that.`;
+    $('c-hyb').hidden=!hyb;
+    $('c-roof').textContent=`That needs roughly ${r.roofLo.toLocaleString('en')} to ${r.roofHi.toLocaleString('en')} sq ft of shade-free roof (about 80 to 100 sq ft per kW).`;
+    $('c-inst').textContent=`${c} has ${d.n} installers on the PPIB lists, ${d.v} with a validity date still ahead. “Valid” means the validity date on the list has not passed; always confirm the certificate.`;
+    const a=$('c-list'); a.href=d.u+'#installers'; a.textContent=`See installers in ${c}`;
+    ev('calc_complete',{city:c,kw_band:r.hi<5?'under-5':r.hi<=10?'5-10':r.hi<=20?'10-20':'over-20',backup:hyb?'hybrid':'grid'});
+    out.scrollIntoView({block:'nearest'});
+  });
+  $('c-wa').addEventListener('click',()=>{
+    if(!last) return;
+    const m=`Assalam o Alaikum, I used the ProChuno size calculator. City: ${last.c}. Monthly units: ${last.u}. Estimated size: ${last.kw} kW (${last.hyb?'hybrid with battery backup':'grid-tied with net metering'}). I would like quotes from valid installers.`;
+    ev('calc_whatsapp_click',{city:last.c});
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener');
+  });
+})();
+</script>"""
+CALC_BODY = CALC_BODY.replace('__CALC_JS__', CALC_JS).replace('__CITIES__', CALC_CITIES).replace('__WA__', WA_NUM).replace('__WAICON__', WAICON)
+simple_page('solar-calculator.html', 'Solar system size calculator for Pakistan | ProChuno',
+  'Enter your monthly electricity units to get a rough solar system size in kW, see the valid installers in your city, and check what to ask before you sign. An estimate only.',
+  CALC_BODY,
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"Solar size calculator","item":SITE+"solar-calculator.html"}]}])
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -553,6 +622,7 @@ Key facts:
 ## Main pages
 - [Home: search and compare all installers]({SITE})
 - [How this directory works: methodology and sources]({SITE}methodology.html)
+- [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
 
 ## Cities
 {top}
@@ -560,6 +630,6 @@ Key facts:
 ## Installer profiles
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
-urls = [SITE, SITE+'methodology.html', SITE+'privacy.html'] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
