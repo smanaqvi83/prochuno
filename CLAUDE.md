@@ -37,6 +37,11 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 310 4333672). Repo: github.com/sman
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist.
 - Commit style: short imperative subject, e.g. `News: 13 Oct 2026 (2 new)`. Push to `main`.
 
+## SEO, AEO and GEO work
+- Before SEO audits or changes to search metadata, indexability, structured data, search content, internal links or AI-search visibility, read [SEO-AEO-GEO-PLAN.md](SEO-AEO-GEO-PLAN.md) and follow it as the governing SEO plan.
+- The plan is a proposal: implement only the phase Syed explicitly approves. It does not authorize site changes, outreach or deployment by itself.
+- This requirement applies only to SEO/AEO/GEO work. Existing source-data, review, design and publishing rules continue to apply; routine news and unrelated work retain their existing workflows.
+
 ## Agents in this repo
 - `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
 - `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked.
