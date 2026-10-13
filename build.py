@@ -346,8 +346,8 @@ def home_body(p=''):
 {nav(p)}
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
-  <h1>Find a certified solar installer near you</h1>
-  <p class="lede">Compare <strong>{N} solar installers in {len(cities)} cities</strong> for homes, shops, farms and factories. Every listing shows its PPIB certificate, validity date and the page of the list it came from.</p>
+  <h1>Find solar companies and installers in Pakistan</h1>
+  <p class="lede">ProChuno is an independent directory built from PPIB’s published lists of certified solar installers. Compare <strong>{N} solar companies in {len(cities)} cities</strong> for homes, shops, farms and factories by city, category and validity date, then contact them directly. Every listing shows its certificate number and the list it came from.</p>
   {finder()}
   <p class="factline"><b>{NCUR}</b> listings have a validity date still ahead, and <b>{NHIST}</b> have lapsed and may have renewed. Data checked {fdate(DATA_DATE.isoformat())}; confirm certification with the installer before you book.</p>
 </header>
@@ -374,28 +374,59 @@ def home_ld():
             {"@context":"https://schema.org","@type":"WebSite","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
 
-HOME_TITLE = 'ProChuno — Certified Solar Installers in Pakistan'
-HOME_DESC = f'Compare {N} solar installers from PPIB/AEDB certified lists ({NCUR} currently valid) in {len(cities)} Pakistani cities, including Lahore, Karachi, Islamabad and Rawalpindi. Certificate, validity date, address, phone and WhatsApp for each, plus the latest solar and net billing news.'
+HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
+HOME_DESC = f'Find solar companies and installers in {len(cities)} Pakistani cities. Compare {N} PPIB/AEDB certified-list records, certificate dates and contact details, then call or WhatsApp directly.'
+
+# Official electricity-company page per city, for net-metering/net-billing applications.
+# Checked 13 Oct 2026. Add a city only with a verified official URL.
+UTILITY = {
+    'Lahore': ('LESCO', 'https://www.lesco.gov.pk/NetMetering/NetMetering.asp'),
+    'Karachi': ('K-Electric', 'https://ke.com.pk/customer-services/net-metering'),
+}
+
+def city_guide(c, rs):
+    if c not in UTILITY: return ''
+    co, link = UTILITY[c]
+    nv = sum(1 for r in rs if r['status'] == 'current')
+    cats = Counter(r['cat'] for r in rs)
+    svc = sum(1 for r in rs if r['svc'])
+    catline = ', '.join(f'{cats[k]} in {k} ({CATTXT[k][0].lower()+CATTXT[k][1:]})' for k in ('C-1','C-2','C-3') if cats[k])
+    faq = [
+        (f"How many solar companies are there in {c}?", f"{len(rs)} companies with a registered office in {c} are on the PPIB certified installer lists: {catline}. {nv} have a validity date still ahead."),
+        (f"Which solar company in {c} is the best?", f"ProChuno doesn’t rank companies by workmanship. Shortlist three that suit your system size, confirm each one’s current certificate, and compare written quotes for the same size and backup."),
+        (f"Do I need a certified installer for net metering in {c}?", f"Grid-connected rooftop systems must be installed by an AEDB-certified installer. Applications go to {co}; check {co}’s official page for the current terms, because net metering for new connections moved to net billing in February 2026."),
+    ]
+    return f'''<section class="block" id="guide" aria-labelledby="guide-h"><div class="head"><h2 id="guide-h">Choosing a solar company in {E(c)}</h2></div>
+<p>{len(rs)} companies on the PPIB lists have their <strong>registered office</strong> in {E(c)}. Companies based elsewhere may also work here, and a company listed here may not have a branch near you, so ask about their {E(c)} team and site visits. {svc} of them have services confirmed from their own website.</p>
+<ol class="checks">
+<li>Use the size calculator to get a rough system size from your bill: <a href="solar-calculator.html">solar size calculator</a>.</li>
+<li>Filter this list by category and validity, and tick Compare on up to three companies.</li>
+<li>Ask each for its current AEDB certificate, a site survey and a written quote for the same size and backup.</li>
+<li>Check current net-metering / net-billing terms and the application process on <a href="{link}" target="_blank" rel="noopener">{E(co)}’s official page</a>.</li>
+</ol>
+{''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}
+</section>'''
 
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
     latest, news = latest_and_news()
     url = f'{SITE}{cslug(c)}.html'
     nv = sum(1 for r in rs if r['status'] == 'current')
-    title = f'Solar installers in {c} | {len(rs)} listed, {nv} valid | ProChuno'
-    desc = f'{len(rs)} solar installers in {c} from PPIB/AEDB certified lists, {nv} with a validity date still ahead. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
+    title = f'Solar Companies & Installers in {c} | {len(rs)} listed | ProChuno'
+    desc = f'{len(rs)} solar companies and installers in {c} from PPIB/AEDB certified lists, {nv} with a validity date still ahead. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
     body = f'''<div class="wrap">
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
-  <h1>Solar installers in {E(c)}</h1>
+  <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><strong>{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</strong> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. <strong>{nv} of {len(rs)}</strong> are marked Valid because the validity date printed on the PPIB list is {fdate(TODAY.isoformat())} or later; the other {len(rs)-nv} are Lapsed, which may only mean a renewal isn’t on the list yet, so ask for the current certificate. Then call or WhatsApp them directly.</p>
   {finder(city=c)}
   <p class="factline"><b>{sum(1 for r in rs if r['status']=='current')}</b> of these have a validity date still ahead. Data checked {fdate(DATA_DATE.isoformat())}.</p>
 </header>
 <main>
 {directory(rs, '', c)}
+{city_guide(c, rs)}
 {latest}
 {cities_section('', exclude=c)}
 {news}
@@ -467,6 +498,7 @@ def profile(r, others):
 {f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}
 </section>
 {svc}
+<section class="panel"><h2>Is this your company?</h2><p class="note">Add this link to your website so customers can see your certificate details. It says you are listed on ProChuno; it is not a certification or endorsement.</p><textarea class="badgecode" readonly rows="2" aria-label="Link code for your website" onfocus="this.select()">&lt;a href="{url}"&gt;{E(name)} on ProChuno: certificate and contact details&lt;/a&gt;</textarea><p class="note">To update your details, email <a href="mailto:info@prochuno.com?subject={urllib.parse.quote("Update listing: "+name)}">info@prochuno.com</a>.</p></section>
 <section class="panel"><h2>Questions about {E(name)}</h2>
 {''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}
 </section>
@@ -631,5 +663,5 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
-open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))

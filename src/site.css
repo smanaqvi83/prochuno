@@ -293,3 +293,5 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(84px + env(safe-area-inset-
 button.btn{cursor:pointer}
 .checks{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
 .calc .btn{white-space:normal;text-align:center;line-height:1.25}
+
+.badgecode{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,monospace;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px;resize:none;background:transparent;color:inherit}
