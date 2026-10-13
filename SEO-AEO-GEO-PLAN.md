@@ -87,7 +87,16 @@ Repository:
 
 Live (measured from Lahore, 13 Oct):
 - Canonicals match their own URLs on all 39 top-level pages; `www` and `http` redirect to `https://prochuno.com/` in one hop; `.html` URLs return 200 (Netlify pretty URLs off).
-- **Home HTML is 1.83 MB** (≈156 KB compressed), because every installer is rendered on it. Download is fine; parsing that DOM on a mid-range phone is the likely mobile problem. Total fetch time was 6.7 s.
+- **Home HTML is 1.83 MB** (≈156 KB compressed), because every installer is rendered on it. (A 6.7 s `curl` fetch from Lahore is a network timing, not an LCP/INP measurement.)
+- **Mobile lab measurements** — Lighthouse 12, default mobile emulation and throttling, run from Lahore against production on 13 Oct 2026. Lab data: diagnostic only, not field Core Web Vitals.
+
+  | Page | Score | LCP | TBT | CLS | DOM nodes |
+  |---|---|---|---|---|---|
+  | Home | 61 | 4.3 s | 490 ms | 0.076 | 30,163 |
+  | Lahore (163 listings) | 79 | 3.7 s | 170 ms | 0.014 | 9,023 |
+  | Zhob (1 listing) | 80 | 3.2 s | 90 ms | 0.136 | 469 |
+
+  The home page fails the LCP target and its main-thread time scales with the number of cards rendered. Even the 1-listing page has LCP 3.2 s, so render-blocking resources (inline CSS size, fonts) also need a look. Re-run after each performance change and compare with field data in Search Console once it exists.
 - Earlier "visitors" from the US, Netherlands and Sweden were most likely bots/crawlers, not users.
 
 Unknown (to establish in Phase 0): Search Console indexing and queries, Bing, backlinks, field Core Web Vitals, current rankings.
@@ -102,7 +111,7 @@ Competitors to watch: [ENF Pakistan installers](https://www.enfsolar.com/directo
 |---|---|---|
 | Home `/` | solar companies in Pakistan; solar installers Pakistan; best solar company in Pakistan; (secondary) solar directory Pakistan, certified installers | Keep the finder prominent; add a short "what ProChuno is" intro |
 | City pages `solar-installers-<city>.html` | solar companies / installers / installation in <city> | Lahore + Karachi first (demand evidence), then Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta by impressions and data quality. "City" = registered office; don't imply local branches |
-| Profiles `installers/<slug>.html` | company name, company + city, certificate lookup | Don't present the profile as the company's official site. Bare expired-record profiles: candidate for `noindex` until enriched (measure first) |
+| Profiles `installers/<slug>.html` | company name, company + city, certificate lookup | Don't present the profile as the company's official site. **No blanket `noindex`** by expired date or missing reviews: assess profiles individually on usefulness, search demand (Search Console impressions for the company name) and renewal evidence |
 | `solar-calculator.html` | system size calculator Pakistan | Existing tool; improve, don't duplicate |
 | `guides/net-metering-net-billing-pakistan.html` (new) | net metering, solar net metering | Highest-volume opportunity. Current NEPRA/DISCO/K-Electric sources, dated, monthly review |
 | `guides/solar-system-prices-pakistan.html` (new) | solar prices, solar panel in pakistan, best solar panels | Price ranges only from documented, dated quotes (city, components, sample size). No unsourced daily prices |
@@ -121,7 +130,7 @@ Effort = focused working days, excluding approvals and Google crawl delays.
 ### Phase 0 — baseline (½–1 day) · status: not started
 - [ ] Search Console (domain property): submit sitemap; inspect home, Lahore, Karachi, one profile, calculator; export 90 days of queries (Pakistan, mobile/desktop).
 - [ ] Bing Webmaster Tools: verify, submit sitemap.
-- [ ] PageSpeed Insights **mobile** on home, Lahore, one profile. Record LCP, INP, CLS.
+- [x] Mobile lab baseline (Lighthouse) on home, Lahore, Zhob — recorded in §4. Still to do: PageSpeed Insights field data once Google has enough traffic.
 - [ ] Manual Google searches from Pakistan for the 10 core terms in §3; record position and ranking URL.
 - [ ] Keyword Planner exact check for directory variants (§3).
 
@@ -133,7 +142,7 @@ Home and technical (`build.py`: `HOME_TITLE`, `HOME_DESC`, hero, `head()`, `home
 - [x] Two-line intro above the finder: independent directory built from published PPIB lists; compare by city, category and printed validity; contact installers directly. Keep the certification caveat nearby.
 - [x] Sitemap `lastmod`: use real content-change dates per page, or drop the field. Not the build date.
 - [x] Verify `/index.html` vs `/`, unknown URL returns a real 404, and canonicals, sitemap and structured data agree. (Live 13 Oct: `/index.html` = 200 with canonical `/`; unknown URLs = 404 + noindex; all JSON-LD parses; 0 broken internal links.)
-- [ ] If PageSpeed (Phase 0) fails LCP/INP on mobile: prototype a compact home finder, with the full lists on city pages. Keep everything crawlable without JavaScript.
+- [ ] Home fails mobile LCP in the lab (4.3 s, 30k DOM nodes; §4). Prototype a compact home finder with the full lists on city pages, keeping whole-directory search and comparison working and everything crawlable without JavaScript. **Separate PR, shown to Syed before merge.**
 - [x] Update `.claude/agents/seo-geo-auditor.md` to this plan (FAQ markup and llms.txt are not ranking requirements).
 
 City pages (`city_page()`):
@@ -141,7 +150,7 @@ City pages (`city_page()`):
 
 Links:
 - [x] "Listed on ProChuno" badge: small HTML snippet + profile URL, offered on each profile page. Neutral wording; never implies certification.
-- [ ] (Outreach to installers needs D7.)
+- [ ] (Outreach to installers needs D7.) Adding the link is always optional: a listing never requires a backlink, and ranking order never depends on it.
 
 Acceptance: title/H1 visible; canonicals unique; JSON-LD matches visible facts; zero broken internal links; contact, form, comparison and calculator still work; Phase 0 metrics recorded for comparison.
 
@@ -151,7 +160,7 @@ Acceptance: title/H1 visible; canonicals unique; JSON-LD matches visible facts; 
 - [ ] Certificate verification guide; choosing-an-installer guide.
 - [ ] About/editorial page: owner, independence, source policy, corrections, any paid placement disclosure.
 - [ ] Profiles: show source-list date, import date, certificate number, printed expiry, category and renewal caveat together. Link the exact official list where a stable URL exists.
-- [ ] Decide `noindex` for bare expired-record profiles based on Search Console data.
+- [ ] Review weak profiles individually (usefulness, impressions, renewal evidence) and decide per profile: enrich, keep, or `noindex`. No blanket rule.
 
 ### Phase 3 — first free tools (2–5 days per tool) · status: not approved
 - [ ] Improve existing calculator: explain kWh, seasonal variation, the 120–135 units/kW/month assumption, site-survey caveat; printable summary. Keep `src/calc.js` + `src/calc.check.js` passing.
@@ -219,6 +228,7 @@ If impressions rise but clicks don't → fix titles/intent. If clicks rise but c
 
 Add one line per completed task: date · who (Syed / agent name) · what · result or metric.
 
+- 2026-10-13 · Claude · Second review (another agent + DeepSeek) addressed: "solar directory" kept as a tracked secondary goal with an exact-volume check; phases integrated (no override section); mobile lab measurements recorded with method; no blanket profile `noindex`; profile link explicitly optional.
 - 2026-10-13 · Claude · Phase 1 built (branch `feat/seo-phase-1`): home title/H1/description/intro; city titles/H1s now "solar companies and installers in <city>" (all 33); Lahore + Karachi "Choosing a solar company" section with LESCO / K-Electric official links and city FAQs; "Is this your company?" profile-link snippet on all 576 profiles; sitemap `lastmod` removed; auditor agent aligned to this plan.
 - 2026-10-13 · Claude · Plan revised: primary target changed from "solar directory" to companies/installers; net-metering and prices pages prioritised; installer badge moved to Phase 1; live measurements added (canonicals OK, home HTML 1.83 MB).
 - 2026-10-13 · earlier agent session · First draft of plan written from keyword export and repository review.
