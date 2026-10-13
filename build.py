@@ -54,9 +54,9 @@ def status_txt(r):
 
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#151924"/><circle cx="16" cy="16" r="6.5" fill="#F5A300"/><path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M7.9 24.1l2.1-2.1M22 10l2.1-2.1" stroke="#F5A300" stroke-width="2" stroke-linecap="round"/></svg>'
 WAICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>'
-PHONE_DISP = '+92 310 4333672'
-PHONE_TEL = 'tel:+923104333672'
-WA_NUM = '923104333672'
+PHONE_DISP = '+92 325 4967648'
+PHONE_TEL = 'tel:+923254967648'
+WA_NUM = '923254967648'
 PPIB_FOLDER = 'https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO'
 ANALYTICS = '<script src="/assets/analytics.js" defer></script>'
 ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2313213A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23F2A007%27/%3E%3C/svg%3E">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
@@ -370,7 +370,7 @@ def home_body(p=''):
 {HELPER_JS}'''
 
 def home_ld():
-    return [{"@context":"https://schema.org","@type":"Organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923104333672","contactPoint":{"@type":"ContactPoint","telephone":"+923104333672","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
+    return [{"@context":"https://schema.org","@type":"Organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923254967648","contactPoint":{"@type":"ContactPoint","telephone":"+923254967648","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"WebSite","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
 
@@ -533,7 +533,7 @@ simple_page('methodology.html','How ProChuno works | Methodology and sources','H
   f'<p class="crumb"><a href="index.html">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
-  '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 310 4333672.</p></div>')
+  '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
 CALC_JS = open('src/calc.js').read()
 CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": cslug(c) + ".html"} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
 CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
@@ -617,7 +617,7 @@ Key facts:
 - C-1 installers may install systems of any size, C-2 up to 500 kW, C-3 up to 250 kW.
 - "Valid" means the validity date on the PPIB list is on or after {fdate(TODAY.isoformat())}; "Lapsed" means it has passed. {NCUR} listings are valid.
 - Service tags come only from each company's own website. ProChuno does not rate installers itself.
-- Registry data imported {fdate(DATA_DATE.isoformat())}; site rebuilt {fdate(TODAY.isoformat())}. Contact: info@prochuno.com, phone and WhatsApp +92 310 4333672
+- Registry data imported {fdate(DATA_DATE.isoformat())}; site rebuilt {fdate(TODAY.isoformat())}. Contact: info@prochuno.com, phone and WhatsApp +92 325 4967648
 
 ## Main pages
 - [Home: search and compare all installers]({SITE})
