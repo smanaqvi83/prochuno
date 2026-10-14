@@ -1,4 +1,4 @@
-import json, html, re, os, datetime, urllib.parse, shutil
+import json, html, re, os, datetime, urllib.parse, shutil, hashlib
 from collections import Counter, OrderedDict
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -19,6 +19,10 @@ NEWS = open('src/news.html').read()
 GJS = open('src/google-rating.js').read()
 HELPER_JS = open('src/helper.js.html').read()
 PREVIEW_JS = open('src/preview.js.html').read()
+# Home-only compact directory script (city pages keep the inline JS below).
+HOME_DIR_JS = open('src/home-directory.js').read()
+HOME_JS = '<script>\n' + HOME_DIR_JS + '\n</script>'
+HOME_INITIAL = 12  # cards server-rendered on the home page
 E = lambda t: html.escape(str(t or ''), quote=True)
 MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 def fdate(iso):
@@ -142,6 +146,18 @@ def card(r, p):
 
 def sortkey(r): return (0 if r['status']=='current' else 1, 0 if r['svc'] else 1, r['name'].lower())
 
+def card_meta(r):
+    """Filter/sort metadata for one record, matching the data-* attributes of card()."""
+    avg, cnt = rstats(r['slug'])
+    hay = ' '.join([r['name'], r['addr'], r['city'], r['cert'], r['email'], r['phone'], r['area']]).lower()
+    return {'slug': r['slug'], 'name': r['name'], 'city': r['city'], 'status': r['status'],
+            'cat': r['cat'], 'svc': list(r['svc']), 'valid': r['valid'],
+            'rating': avg, 'reviews': cnt, 'hay': hay}
+
+def any_reviews(rs):
+    """True when at least one record has an approved review, computed from REV via rstats()."""
+    return any(rstats(r['slug'])[1] for r in rs)
+
 def city_options(only=None):
     out = [f'<option value="">All cities ({N})</option>'] if not only else []
     for prov, cs in PROV.items():
@@ -150,9 +166,13 @@ def city_options(only=None):
         out.append(f'<optgroup label="{E(prov)} ({len(have)} cit{"ies" if len(have)>1 else "y"})">' + ''.join(f'<option value="{E(c)}">{E(c)} ({cities[c]})</option>' for c in have) + '</optgroup>')
     return '\n'.join(out)
 
-def rail(city=None):
+def rail(city=None, has_review=False):
     cityfield = '' if city else f'''<div class="field"><label for="city">City</label><select id="city">{city_options()}</select></div>'''
     svcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in LBL.items())
+    # The rating controls stay disabled unless an approved review exists anywhere
+    # in the set, so the home page never advertises an empty review filter.
+    mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
+    mrattr = '' if has_review else ' disabled'
     return f'''<aside class="rail" id="filters" aria-label="Filters">
 <h2>Filter installers</h2>
 <div class="field"><label for="q">Search</label><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, area, phone or certificate" autocomplete="off"></div></div>
@@ -163,7 +183,7 @@ def rail(city=None):
 <p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251–500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
 <div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p></div>
-<div class="field"><label for="minrating">Rating</label><select id="minrating" disabled><option value="0">Any rating (no reviews yet)</option><option value="4">4★ and up</option><option value="4.5">4.5★ and up</option></select></div>
+<div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 </aside>'''
 
@@ -261,6 +281,42 @@ def directory(rs, p, city=None):
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
+def home_directory(rs, p, json_name):
+    """Home-only directory: server-render the first HOME_INITIAL recommended cards.
+
+    The rest of the records arrive lazily from the content-hashed payload named
+    on the section by home_directory_data()/the build script below. City pages
+    keep using directory() untouched.
+    """
+    srt = sorted(rs, key=sortkey)
+    initial = srt[:HOME_INITIAL]
+    has_review = any_reviews(rs)
+    rating_opt = ('<option value="rating">Highest rated</option>' if has_review
+                  else '<option value="rating" disabled>Highest rated (no reviews yet)</option>')
+    return f'''<section class="block" id="installers" aria-labelledby="inst-h" data-total="{len(srt)}" data-initial="{HOME_INITIAL}" data-src="assets/{E(json_name)}" data-has-review="{1 if has_review else 0}">
+<div class="head"><h2 id="inst-h">Solar installers</h2></div>
+<div class="dir">
+{rail(None, has_review=has_review)}
+<div class="results">
+<div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers · recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{rating_opt}</select></div><a class="btn ghost tofilters" href="#filters">Filters</a></div>
+<div class="dir-status" id="dir-status" role="status" aria-live="polite"></div>
+<ul class="list" id="list" aria-busy="false">
+{chr(10).join(card(r, p) for r in initial)}
+</ul>
+<p class="empty" id="empty" hidden>No installers match. Try a shorter search, or reset the filters.</p>
+<button type="button" class="btn ghost showmore" id="showmore" aria-controls="list" hidden>Show more installers</button>
+</div>
+</div>
+</section>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmpn" aria-live="polite">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
+<dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
+
+def home_directory_data(rs):
+    """Every record's escaped card HTML plus filter/sort metadata, recommended-first."""
+    srt = sorted(rs, key=sortkey)
+    return {'total': len(srt), 'initial': HOME_INITIAL, 'generated': DATA_DATE.isoformat(),
+            'records': [dict(card_meta(r), html=card(r, '')) for r in srt]}
+
 def cities_section(p, exclude=None):
     out = []
     for prov, cs in PROV.items():
@@ -339,7 +395,7 @@ def methodology_html(p, full=False):
 </div>
 </div>'''
 
-def home_body(p=''):
+def home_body(p='', home_json=''):
     latest, news = latest_and_news()
     faq = '\n'.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     return f'''<div class="wrap">
@@ -353,7 +409,7 @@ def home_body(p=''):
 </header>
 <main>
 {latest}
-{directory(recs, p)}
+{home_directory(recs, p, home_json)}
 {cities_section(p)}
 {news}
 <section class="block" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2>
@@ -365,7 +421,7 @@ def home_body(p=''):
 </main>
 {footer(p)}
 </div>
-{JS}
+{HOME_JS}
 {helper(p)}
 {HELPER_JS}'''
 
@@ -543,7 +599,17 @@ def profile(r, others):
 # ---------- write everything
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(f'{OUT}/installers'); os.makedirs(f'{OUT}/assets')
-hb = home_body('')
+# Full home directory for the lazy fetch. Netlify caches /assets/* for seven
+# days, so the payload name carries a hash of its own bytes and the home page
+# references that exact name (no unversioned fallback). The hash covers all
+# records' escaped card HTML plus dates, status and review metadata, so any
+# content change produces a new URL.
+home_payload = json.dumps(home_directory_data(recs), ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+home_sha = hashlib.sha256(home_payload).hexdigest()[:16]
+home_json = f'home-installers-{home_sha}.json'
+with open(f'{OUT}/assets/{home_json}', 'wb') as fh:
+    fh.write(home_payload)
+hb = home_body('', home_json)
 # artifact page (skeleton added at publish) and standalone index
 if os.environ.get('ARTIFACT'): open('page.html', 'w').write(head(HOME_TITLE, HOME_DESC, SITE, home_ld()) + '\n' + hb + '\n' + PREVIEW_JS + '\n')
 open(f'{OUT}/index.html', 'w').write(standalone(head(HOME_TITLE, HOME_DESC, SITE, home_ld()), hb))
