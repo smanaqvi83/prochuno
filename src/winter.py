@@ -604,7 +604,7 @@ def page_calculator(ctx):
     gen = f'''<div id="wc-panel-generation" class="winter-panel" data-winter-panel="generation" role="region" aria-label="Generation and cleaning recovery">
 <form id="wc-form-generation" class="winter-form">
 <div class="row">
-{_select("wc-gen-tilt", "Tilt scenario", [("standard", "Standard (rounded latitude)"), ("winter", "Winter (latitude + 15\u00b0)")], selected="winter")}
+{_select("wc-gen-tilt", "Tilt scenario", [("standard", "Standard (rounded latitude)"), ("winter", "Winter (latitude + 15°)")], selected="winter")}
 {_num("wc-gen-soil", "Additional soiling (%)", 'min="0" max="100" step="1" value="0"')}
 {_num("wc-gen-tariff", "Marginal import tariff (PKR/kWh)", 'min="0" step="0.01"', required=False)}
 
@@ -658,7 +658,7 @@ def page_calculator(ctx):
 {_select("wc-w-fuel", "Current water-heating fuel", [("electricity", "Grid electricity"), ("lpg", "LPG")])}
 {_num("wc-w-people", "People in the household", 'min="1" max="100" step="1" value="4"')}
 {_num("wc-w-liters", "Litres per person per day (assumption)", 'min="1" max="500" step="1" value="40"', "Illustrative 40 L/person/day. Edit it for your household.")}
-{_num("wc-w-rise", "Temperature rise (\u00b0C)", 'min="0" max="100" step="1" value="40"', "Your own climate and target temperature; no hidden climate factor.")}
+{_num("wc-w-rise", "Temperature rise (°C)", 'min="0" max="100" step="1" value="40"', "Your own climate and target temperature; no hidden climate factor.")}
 {_num("wc-w-frac", "Annual solar contribution (%)", 'min="0" max="100" step="1"', "The share of annual demand you expect solar to cover; required only for savings/payback.", required=False)}
 {_num("wc-w-tariff", "Marginal electricity tariff (PKR/kWh)", 'min="0" step="0.01"', "Required for an electricity saving.", required=False)}
 {_num("wc-w-lpg", "Annual LPG spend for water heating only (PKR)", 'min="0" step="1"', "Required for an LPG saving.", required=False)}
