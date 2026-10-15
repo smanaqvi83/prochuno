@@ -18,6 +18,10 @@
 
   var SHOW_STEP = 12;
   var SEP = ' \u00b7 ';
+  // Winter service keys are evidence-gated and stored separately from the
+  // company-website service tags, so they must never be matched against svc.
+  var WINTER_SERVICES = ['thermal', 'cleaning', 'lithium', 'tilt'];
+  function isWinterService(key) { return WINTER_SERVICES.indexOf(key) !== -1; }
 
   // Same size rules as the existing script: category -> allowed.
   var SIZE_OK = {
@@ -53,7 +57,7 @@
     if (state.city && rec.city !== state.city) return false;
     if (state.status && rec.status !== state.status) return false;
     if (!SIZE_OK[state.size || ''](rec.cat)) return false;
-    if (state.svc && svcList(rec.svc).indexOf(state.svc) === -1) return false;
+    if (state.svc && svcList(isWinterService(state.svc) ? rec.wsvc : rec.svc).indexOf(state.svc) === -1) return false;
     if (state.minRating && (rec.rating || 0) < state.minRating) return false;
     var hay = rec.hay || '';
     for (var i = 0; i < terms.length; i++) {
@@ -126,6 +130,7 @@
       rating: parseFloat(el.getAttribute('data-rating') || '0') || 0,
       reviews: parseInt(el.getAttribute('data-reviews') || '0', 10) || 0,
       svc: svcList(el.getAttribute('data-svc') || ''),
+      wsvc: svcList(el.getAttribute('data-wsvc') || ''),
       hay: el.getAttribute('data-hay') || '',
       html: el.outerHTML
     };
@@ -143,6 +148,7 @@
       rating: typeof r.rating === 'number' ? r.rating : parseFloat(r.rating || '0') || 0,
       reviews: typeof r.reviews === 'number' ? r.reviews : parseInt(r.reviews || '0', 10) || 0,
       svc: svcList(r.svc),
+      wsvc: svcList(r.wsvc),
       hay: r.hay || '',
       html: r.html || ''
     };
@@ -173,6 +179,7 @@
     var svc = document.getElementById('svc');
     var minr = document.getElementById('minrating');
     var note = document.getElementById('svc-note');
+    var winterNote = document.getElementById('svc-winter-note');
     var sortSel = document.getElementById('sort');
     var resetBtn = document.getElementById('reset');
     var stBtns = Array.prototype.slice.call(document.querySelectorAll('#status button'));
@@ -284,7 +291,9 @@
           if (remaining > 0) moreBtn.textContent = 'Show ' + Math.min(step, remaining) + ' more installers';
         }
       }
-      if (note) note.hidden = !(svc && svc.value);
+      if (note) note.hidden = !(svc && svc.value) || !!(svc && svc.value && isWinterService(svc.value));
+      if (winterNote) winterNote.hidden = !(loaded && svc && svc.value && isWinterService(svc.value) &&
+        !records.some(function (r) { return svcList(r.wsvc).indexOf(svc.value) !== -1; }));
       syncCompareUI();
     }
 
@@ -495,6 +504,14 @@
       if (!b || !b.classList || !b.classList.contains('cmpbox')) return;
       selected = selectSlug(selected, b.value, b.checked);
       syncCompareUI();
+    });
+    // Evidence badges are rendered only when a real source exists. Clicking one
+    // applies the precise winter service filter.
+    list.addEventListener('click', function (e) {
+      var b = e.target;
+      if (!b || !b.classList || !b.classList.contains('wsvc-badge') || !svc) return;
+      svc.value = b.getAttribute('data-wsvc') || '';
+      changeFilters();
     });
     if (cmpgo) cmpgo.addEventListener('click', openCompare);
     if (cmpclear) cmpclear.addEventListener('click', function () { selected = {}; syncCompareUI(); });

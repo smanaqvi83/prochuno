@@ -23,6 +23,7 @@ function rec(name, opts) {
     rating: opts.rating || 0,
     reviews: opts.reviews || 0,
     svc: opts.svc || [],
+    wsvc: opts.wsvc || [],
     hay: [name, opts.addr || '', opts.city || 'Lahore', opts.cert || '',
       opts.email || '', opts.phone || '', opts.area || ''].join(' ').toLowerCase()
   };
@@ -62,6 +63,24 @@ assert.strictEqual(h.matches(full, { svc: 'financing' }), false);
 
 const noSvc = rec('Plain Co', { svc: [] });
 assert.strictEqual(h.matches(noSvc, { svc: 'batteries' }), false);
+
+// --- winter service evidence filter (separate from website service tags) ---
+// A winter key matches only the evidence-gated wsvc list. It must never match
+// an existing website tag such as maintenance or batteries, and an existing
+// tag must not match a winter key.
+const wint = rec('Thermal Co', { svc: ['maintenance', 'batteries'], wsvc: ['thermal'] });
+assert.strictEqual(h.matches(wint, { svc: 'thermal' }), true);
+assert.strictEqual(h.matches(wint, { svc: 'cleaning' }), false);
+assert.strictEqual(h.matches(wint, { svc: 'maintenance' }), true);   // website tag still works
+const existing = rec('Maintenance Co', { svc: ['maintenance', 'batteries'], wsvc: [] });
+assert.strictEqual(h.matches(existing, { svc: 'thermal' }), false);  // no auto-assign
+assert.strictEqual(h.matches(existing, { svc: 'tilt' }), false);
+assert.strictEqual(h.matches(existing, { svc: 'batteries' }), true);
+const tiltOnly = rec('Tilt Co', { wsvc: ['tilt', 'lithium'] });
+assert.strictEqual(h.matches(tiltOnly, { svc: 'tilt' }), true);
+assert.strictEqual(h.matches(tiltOnly, { svc: 'lithium' }), true);
+assert.strictEqual(h.matches(tiltOnly, { svc: 'thermal' }), false);
+assert.strictEqual(h.filterRecords([wint, existing], { svc: 'thermal' }).length, 1);
 
 const c1 = rec('Big C1', { cat: 'C-1' });
 const c2 = rec('Mid C2', { cat: 'C-2' });

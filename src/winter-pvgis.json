@@ -1,0 +1,1981 @@
+{
+  "retrieved": "2026-10-14",
+  "source": "European Commission Joint Research Centre PVGIS 5.3",
+  "note": "Long-term modeled averages, not measured city smog or soiling. 1 kWp crystalline silicon, free-standing south-facing, 14% model system loss. Winter tilt is latitude+15 heuristic scenario, not optimized engineering advice.",
+  "cities": {
+    "Lahore": {
+      "latitude": 31.5204,
+      "longitude": 74.3587,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.5204&lon=74.3587&peakpower=1&loss=14&angle=32&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 31.5204,
+            "longitude": 74.3587,
+            "elevation": 220.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 32,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.19,
+            "E_m": 129.74,
+            "H(i)_d": 5.23,
+            "H(i)_m": 162.17,
+            "SD_m": 12.48
+          },
+          {
+            "month": 2,
+            "E_d": 4.67,
+            "E_m": 130.9,
+            "H(i)_d": 5.97,
+            "H(i)_m": 167.15,
+            "SD_m": 14.25
+          },
+          {
+            "month": 3,
+            "E_d": 4.87,
+            "E_m": 151.05,
+            "H(i)_d": 6.48,
+            "H(i)_m": 200.9,
+            "SD_m": 9.6
+          },
+          {
+            "month": 4,
+            "E_d": 4.94,
+            "E_m": 148.05,
+            "H(i)_d": 6.82,
+            "H(i)_m": 204.47,
+            "SD_m": 4.01
+          },
+          {
+            "month": 5,
+            "E_d": 4.63,
+            "E_m": 143.54,
+            "H(i)_d": 6.61,
+            "H(i)_m": 204.76,
+            "SD_m": 3.83
+          },
+          {
+            "month": 6,
+            "E_d": 4.25,
+            "E_m": 127.39,
+            "H(i)_d": 5.99,
+            "H(i)_m": 179.75,
+            "SD_m": 6.6
+          },
+          {
+            "month": 7,
+            "E_d": 3.61,
+            "E_m": 111.77,
+            "H(i)_d": 4.95,
+            "H(i)_m": 153.3,
+            "SD_m": 7.32
+          },
+          {
+            "month": 8,
+            "E_d": 3.75,
+            "E_m": 116.37,
+            "H(i)_d": 5.1,
+            "H(i)_m": 158.01,
+            "SD_m": 9.16
+          },
+          {
+            "month": 9,
+            "E_d": 4.21,
+            "E_m": 126.22,
+            "H(i)_d": 5.74,
+            "H(i)_m": 172.24,
+            "SD_m": 6.77
+          },
+          {
+            "month": 10,
+            "E_d": 4.72,
+            "E_m": 146.34,
+            "H(i)_d": 6.36,
+            "H(i)_m": 197.09,
+            "SD_m": 4.97
+          },
+          {
+            "month": 11,
+            "E_d": 4.56,
+            "E_m": 136.85,
+            "H(i)_d": 5.94,
+            "H(i)_m": 178.34,
+            "SD_m": 7.47
+          },
+          {
+            "month": 12,
+            "E_d": 4.43,
+            "E_m": 137.39,
+            "H(i)_d": 5.6,
+            "H(i)_m": 173.74,
+            "SD_m": 7.83
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.5204&lon=74.3587&peakpower=1&loss=14&angle=47&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 31.5204,
+            "longitude": 74.3587,
+            "elevation": 220.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 47,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.52,
+            "E_m": 140.14,
+            "H(i)_d": 5.66,
+            "H(i)_m": 175.36,
+            "SD_m": 14.04
+          },
+          {
+            "month": 2,
+            "E_d": 4.87,
+            "E_m": 136.31,
+            "H(i)_d": 6.22,
+            "H(i)_m": 174.11,
+            "SD_m": 15.34
+          },
+          {
+            "month": 3,
+            "E_d": 4.81,
+            "E_m": 149.18,
+            "H(i)_d": 6.4,
+            "H(i)_m": 198.29,
+            "SD_m": 9.72
+          },
+          {
+            "month": 4,
+            "E_d": 4.58,
+            "E_m": 137.42,
+            "H(i)_d": 6.32,
+            "H(i)_m": 189.69,
+            "SD_m": 3.7
+          },
+          {
+            "month": 5,
+            "E_d": 4.06,
+            "E_m": 125.96,
+            "H(i)_d": 5.8,
+            "H(i)_m": 179.84,
+            "SD_m": 3.17
+          },
+          {
+            "month": 6,
+            "E_d": 3.63,
+            "E_m": 108.94,
+            "H(i)_d": 5.14,
+            "H(i)_m": 154.18,
+            "SD_m": 5.36
+          },
+          {
+            "month": 7,
+            "E_d": 3.15,
+            "E_m": 97.72,
+            "H(i)_d": 4.34,
+            "H(i)_m": 134.68,
+            "SD_m": 6.11
+          },
+          {
+            "month": 8,
+            "E_d": 3.43,
+            "E_m": 106.33,
+            "H(i)_d": 4.67,
+            "H(i)_m": 144.67,
+            "SD_m": 8.22
+          },
+          {
+            "month": 9,
+            "E_d": 4.06,
+            "E_m": 121.95,
+            "H(i)_d": 5.55,
+            "H(i)_m": 166.41,
+            "SD_m": 6.56
+          },
+          {
+            "month": 10,
+            "E_d": 4.84,
+            "E_m": 150.04,
+            "H(i)_d": 6.52,
+            "H(i)_m": 202.1,
+            "SD_m": 5.22
+          },
+          {
+            "month": 11,
+            "E_d": 4.89,
+            "E_m": 146.81,
+            "H(i)_d": 6.39,
+            "H(i)_m": 191.63,
+            "SD_m": 8.35
+          },
+          {
+            "month": 12,
+            "E_d": 4.87,
+            "E_m": 150.86,
+            "H(i)_d": 6.17,
+            "H(i)_m": 191.17,
+            "SD_m": 9.0
+          }
+        ]
+      }
+    },
+    "Multan": {
+      "latitude": 30.1575,
+      "longitude": 71.5249,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=30.1575&lon=71.5249&peakpower=1&loss=14&angle=30&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 30.1575,
+            "longitude": 71.5249,
+            "elevation": 120.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 30,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.59,
+            "E_m": 142.2,
+            "H(i)_d": 5.81,
+            "H(i)_m": 180.08,
+            "SD_m": 7.84
+          },
+          {
+            "month": 2,
+            "E_d": 4.96,
+            "E_m": 138.84,
+            "H(i)_d": 6.41,
+            "H(i)_m": 179.37,
+            "SD_m": 11.74
+          },
+          {
+            "month": 3,
+            "E_d": 5.0,
+            "E_m": 154.95,
+            "H(i)_d": 6.71,
+            "H(i)_m": 207.91,
+            "SD_m": 7.77
+          },
+          {
+            "month": 4,
+            "E_d": 5.05,
+            "E_m": 151.41,
+            "H(i)_d": 7.02,
+            "H(i)_m": 210.67,
+            "SD_m": 3.25
+          },
+          {
+            "month": 5,
+            "E_d": 4.78,
+            "E_m": 148.23,
+            "H(i)_d": 6.88,
+            "H(i)_m": 213.14,
+            "SD_m": 2.22
+          },
+          {
+            "month": 6,
+            "E_d": 4.42,
+            "E_m": 132.75,
+            "H(i)_d": 6.26,
+            "H(i)_m": 187.74,
+            "SD_m": 4.32
+          },
+          {
+            "month": 7,
+            "E_d": 3.99,
+            "E_m": 123.55,
+            "H(i)_d": 5.53,
+            "H(i)_m": 171.57,
+            "SD_m": 6.98
+          },
+          {
+            "month": 8,
+            "E_d": 4.11,
+            "E_m": 127.37,
+            "H(i)_d": 5.62,
+            "H(i)_m": 174.16,
+            "SD_m": 9.6
+          },
+          {
+            "month": 9,
+            "E_d": 4.45,
+            "E_m": 133.55,
+            "H(i)_d": 6.1,
+            "H(i)_m": 183.14,
+            "SD_m": 6.79
+          },
+          {
+            "month": 10,
+            "E_d": 4.82,
+            "E_m": 149.43,
+            "H(i)_d": 6.54,
+            "H(i)_m": 202.7,
+            "SD_m": 4.03
+          },
+          {
+            "month": 11,
+            "E_d": 4.68,
+            "E_m": 140.31,
+            "H(i)_d": 6.14,
+            "H(i)_m": 184.06,
+            "SD_m": 5.83
+          },
+          {
+            "month": 12,
+            "E_d": 4.61,
+            "E_m": 142.85,
+            "H(i)_d": 5.89,
+            "H(i)_m": 182.53,
+            "SD_m": 5.49
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=30.1575&lon=71.5249&peakpower=1&loss=14&angle=45&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 30.1575,
+            "longitude": 71.5249,
+            "elevation": 120.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 45,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.99,
+            "E_m": 154.82,
+            "H(i)_d": 6.33,
+            "H(i)_m": 196.38,
+            "SD_m": 8.83
+          },
+          {
+            "month": 2,
+            "E_d": 5.2,
+            "E_m": 145.54,
+            "H(i)_d": 6.72,
+            "H(i)_m": 188.07,
+            "SD_m": 12.69
+          },
+          {
+            "month": 3,
+            "E_d": 4.95,
+            "E_m": 153.56,
+            "H(i)_d": 6.64,
+            "H(i)_m": 205.92,
+            "SD_m": 7.92
+          },
+          {
+            "month": 4,
+            "E_d": 4.7,
+            "E_m": 140.86,
+            "H(i)_d": 6.53,
+            "H(i)_m": 195.81,
+            "SD_m": 3.05
+          },
+          {
+            "month": 5,
+            "E_d": 4.2,
+            "E_m": 130.29,
+            "H(i)_d": 6.05,
+            "H(i)_m": 187.44,
+            "SD_m": 1.78
+          },
+          {
+            "month": 6,
+            "E_d": 3.79,
+            "E_m": 113.75,
+            "H(i)_d": 5.39,
+            "H(i)_m": 161.69,
+            "SD_m": 3.51
+          },
+          {
+            "month": 7,
+            "E_d": 3.48,
+            "E_m": 107.86,
+            "H(i)_d": 4.86,
+            "H(i)_m": 150.69,
+            "SD_m": 5.77
+          },
+          {
+            "month": 8,
+            "E_d": 3.75,
+            "E_m": 116.35,
+            "H(i)_d": 5.14,
+            "H(i)_m": 159.49,
+            "SD_m": 8.55
+          },
+          {
+            "month": 9,
+            "E_d": 4.31,
+            "E_m": 129.36,
+            "H(i)_d": 5.91,
+            "H(i)_m": 177.42,
+            "SD_m": 6.52
+          },
+          {
+            "month": 10,
+            "E_d": 4.95,
+            "E_m": 153.6,
+            "H(i)_d": 6.72,
+            "H(i)_m": 208.45,
+            "SD_m": 4.2
+          },
+          {
+            "month": 11,
+            "E_d": 5.04,
+            "E_m": 151.18,
+            "H(i)_d": 6.62,
+            "H(i)_m": 198.69,
+            "SD_m": 6.52
+          },
+          {
+            "month": 12,
+            "E_d": 5.09,
+            "E_m": 157.69,
+            "H(i)_d": 6.52,
+            "H(i)_m": 201.99,
+            "SD_m": 6.31
+          }
+        ]
+      }
+    },
+    "Faisalabad": {
+      "latitude": 31.4504,
+      "longitude": 73.135,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.4504&lon=73.135&peakpower=1&loss=14&angle=31&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 31.4504,
+            "longitude": 73.135,
+            "elevation": 184.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 31,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.32,
+            "E_m": 133.89,
+            "H(i)_d": 5.42,
+            "H(i)_m": 168.05,
+            "SD_m": 12.38
+          },
+          {
+            "month": 2,
+            "E_d": 4.74,
+            "E_m": 132.84,
+            "H(i)_d": 6.08,
+            "H(i)_m": 170.37,
+            "SD_m": 14.2
+          },
+          {
+            "month": 3,
+            "E_d": 4.88,
+            "E_m": 151.14,
+            "H(i)_d": 6.5,
+            "H(i)_m": 201.65,
+            "SD_m": 10.28
+          },
+          {
+            "month": 4,
+            "E_d": 5.0,
+            "E_m": 150.15,
+            "H(i)_d": 6.93,
+            "H(i)_m": 207.88,
+            "SD_m": 3.73
+          },
+          {
+            "month": 5,
+            "E_d": 4.73,
+            "E_m": 146.7,
+            "H(i)_d": 6.77,
+            "H(i)_m": 209.8,
+            "SD_m": 2.69
+          },
+          {
+            "month": 6,
+            "E_d": 4.37,
+            "E_m": 131.11,
+            "H(i)_d": 6.19,
+            "H(i)_m": 185.6,
+            "SD_m": 5.11
+          },
+          {
+            "month": 7,
+            "E_d": 3.85,
+            "E_m": 119.37,
+            "H(i)_d": 5.32,
+            "H(i)_m": 164.78,
+            "SD_m": 7.27
+          },
+          {
+            "month": 8,
+            "E_d": 3.95,
+            "E_m": 122.5,
+            "H(i)_d": 5.41,
+            "H(i)_m": 167.61,
+            "SD_m": 8.36
+          },
+          {
+            "month": 9,
+            "E_d": 4.29,
+            "E_m": 128.67,
+            "H(i)_d": 5.89,
+            "H(i)_m": 176.59,
+            "SD_m": 6.09
+          },
+          {
+            "month": 10,
+            "E_d": 4.73,
+            "E_m": 146.54,
+            "H(i)_d": 6.39,
+            "H(i)_m": 198.15,
+            "SD_m": 4.81
+          },
+          {
+            "month": 11,
+            "E_d": 4.59,
+            "E_m": 137.6,
+            "H(i)_d": 5.98,
+            "H(i)_m": 179.52,
+            "SD_m": 6.63
+          },
+          {
+            "month": 12,
+            "E_d": 4.5,
+            "E_m": 139.65,
+            "H(i)_d": 5.71,
+            "H(i)_m": 177.07,
+            "SD_m": 7.06
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.4504&lon=73.135&peakpower=1&loss=14&angle=46&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 31.4504,
+            "longitude": 73.135,
+            "elevation": 184.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 46,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.69,
+            "E_m": 145.44,
+            "H(i)_d": 5.9,
+            "H(i)_m": 182.82,
+            "SD_m": 13.97
+          },
+          {
+            "month": 2,
+            "E_d": 4.97,
+            "E_m": 139.07,
+            "H(i)_d": 6.37,
+            "H(i)_m": 178.42,
+            "SD_m": 15.37
+          },
+          {
+            "month": 3,
+            "E_d": 4.83,
+            "E_m": 149.8,
+            "H(i)_d": 6.44,
+            "H(i)_m": 199.77,
+            "SD_m": 10.47
+          },
+          {
+            "month": 4,
+            "E_d": 4.66,
+            "E_m": 139.88,
+            "H(i)_d": 6.45,
+            "H(i)_m": 193.53,
+            "SD_m": 3.46
+          },
+          {
+            "month": 5,
+            "E_d": 4.17,
+            "E_m": 129.21,
+            "H(i)_d": 5.96,
+            "H(i)_m": 184.88,
+            "SD_m": 2.19
+          },
+          {
+            "month": 6,
+            "E_d": 3.75,
+            "E_m": 112.62,
+            "H(i)_d": 5.33,
+            "H(i)_m": 159.91,
+            "SD_m": 4.21
+          },
+          {
+            "month": 7,
+            "E_d": 3.37,
+            "E_m": 104.58,
+            "H(i)_d": 4.68,
+            "H(i)_m": 145.06,
+            "SD_m": 6.03
+          },
+          {
+            "month": 8,
+            "E_d": 3.62,
+            "E_m": 112.18,
+            "H(i)_d": 4.96,
+            "H(i)_m": 153.77,
+            "SD_m": 7.49
+          },
+          {
+            "month": 9,
+            "E_d": 4.16,
+            "E_m": 124.76,
+            "H(i)_d": 5.71,
+            "H(i)_m": 171.24,
+            "SD_m": 5.89
+          },
+          {
+            "month": 10,
+            "E_d": 4.86,
+            "E_m": 150.76,
+            "H(i)_d": 6.58,
+            "H(i)_m": 203.92,
+            "SD_m": 5.06
+          },
+          {
+            "month": 11,
+            "E_d": 4.94,
+            "E_m": 148.3,
+            "H(i)_d": 6.46,
+            "H(i)_m": 193.83,
+            "SD_m": 7.44
+          },
+          {
+            "month": 12,
+            "E_d": 4.97,
+            "E_m": 154.2,
+            "H(i)_d": 6.32,
+            "H(i)_m": 195.94,
+            "SD_m": 8.15
+          }
+        ]
+      }
+    },
+    "Islamabad": {
+      "latitude": 33.6844,
+      "longitude": 73.0479,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=33.6844&lon=73.0479&peakpower=1&loss=14&angle=34&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 33.6844,
+            "longitude": 73.0479,
+            "elevation": 525.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 34,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.15,
+            "E_m": 128.58,
+            "H(i)_d": 5.19,
+            "H(i)_m": 160.95,
+            "SD_m": 15.69
+          },
+          {
+            "month": 2,
+            "E_d": 4.28,
+            "E_m": 119.98,
+            "H(i)_d": 5.45,
+            "H(i)_m": 152.68,
+            "SD_m": 16.33
+          },
+          {
+            "month": 3,
+            "E_d": 4.56,
+            "E_m": 141.23,
+            "H(i)_d": 6.02,
+            "H(i)_m": 186.5,
+            "SD_m": 11.74
+          },
+          {
+            "month": 4,
+            "E_d": 4.81,
+            "E_m": 144.39,
+            "H(i)_d": 6.58,
+            "H(i)_m": 197.35,
+            "SD_m": 5.39
+          },
+          {
+            "month": 5,
+            "E_d": 4.66,
+            "E_m": 144.51,
+            "H(i)_d": 6.6,
+            "H(i)_m": 204.54,
+            "SD_m": 3.69
+          },
+          {
+            "month": 6,
+            "E_d": 4.38,
+            "E_m": 131.42,
+            "H(i)_d": 6.21,
+            "H(i)_m": 186.37,
+            "SD_m": 5.56
+          },
+          {
+            "month": 7,
+            "E_d": 3.74,
+            "E_m": 116.01,
+            "H(i)_d": 5.16,
+            "H(i)_m": 159.99,
+            "SD_m": 9.8
+          },
+          {
+            "month": 8,
+            "E_d": 3.93,
+            "E_m": 121.93,
+            "H(i)_d": 5.34,
+            "H(i)_m": 165.39,
+            "SD_m": 9.21
+          },
+          {
+            "month": 9,
+            "E_d": 4.43,
+            "E_m": 132.93,
+            "H(i)_d": 6.02,
+            "H(i)_m": 180.63,
+            "SD_m": 5.78
+          },
+          {
+            "month": 10,
+            "E_d": 4.72,
+            "E_m": 146.36,
+            "H(i)_d": 6.32,
+            "H(i)_m": 195.78,
+            "SD_m": 5.99
+          },
+          {
+            "month": 11,
+            "E_d": 4.45,
+            "E_m": 133.59,
+            "H(i)_d": 5.76,
+            "H(i)_m": 172.86,
+            "SD_m": 9.3
+          },
+          {
+            "month": 12,
+            "E_d": 4.42,
+            "E_m": 136.87,
+            "H(i)_d": 5.56,
+            "H(i)_m": 172.35,
+            "SD_m": 8.09
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=33.6844&lon=73.0479&peakpower=1&loss=14&angle=49&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 33.6844,
+            "longitude": 73.0479,
+            "elevation": 525.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 49,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.49,
+            "E_m": 139.1,
+            "H(i)_d": 5.62,
+            "H(i)_m": 174.36,
+            "SD_m": 17.54
+          },
+          {
+            "month": 2,
+            "E_d": 4.46,
+            "E_m": 124.75,
+            "H(i)_d": 5.67,
+            "H(i)_m": 158.76,
+            "SD_m": 17.52
+          },
+          {
+            "month": 3,
+            "E_d": 4.49,
+            "E_m": 139.31,
+            "H(i)_d": 5.93,
+            "H(i)_m": 183.88,
+            "SD_m": 11.8
+          },
+          {
+            "month": 4,
+            "E_d": 4.47,
+            "E_m": 134.08,
+            "H(i)_d": 6.1,
+            "H(i)_m": 183.11,
+            "SD_m": 5.14
+          },
+          {
+            "month": 5,
+            "E_d": 4.1,
+            "E_m": 127.09,
+            "H(i)_d": 5.8,
+            "H(i)_m": 179.89,
+            "SD_m": 3.03
+          },
+          {
+            "month": 6,
+            "E_d": 3.75,
+            "E_m": 112.47,
+            "H(i)_d": 5.33,
+            "H(i)_m": 159.92,
+            "SD_m": 4.61
+          },
+          {
+            "month": 7,
+            "E_d": 3.26,
+            "E_m": 101.17,
+            "H(i)_d": 4.52,
+            "H(i)_m": 140.18,
+            "SD_m": 8.29
+          },
+          {
+            "month": 8,
+            "E_d": 3.59,
+            "E_m": 111.26,
+            "H(i)_d": 4.88,
+            "H(i)_m": 151.15,
+            "SD_m": 8.29
+          },
+          {
+            "month": 9,
+            "E_d": 4.28,
+            "E_m": 128.5,
+            "H(i)_d": 5.82,
+            "H(i)_m": 174.58,
+            "SD_m": 5.61
+          },
+          {
+            "month": 10,
+            "E_d": 4.84,
+            "E_m": 149.98,
+            "H(i)_d": 6.47,
+            "H(i)_m": 200.66,
+            "SD_m": 6.29
+          },
+          {
+            "month": 11,
+            "E_d": 4.77,
+            "E_m": 143.23,
+            "H(i)_d": 6.19,
+            "H(i)_m": 185.6,
+            "SD_m": 10.35
+          },
+          {
+            "month": 12,
+            "E_d": 4.85,
+            "E_m": 150.44,
+            "H(i)_d": 6.12,
+            "H(i)_m": 189.77,
+            "SD_m": 9.18
+          }
+        ]
+      }
+    },
+    "Peshawar": {
+      "latitude": 34.0151,
+      "longitude": 71.5249,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=34.0151&lon=71.5249&peakpower=1&loss=14&angle=34&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 34.0151,
+            "longitude": 71.5249,
+            "elevation": 348.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 34,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.09,
+            "E_m": 126.93,
+            "H(i)_d": 5.14,
+            "H(i)_m": 159.42,
+            "SD_m": 14.48
+          },
+          {
+            "month": 2,
+            "E_d": 4.23,
+            "E_m": 118.38,
+            "H(i)_d": 5.41,
+            "H(i)_m": 151.38,
+            "SD_m": 15.38
+          },
+          {
+            "month": 3,
+            "E_d": 4.41,
+            "E_m": 136.73,
+            "H(i)_d": 5.84,
+            "H(i)_m": 181.1,
+            "SD_m": 12.83
+          },
+          {
+            "month": 4,
+            "E_d": 4.74,
+            "E_m": 142.2,
+            "H(i)_d": 6.49,
+            "H(i)_m": 194.8,
+            "SD_m": 6.2
+          },
+          {
+            "month": 5,
+            "E_d": 4.63,
+            "E_m": 143.46,
+            "H(i)_d": 6.59,
+            "H(i)_m": 204.34,
+            "SD_m": 4.26
+          },
+          {
+            "month": 6,
+            "E_d": 4.44,
+            "E_m": 133.3,
+            "H(i)_d": 6.38,
+            "H(i)_m": 191.28,
+            "SD_m": 3.8
+          },
+          {
+            "month": 7,
+            "E_d": 3.85,
+            "E_m": 119.29,
+            "H(i)_d": 5.38,
+            "H(i)_m": 166.93,
+            "SD_m": 9.15
+          },
+          {
+            "month": 8,
+            "E_d": 3.94,
+            "E_m": 122.01,
+            "H(i)_d": 5.42,
+            "H(i)_m": 167.95,
+            "SD_m": 8.72
+          },
+          {
+            "month": 9,
+            "E_d": 4.41,
+            "E_m": 132.21,
+            "H(i)_d": 6.08,
+            "H(i)_m": 182.27,
+            "SD_m": 6.38
+          },
+          {
+            "month": 10,
+            "E_d": 4.61,
+            "E_m": 142.79,
+            "H(i)_d": 6.21,
+            "H(i)_m": 192.51,
+            "SD_m": 6.07
+          },
+          {
+            "month": 11,
+            "E_d": 4.33,
+            "E_m": 129.94,
+            "H(i)_d": 5.62,
+            "H(i)_m": 168.59,
+            "SD_m": 8.33
+          },
+          {
+            "month": 12,
+            "E_d": 4.32,
+            "E_m": 133.79,
+            "H(i)_d": 5.46,
+            "H(i)_m": 169.26,
+            "SD_m": 8.9
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=34.0151&lon=71.5249&peakpower=1&loss=14&angle=49&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 34.0151,
+            "longitude": 71.5249,
+            "elevation": 348.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 49,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.42,
+            "E_m": 136.94,
+            "H(i)_d": 5.57,
+            "H(i)_m": 172.55,
+            "SD_m": 16.14
+          },
+          {
+            "month": 2,
+            "E_d": 4.4,
+            "E_m": 123.27,
+            "H(i)_d": 5.63,
+            "H(i)_m": 157.66,
+            "SD_m": 16.52
+          },
+          {
+            "month": 3,
+            "E_d": 4.35,
+            "E_m": 134.99,
+            "H(i)_d": 5.76,
+            "H(i)_m": 178.71,
+            "SD_m": 12.96
+          },
+          {
+            "month": 4,
+            "E_d": 4.41,
+            "E_m": 132.26,
+            "H(i)_d": 6.03,
+            "H(i)_m": 180.96,
+            "SD_m": 5.85
+          },
+          {
+            "month": 5,
+            "E_d": 4.08,
+            "E_m": 126.5,
+            "H(i)_d": 5.81,
+            "H(i)_m": 180.14,
+            "SD_m": 3.54
+          },
+          {
+            "month": 6,
+            "E_d": 3.81,
+            "E_m": 114.26,
+            "H(i)_d": 5.48,
+            "H(i)_m": 164.45,
+            "SD_m": 3.15
+          },
+          {
+            "month": 7,
+            "E_d": 3.36,
+            "E_m": 104.09,
+            "H(i)_d": 4.72,
+            "H(i)_m": 146.33,
+            "SD_m": 7.8
+          },
+          {
+            "month": 8,
+            "E_d": 3.6,
+            "E_m": 111.5,
+            "H(i)_d": 4.96,
+            "H(i)_m": 153.69,
+            "SD_m": 7.89
+          },
+          {
+            "month": 9,
+            "E_d": 4.27,
+            "E_m": 127.97,
+            "H(i)_d": 5.88,
+            "H(i)_m": 176.36,
+            "SD_m": 6.19
+          },
+          {
+            "month": 10,
+            "E_d": 4.72,
+            "E_m": 146.39,
+            "H(i)_d": 6.37,
+            "H(i)_m": 197.44,
+            "SD_m": 6.39
+          },
+          {
+            "month": 11,
+            "E_d": 4.65,
+            "E_m": 139.44,
+            "H(i)_d": 6.04,
+            "H(i)_m": 181.22,
+            "SD_m": 9.24
+          },
+          {
+            "month": 12,
+            "E_d": 4.73,
+            "E_m": 146.77,
+            "H(i)_d": 6.01,
+            "H(i)_m": 186.29,
+            "SD_m": 10.05
+          }
+        ]
+      }
+    },
+    "Karachi": {
+      "latitude": 24.8607,
+      "longitude": 67.0011,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=24.8607&lon=67.0011&peakpower=1&loss=14&angle=25&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 24.8607,
+            "longitude": 67.0011,
+            "elevation": 10.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 25,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 5.02,
+            "E_m": 155.73,
+            "H(i)_d": 6.38,
+            "H(i)_m": 197.73,
+            "SD_m": 5.09
+          },
+          {
+            "month": 2,
+            "E_d": 5.32,
+            "E_m": 148.96,
+            "H(i)_d": 6.92,
+            "H(i)_m": 193.79,
+            "SD_m": 5.87
+          },
+          {
+            "month": 3,
+            "E_d": 5.35,
+            "E_m": 165.87,
+            "H(i)_d": 7.14,
+            "H(i)_m": 221.43,
+            "SD_m": 4.82
+          },
+          {
+            "month": 4,
+            "E_d": 5.37,
+            "E_m": 161.03,
+            "H(i)_d": 7.17,
+            "H(i)_m": 215.07,
+            "SD_m": 3.43
+          },
+          {
+            "month": 5,
+            "E_d": 5.05,
+            "E_m": 156.56,
+            "H(i)_d": 6.78,
+            "H(i)_m": 210.32,
+            "SD_m": 1.98
+          },
+          {
+            "month": 6,
+            "E_d": 4.32,
+            "E_m": 129.68,
+            "H(i)_d": 5.74,
+            "H(i)_m": 172.11,
+            "SD_m": 5.14
+          },
+          {
+            "month": 7,
+            "E_d": 3.56,
+            "E_m": 110.4,
+            "H(i)_d": 4.68,
+            "H(i)_m": 145.02,
+            "SD_m": 8.63
+          },
+          {
+            "month": 8,
+            "E_d": 3.44,
+            "E_m": 106.62,
+            "H(i)_d": 4.49,
+            "H(i)_m": 139.27,
+            "SD_m": 8.28
+          },
+          {
+            "month": 9,
+            "E_d": 4.29,
+            "E_m": 128.63,
+            "H(i)_d": 5.62,
+            "H(i)_m": 168.61,
+            "SD_m": 10.27
+          },
+          {
+            "month": 10,
+            "E_d": 4.94,
+            "E_m": 153.05,
+            "H(i)_d": 6.54,
+            "H(i)_m": 202.85,
+            "SD_m": 5.38
+          },
+          {
+            "month": 11,
+            "E_d": 4.9,
+            "E_m": 146.91,
+            "H(i)_d": 6.44,
+            "H(i)_m": 193.21,
+            "SD_m": 4.98
+          },
+          {
+            "month": 12,
+            "E_d": 4.9,
+            "E_m": 151.83,
+            "H(i)_d": 6.25,
+            "H(i)_m": 193.66,
+            "SD_m": 5.53
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=24.8607&lon=67.0011&peakpower=1&loss=14&angle=40&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 24.8607,
+            "longitude": 67.0011,
+            "elevation": 10.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 40,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 5.48,
+            "E_m": 170.0,
+            "H(i)_d": 6.97,
+            "H(i)_m": 216.07,
+            "SD_m": 5.74
+          },
+          {
+            "month": 2,
+            "E_d": 5.58,
+            "E_m": 156.37,
+            "H(i)_d": 7.27,
+            "H(i)_m": 203.45,
+            "SD_m": 6.23
+          },
+          {
+            "month": 3,
+            "E_d": 5.3,
+            "E_m": 164.27,
+            "H(i)_d": 7.07,
+            "H(i)_m": 219.27,
+            "SD_m": 4.82
+          },
+          {
+            "month": 4,
+            "E_d": 4.98,
+            "E_m": 149.28,
+            "H(i)_d": 6.66,
+            "H(i)_m": 199.82,
+            "SD_m": 3.06
+          },
+          {
+            "month": 5,
+            "E_d": 4.41,
+            "E_m": 136.84,
+            "H(i)_d": 5.98,
+            "H(i)_m": 185.23,
+            "SD_m": 1.58
+          },
+          {
+            "month": 6,
+            "E_d": 3.72,
+            "E_m": 111.57,
+            "H(i)_d": 4.99,
+            "H(i)_m": 149.62,
+            "SD_m": 4.14
+          },
+          {
+            "month": 7,
+            "E_d": 3.15,
+            "E_m": 97.51,
+            "H(i)_d": 4.17,
+            "H(i)_m": 129.23,
+            "SD_m": 7.37
+          },
+          {
+            "month": 8,
+            "E_d": 3.16,
+            "E_m": 98.07,
+            "H(i)_d": 4.15,
+            "H(i)_m": 128.73,
+            "SD_m": 7.55
+          },
+          {
+            "month": 9,
+            "E_d": 4.15,
+            "E_m": 124.4,
+            "H(i)_d": 5.44,
+            "H(i)_m": 163.23,
+            "SD_m": 9.99
+          },
+          {
+            "month": 10,
+            "E_d": 5.07,
+            "E_m": 157.26,
+            "H(i)_d": 6.72,
+            "H(i)_m": 208.45,
+            "SD_m": 5.61
+          },
+          {
+            "month": 11,
+            "E_d": 5.29,
+            "E_m": 158.69,
+            "H(i)_d": 6.96,
+            "H(i)_m": 208.83,
+            "SD_m": 5.52
+          },
+          {
+            "month": 12,
+            "E_d": 5.42,
+            "E_m": 168.14,
+            "H(i)_d": 6.92,
+            "H(i)_m": 214.55,
+            "SD_m": 6.39
+          }
+        ]
+      }
+    },
+    "Gujranwala": {
+      "latitude": 32.1877,
+      "longitude": 74.1945,
+      "standard": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=32.1877&lon=74.1945&peakpower=1&loss=14&angle=32&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 32.1877,
+            "longitude": 74.1945,
+            "elevation": 227.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 32,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.16,
+            "E_m": 128.85,
+            "H(i)_d": 5.19,
+            "H(i)_m": 160.88,
+            "SD_m": 12.66
+          },
+          {
+            "month": 2,
+            "E_d": 4.58,
+            "E_m": 128.27,
+            "H(i)_d": 5.83,
+            "H(i)_m": 163.33,
+            "SD_m": 15.0
+          },
+          {
+            "month": 3,
+            "E_d": 4.81,
+            "E_m": 148.96,
+            "H(i)_d": 6.37,
+            "H(i)_m": 197.38,
+            "SD_m": 10.09
+          },
+          {
+            "month": 4,
+            "E_d": 4.91,
+            "E_m": 147.4,
+            "H(i)_d": 6.77,
+            "H(i)_m": 202.96,
+            "SD_m": 4.4
+          },
+          {
+            "month": 5,
+            "E_d": 4.65,
+            "E_m": 144.15,
+            "H(i)_d": 6.62,
+            "H(i)_m": 205.21,
+            "SD_m": 3.91
+          },
+          {
+            "month": 6,
+            "E_d": 4.27,
+            "E_m": 128.05,
+            "H(i)_d": 6.04,
+            "H(i)_m": 181.28,
+            "SD_m": 6.45
+          },
+          {
+            "month": 7,
+            "E_d": 3.57,
+            "E_m": 110.57,
+            "H(i)_d": 4.9,
+            "H(i)_m": 151.86,
+            "SD_m": 7.84
+          },
+          {
+            "month": 8,
+            "E_d": 3.73,
+            "E_m": 115.61,
+            "H(i)_d": 5.06,
+            "H(i)_m": 156.83,
+            "SD_m": 9.47
+          },
+          {
+            "month": 9,
+            "E_d": 4.24,
+            "E_m": 127.12,
+            "H(i)_d": 5.77,
+            "H(i)_m": 173.16,
+            "SD_m": 7.19
+          },
+          {
+            "month": 10,
+            "E_d": 4.7,
+            "E_m": 145.75,
+            "H(i)_d": 6.31,
+            "H(i)_m": 195.73,
+            "SD_m": 5.12
+          },
+          {
+            "month": 11,
+            "E_d": 4.52,
+            "E_m": 135.7,
+            "H(i)_d": 5.87,
+            "H(i)_m": 176.18,
+            "SD_m": 7.66
+          },
+          {
+            "month": 12,
+            "E_d": 4.4,
+            "E_m": 136.43,
+            "H(i)_d": 5.55,
+            "H(i)_m": 172.15,
+            "SD_m": 7.51
+          }
+        ]
+      },
+      "winter": {
+        "request_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=32.1877&lon=74.1945&peakpower=1&loss=14&angle=47&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5",
+        "inputs": {
+          "location": {
+            "latitude": 32.1877,
+            "longitude": 74.1945,
+            "elevation": 227.0
+          },
+          "meteo_data": {
+            "radiation_db": "PVGIS-ERA5",
+            "meteo_db": "ERA5",
+            "year_min": 2005,
+            "year_max": 2023,
+            "use_horizon": true,
+            "horizon_db": "DEM-calculated"
+          },
+          "mounting_system": {
+            "fixed": {
+              "slope": {
+                "value": 47,
+                "optimal": false
+              },
+              "azimuth": {
+                "value": 0,
+                "optimal": false
+              },
+              "type": "free-standing"
+            }
+          },
+          "pv_module": {
+            "technology": "c-Si",
+            "peak_power": 1.0,
+            "system_loss": 14.0
+          },
+          "economic_data": {
+            "system_cost": null,
+            "interest": null,
+            "lifetime": null
+          }
+        },
+        "months": [
+          {
+            "month": 1,
+            "E_d": 4.5,
+            "E_m": 139.6,
+            "H(i)_d": 5.63,
+            "H(i)_m": 174.51,
+            "SD_m": 14.28
+          },
+          {
+            "month": 2,
+            "E_d": 4.78,
+            "E_m": 133.84,
+            "H(i)_d": 6.09,
+            "H(i)_m": 170.48,
+            "SD_m": 16.19
+          },
+          {
+            "month": 3,
+            "E_d": 4.75,
+            "E_m": 147.39,
+            "H(i)_d": 6.3,
+            "H(i)_m": 195.22,
+            "SD_m": 10.23
+          },
+          {
+            "month": 4,
+            "E_d": 4.57,
+            "E_m": 137.17,
+            "H(i)_d": 6.29,
+            "H(i)_m": 188.79,
+            "SD_m": 4.12
+          },
+          {
+            "month": 5,
+            "E_d": 4.1,
+            "E_m": 126.97,
+            "H(i)_d": 5.84,
+            "H(i)_m": 180.93,
+            "SD_m": 3.25
+          },
+          {
+            "month": 6,
+            "E_d": 3.66,
+            "E_m": 109.87,
+            "H(i)_d": 5.2,
+            "H(i)_m": 155.98,
+            "SD_m": 5.27
+          },
+          {
+            "month": 7,
+            "E_d": 3.13,
+            "E_m": 96.9,
+            "H(i)_d": 4.31,
+            "H(i)_m": 133.7,
+            "SD_m": 6.62
+          },
+          {
+            "month": 8,
+            "E_d": 3.41,
+            "E_m": 105.85,
+            "H(i)_d": 4.64,
+            "H(i)_m": 143.87,
+            "SD_m": 8.56
+          },
+          {
+            "month": 9,
+            "E_d": 4.1,
+            "E_m": 123.12,
+            "H(i)_d": 5.59,
+            "H(i)_m": 167.71,
+            "SD_m": 6.98
+          },
+          {
+            "month": 10,
+            "E_d": 4.83,
+            "E_m": 149.76,
+            "H(i)_d": 6.49,
+            "H(i)_m": 201.17,
+            "SD_m": 5.4
+          },
+          {
+            "month": 11,
+            "E_d": 4.87,
+            "E_m": 145.96,
+            "H(i)_d": 6.33,
+            "H(i)_m": 189.81,
+            "SD_m": 8.59
+          },
+          {
+            "month": 12,
+            "E_d": 4.85,
+            "E_m": 150.28,
+            "H(i)_d": 6.13,
+            "H(i)_m": 190.0,
+            "SD_m": 8.64
+          }
+        ]
+      }
+    }
+  }
+}
