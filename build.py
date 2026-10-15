@@ -23,6 +23,32 @@ PREVIEW_JS = open('src/preview.js.html').read()
 HOME_DIR_JS = open('src/home-directory.js').read()
 HOME_JS = '<script>\n' + HOME_DIR_JS + '\n</script>'
 HOME_INITIAL = 12  # cards server-rendered on the home page
+
+# Winter solar scope. Evidence-gated service tags live in their own registry,
+# separate from PPIB source data; the strict validator raises on anything that
+# is not a known slug, service, ISO date and matching https company domain.
+# The validator file is named with a hyphen (src/winter-services.py), so it is
+# loaded explicitly and registered before winter.py imports it.
+import importlib.util as _ilu
+_wsvc_spec = _ilu.spec_from_file_location('winter_services', str(ROOT / 'src' / 'winter-services.py'))
+winter_services = _ilu.module_from_spec(_wsvc_spec)
+sys.modules['winter_services'] = winter_services
+_wsvc_spec.loader.exec_module(winter_services)
+import winter
+WINTER_PVGIS = winter.load_pvgis()
+WSVC = winter_services.validate(winter_services.load(), recs)
+WSVC_LABELS = winter_services.KNOWN_SERVICES
+WINTER_ASSETS = {}
+for _name in ('winter-solar','winter-solar-ui','winter-widget'):
+    _bytes = pathlib.Path(f'src/{_name}.js').read_bytes()
+    WINTER_ASSETS[_name] = (f'{_name}-{hashlib.sha256(_bytes).hexdigest()[:16]}.js', _bytes)
+def winter_scripts(*names):
+    return '\n'.join(f'<script src="/assets/{WINTER_ASSETS[n][0]}" defer></script>' for n in names)
+WINTER_SCRIPT_SRC = {'calc': winter_scripts('winter-solar','winter-solar-ui'),
+                     'widget': winter_scripts('winter-solar','winter-widget')}
+WINTER_CALC_DATA = winter.compact_data(WINTER_PVGIS)
+WINTER_HOME_DATA = winter.compact_data(WINTER_PVGIS, winter.WINTER_MONTHS)
+
 E = lambda t: html.escape(str(t or ''), quote=True)
 MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 def fdate(iso):
@@ -119,17 +145,26 @@ def card(r, p):
     svc = ''
     if r['svc']:
         svc = '<div class="svc">' + ''.join(f'<span>{E(LBL[x])}</span>' for x in r['svc']) + f'<small>from {E(host(r["web"]))}</small></div>'
+    # Winter evidence tags are rendered only when the registry has a real,
+    # domain-matched source. With the empty registry there are no badges.
+    wtags = WSVC.get(r['slug'], [])
+    wsvc = ''
+    if wtags:
+        wsvc = ('<div class="svc wsvc">' + ''.join(
+            f'<button type="button" class="wsvc-badge" data-wsvc="{E(k)}" '
+            f'aria-label="Filter installers with confirmed {E(WSVC_LABELS[k])}">{E(WSVC_LABELS[k])}</button>'
+            for k in wtags) + '</div>')
     rated = f'<p class="rated"><b>★ {avg}</b> <span>· {cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''
     acts = ''
     if r['nums']: acts += f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>'
     if r['wa']: acts += f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>'
-    return f'''<li class="card" data-slug="{r['slug']}" data-city="{E(r['city'])}" data-status="{r['status']}" data-cat="{r['cat']}" data-svc="{' '.join(r['svc'])}" data-valid="{r['valid']}"{f' data-rating="{avg}" data-reviews="{cnt}"' if cnt else ''} data-hay="{E(hay)}">
+    return f'''<li class="card" data-slug="{r['slug']}" data-city="{E(r['city'])}" data-status="{r['status']}" data-cat="{r['cat']}" data-svc="{' '.join(r['svc'])}" data-wsvc="{' '.join(wtags)}" data-valid="{r['valid']}"{f' data-rating="{avg}" data-reviews="{cnt}"' if cnt else ''} data-hay="{E(hay)}">
 <div class="card-top">
 <label class="cmp"><input type="checkbox" class="cmpbox" value="{r['slug']}" aria-label="Compare {E(r['name'])}">Compare</label>
 <div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3>{status_badge(r)}</div>
 <p class="place">{E(r['city'])}, {E(r['province'])}</p>
 <div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}</div>
-{rated}{svc}<p class="src">Source: {E(source_line(r))}</p>
+{rated}{svc}{wsvc}<p class="src">Source: {E(source_line(r))}</p>
 </div>
 <div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews on Google</a></div>
 <details class="more"><summary>Address, contact &amp; source details</summary>
@@ -151,7 +186,7 @@ def card_meta(r):
     avg, cnt = rstats(r['slug'])
     hay = ' '.join([r['name'], r['addr'], r['city'], r['cert'], r['email'], r['phone'], r['area']]).lower()
     return {'slug': r['slug'], 'name': r['name'], 'city': r['city'], 'status': r['status'],
-            'cat': r['cat'], 'svc': list(r['svc']), 'valid': r['valid'],
+            'cat': r['cat'], 'svc': list(r['svc']), 'wsvc': list(WSVC.get(r['slug'], [])), 'valid': r['valid'],
             'rating': avg, 'reviews': cnt, 'hay': hay}
 
 def any_reviews(rs):
@@ -169,6 +204,7 @@ def city_options(only=None):
 def rail(city=None, has_review=False):
     cityfield = '' if city else f'''<div class="field"><label for="city">City</label><select id="city">{city_options()}</select></div>'''
     svcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in LBL.items())
+    wsvcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in WSVC_LABELS.items())
     # The rating controls stay disabled unless an approved review exists anywhere
     # in the set, so the home page never advertises an empty review filter.
     mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
@@ -181,8 +217,9 @@ def rail(city=None, has_review=False):
 <p class="hint">Valid means the validity date printed on the PPIB list hasn’t passed. Lapsed means it has, so ask for the renewed certificate.</p></div>
 <div class="field"><label for="size">System size</label><select id="size"><option value="">Any size</option><option value="250">Up to 250 kW</option><option value="500">251–500 kW</option><option value="big">Above 500 kW</option></select>
 <p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251–500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
-<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}</select>
-<p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p></div>
+<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}<optgroup label="Winter services (evidence required)">{wsvcopts}</optgroup></select>
+<p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p>
+<p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service yet. We do not reassign an existing maintenance or battery tag to it. Read the winter guides, or browse by city below.</p></div>
 <div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 </aside>'''
@@ -192,16 +229,17 @@ JS = r'''
 (function(){
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const list=$('#list'), cards=$$('#list .card');
-  const q=$('#q'), city=$('#city'), size=$('#size'), svc=$('#svc'), minr=$('#minrating'), sortSel=$('#sort'), count=$('#count'), empty=$('#empty'), note=$('#svc-note');
+  const q=$('#q'), city=$('#city'), size=$('#size'), svc=$('#svc'), minr=$('#minrating'), sortSel=$('#sort'), count=$('#count'), empty=$('#empty'), note=$('#svc-note'), winterNote=$('#svc-winter-note');
+  const WINTER=['thermal','cleaning','lithium','tilt'], isWinter=k=>WINTER.includes(k);
   const stBtns=$$('#status button'); let status='';
   if(cards.some(c=>c.dataset.rating)){minr.disabled=false;minr.options[0].text='Any rating';const o=sortSel.querySelector('option[value="rating"]');o.disabled=false;o.text='Highest rated';}
   const sizeOk={'':()=>true,'250':c=>true,'500':c=>c!=='C-3','big':c=>c==='C-1'};
   function apply(){
     const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), cv=city?city.value:'', sv=svc.value, mr=parseFloat(minr.value||0), sz=size.value;
-    note.hidden=!sv; let n=0;
+    note.hidden=!sv||isWinter(sv); if(winterNote) winterNote.hidden=!isWinter(sv)||cards.some(c=>(c.dataset.wsvc||'').split(' ').includes(sv)); let n=0;
     for(const c of cards){
       const ok=(!cv||c.dataset.city===cv)&&(!status||c.dataset.status===status)&&sizeOk[sz](c.dataset.cat)
-        &&(!sv||c.dataset.svc.split(' ').includes(sv))&&(!mr||parseFloat(c.dataset.rating||0)>=mr)&&terms.every(t=>c.dataset.hay.includes(t));
+        &&(!sv||(isWinter(sv)?(c.dataset.wsvc||'').split(' ').includes(sv):c.dataset.svc.split(' ').includes(sv)))&&(!mr||parseFloat(c.dataset.rating||0)>=mr)&&terms.every(t=>c.dataset.hay.includes(t));
       c.hidden=!ok; if(ok) n++;
     }
     empty.hidden=n>0;
@@ -222,6 +260,9 @@ JS = r'''
   }
   stBtns.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.v;stBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));
   [q,size,svc,minr].forEach(el=>el.addEventListener(el===q?'input':'change',apply));
+  // Evidence badges exist only when the registry has a real source. Clicking
+  // one applies its precise winter service filter.
+  list.addEventListener('click',e=>{const b=e.target.closest('.wsvc-badge');if(!b)return;svc.value=b.dataset.wsvc||'';apply();});
   if(city) city.addEventListener('change',()=>{apply();try{localStorage.setItem('city',city.value)}catch(e){}});
   sortSel.addEventListener('change',sortCards);
   $('#reset').addEventListener('click',()=>{q.value='';if(city)city.value='';size.value='';svc.value='';minr.value='0';status='';stBtns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));apply();});
@@ -410,6 +451,7 @@ def home_body(p='', home_json=''):
 <main>
 {latest}
 {home_directory(recs, p, home_json)}
+{winter.home_widget_section(WINTER_CTX)}
 {cities_section(p)}
 {news}
 <section class="block" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2>
@@ -482,6 +524,7 @@ def city_page(c):
 </header>
 <main>
 {directory(rs, '', c)}
+{winter.city_winter_section(WINTER_CTX, c)}
 {city_guide(c, rs)}
 {latest}
 {cities_section('', exclude=c)}
@@ -597,6 +640,13 @@ def profile(r, others):
     return standalone(head(title, desc, url, ld), body)
 
 # ---------- write everything
+# Shared context for the winter solar module. The home widget gets only the
+# reduced Nov-Dec-Jan view; the calculator page gets the full stored series.
+WINTER_BASE = {'site': SITE, 'site_relative': '', 'wa_num': WA_NUM, 'pvgis': WINTER_PVGIS}
+WINTER_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,
+                  scripts=WINTER_SCRIPT_SRC['widget'])
+WINTER_PAGE_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,
+                       scripts=WINTER_SCRIPT_SRC['calc'])
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(f'{OUT}/installers'); os.makedirs(f'{OUT}/assets')
 # Full home directory for the lazy fetch. Netlify caches /assets/* for seven
@@ -623,6 +673,8 @@ for c, lst in byc.items():
         others = [lst[(i+k) % len(lst)] for k in range(1, min(7, len(lst)))]
         open(f"{OUT}/installers/{r['slug']}.html", 'w').write(profile(r, others))
 open(f'{OUT}/assets/google-rating.js', 'w').write(GJS)
+for _filename, _content in WINTER_ASSETS.values():
+    pathlib.Path(OUT, 'assets', _filename).write_bytes(_content)
 for f in os.listdir('static'): shutil.copy(f'static/{f}', f'{OUT}/assets/{f}')
 def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow'):
     body = f'<div class="wrap">{nav("")}<main class="doc">{inner}</main>{footer("")}</div>'
@@ -701,6 +753,10 @@ simple_page('solar-calculator.html', 'Solar system size calculator for Pakistan 
   'Enter your monthly electricity units to get a rough solar system size in kW, see the valid installers in your city, and check what to ask before you sign. An estimate only.',
   CALC_BODY,
   [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"Solar size calculator","item":SITE+"solar-calculator.html"}]}])
+# Winter solar pages (dedicated calculator plus the two guides). Static tables,
+# forms and FAQs; JS only enhances the calculations.
+for _wp in winter.build_pages(WINTER_PAGE_CTX):
+    simple_page(_wp['fname'], _wp['title'], _wp['desc'], _wp['inner'], _wp['ld'])
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -722,12 +778,18 @@ Key facts:
 - [How this directory works: methodology and sources]({SITE}methodology.html)
 - [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
 
+## Winter solar
+- [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
+- [Solar water heaters in Pakistan: ETC sizing and limits]({SITE}solar-water-heaters-pakistan.html)
+- [Solar panel cleaning in Pakistan: dust, soiling and washing]({SITE}solar-panel-cleaning-pakistan.html)
+
 ## Cities
 {top}
 
 ## Installer profiles
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
-urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
+urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
