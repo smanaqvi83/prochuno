@@ -408,7 +408,8 @@ def provider_note(ctx, service):
     label = E(KNOWN_SERVICES[service].lower())
     if count:
         return (f'<p class="winter-note">{count} listed provider(s) have company-website evidence for '
-                f'{label}. Check each listing and confirm availability directly.</p>')
+                f'{label}. This confirms a website claim, not current PPIB certification. '
+                'Check the certificate date on each listing and confirm service availability directly.</p>')
     return (f'<p class="winter-note">No provider for {label} has been verified in '
             'the ProChuno directory yet. The guide and calculator remain usable; contact a listed company '
             'directly to ask what it offers. ProChuno cannot promise a referral or quote.</p>')

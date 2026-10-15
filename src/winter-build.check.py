@@ -3,8 +3,8 @@
 
 Integration checks for the winter solar scope. Run `python3 build.py` first:
 missing generated pages fail here rather than being skipped. The service
-evidence validator is tested with local fixtures only, so the real empty
-registry in src/winter-services.json is never touched.
+evidence validator is tested with local fixtures without modifying the real
+registry in src/winter-services.json.
 """
 
 import datetime
@@ -165,6 +165,17 @@ def main():
             os.path.join(OUT, "solar-water-heaters-pakistan.html"))
         assert "No provider for solar panel cleaning has been verified" in read(
             os.path.join(OUT, "solar-panel-cleaning-pakistan.html"))
+    else:
+        assert "Winter services (website evidence)" in home
+        assert "Check each listing’s certificate date" in home
+        for slug, entries in registry.items():
+            profile = read(os.path.join(OUT, "installers", f"{slug}.html"))
+            assert "Winter-relevant services" in profile, f"{slug}: evidence section missing"
+            assert "not proof of current PPIB certification" in profile
+            for entry in entries:
+                assert html.escape(entry["source_url"], quote=True) in profile, (
+                    f"{slug}: exact company source not linked")
+                assert ws.KNOWN_SERVICES[entry["service"]] in profile, f"{slug}: service label missing"
     badges = 0
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
         badges += read(path).count('class="wsvc-badge"')
