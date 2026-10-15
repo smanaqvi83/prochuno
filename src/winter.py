@@ -49,8 +49,8 @@ RISK_NOTE = ("PVGIS is a long-term model, not a winter weather forecast and not 
              "or a roof structural recommendation. A qualified professional must check structure, connectors and "
              "wind loading before any mounting change.")
 
-ENQUIRY_NOTE = ("These are requests to ProChuno to help you find a service. They are not a claim that ProChuno or "
-                "every listed installer supplies it, and nothing is booked automatically.")
+ENQUIRY_NOTE = ("Ask ProChuno whether a relevant supplier or technician is available. This does not book a service "
+                "or imply that a listed installer provides it.")
 
 
 def E(t):
@@ -238,9 +238,10 @@ def _breadcrumb(canonical, ctx, name):
 
 
 def _service(canonical, ctx, slug, name, desc):
-    # A descriptive category entity. ProChuno is the publisher/directory and is
-    # deliberately not asserted as a provider; no offer, price or provider is
-    # invented.
+    # Do not publish a Service entity for a category with no evidenced provider.
+    # ProChuno remains the publisher/directory, never the claimed provider.
+    if not ctx["winter_counts"].get(slug):
+        return None
     return {
         "@type": "Service",
         "@id": canonical + "#service-" + slug,
@@ -267,7 +268,7 @@ def _itemlist(canonical, name, items):
 
 
 def _graph(*nodes):
-    return {"@context": "https://schema.org", "@graph": list(nodes)}
+    return {"@context": "https://schema.org", "@graph": [node for node in nodes if node is not None]}
 
 
 # --------------------------------------------------------------------------- tables
@@ -384,7 +385,7 @@ def _service_cards(cards):
         out.append(
             f'<li class="winter-card"><h3>{E(c["name"])}</h3><p>{E(c["desc"])}</p>'
             f'<button type="button" class="btn wa" data-winter-ask="{E(c["name"])}" data-winter-message="{E(c["message"])}">'
-            f'{c.get("icon", "")}Ask ProChuno about this</button></li>')
+            f'{c.get("icon", "")}Ask if available</button></li>')
     return f'<ul class="winter-cards">{"".join(out)}</ul>'
 
 
@@ -397,8 +398,27 @@ def enquiry_form(ctx, request_label):
 </div>
 <p class="hint">Leave a field blank and the WhatsApp message asks you for it rather than guessing.</p>
 <p class="err" id="we-err" role="alert" hidden></p>
-<button type="button" class="btn wa" id="we-go">Ask ProChuno on WhatsApp</button>
+<button type="button" class="btn wa" id="we-go">Ask about availability on WhatsApp</button>
 </form>'''
+
+
+def provider_note(ctx, service):
+    """Visible availability based only on the website-evidence registry."""
+    count = ctx["winter_counts"].get(service, 0)
+    label = E(KNOWN_SERVICES[service].lower())
+    if count:
+        return (f'<p class="winter-note">{count} listed provider(s) have company-website evidence for '
+                f'{label}. Check each listing and confirm availability directly.</p>')
+    return (f'<p class="winter-note">No provider for {label} has been verified in '
+            'the ProChuno directory yet. The guide and calculator remain usable; contact a listed company '
+            'directly to ask what it offers. ProChuno cannot promise a referral or quote.</p>')
+
+
+def inventory_note(ctx):
+    if any(ctx["winter_counts"].values()):
+        return ""
+    return ('<p class="winter-note">No winter-specific product or service provider has been verified '
+            'in this directory yet. These planning tools do not imply supplier availability.</p>')
 
 
 # --------------------------------------------------------------------------- widget / context sections
@@ -416,6 +436,7 @@ def home_widget_section(ctx):
     return f'''<section class="block winter winter-home" id="winter" data-winter-widget data-wa="{E(ctx['wa_num'])}" aria-labelledby="winter-h">
 <div class="head"><h2 id="winter-h">Winter solar in Pakistan</h2><a href="{p}winter-solar-calculator.html">Open the full calculator</a></div>
 <p>Modeled PVGIS winter output, soiling as your own assumption, and what a tilted array can recover. A small estimate now; the three-part calculator adds heating, battery and hot-water payback.</p>
+{inventory_note(ctx)}
 {links}
 <form class="winter-widget" id="winter-widget-form">
 <div class="row">
@@ -449,8 +470,8 @@ def city_winter_section(ctx, city):
 <p>{lead}</p>
 <ul class="winter-links">
 <li><a href="{calc}">Winter solar calculator for {E(city)}</a></li>
-<li><a href="solar-water-heaters-pakistan.html#city={urllib_quote(city)}">Solar water heaters for {E(city)}</a></li>
-<li><a href="solar-panel-cleaning-pakistan.html#city={urllib_quote(city)}">Solar panel cleaning for {E(city)}</a></li>
+<li><a href="solar-water-heaters-pakistan.html#city={urllib_quote(city)}">Water-heater guide for {E(city)}</a></li>
+<li><a href="solar-panel-cleaning-pakistan.html#city={urllib_quote(city)}">Panel-cleaning guide for {E(city)}</a></li>
 </ul>
 </section>'''
 
@@ -471,11 +492,11 @@ def page_water(ctx):
             "Sizing assumptions, winter and freeze limits, and why a dated installed quote is required.")
     services = [
         {"name": "Solar thermal sizing help",
-         "desc": "Ask ProChuno to help you find a supplier who can size a collector and tank from your household's daily hot-water use.",
-         "message": "I would like help finding someone to size and quote a solar water heating system."},
+         "desc": "Ask whether a supplier is available who can size a collector and tank from your household's daily hot-water use.",
+         "message": "Is a solar water-heater supplier available to size my system?"},
         {"name": "Qualified connector and structure inspection",
          "desc": "For roof mounting, connectors and wiring, ask for a qualified technician and the manufacturer instructions.",
-         "message": "I would like help finding a qualified technician for solar thermal connectors and roof structure."},
+         "message": "Is a qualified technician available for solar thermal connectors and roof structure?"},
     ]
     inner = f'''<p class="crumb"><a href="index.html">Home</a> / Solar water heaters</p>
 <header class="phead"><h1>Solar water heaters in Pakistan</h1>
@@ -497,13 +518,14 @@ def page_water(ctx):
 <p>Temperature lift and climate change how much useful heat you get. That is why the calculator asks you for a temperature rise instead of applying a hidden climate factor.</p>
 {_src("heatpump")}
 <p class="winter-note">Where we mention a heat-pump water heater, the source is a United States Department of Energy explainer. We do not present its performance figures as Pakistani measured data.</p>
-<h2>Request help with a solar water heater</h2>
+<h2>Ask about solar water-heater availability</h2>
+{provider_note(ctx, "thermal")}
 {_service_cards(services)}
 {enquiry_form(ctx, "Solar water heating")}
 <h2>Questions about solar water heating</h2>
 {faq_html(faq)}
 <p><a class="btn" href="winter-solar-calculator.html#water">Open the hot-water and payback calculator</a>
-<a class="btn ghost" href="index.html#installers">Browse installers</a></p>
+<a class="btn ghost" href="index.html#installers">Browse general solar installers</a></p>
 </section>
 {ctx["scripts"]}'''
     ld = _graph(
@@ -529,8 +551,8 @@ def page_cleaning(ctx):
             "Islamabad winter comparison, and how to ask about cleaning or a qualified inspection.")
     services = [
         {"name": "Panel cleaning",
-         "desc": "Ask ProChuno to help you find a cleaning service for deposited dust and soiling on the glass.",
-         "message": "I would like help finding a solar panel cleaning service."},
+         "desc": "Ask whether a cleaning service is available for deposited dust and soiling on the glass.",
+         "message": "Is a solar panel cleaning service available in my city?"},
         {"name": "Qualified thermal and connector inspection",
          "desc": "For connectors, wiring, thermal hot-spots or structural checks, ask for a qualified technician.",
          "message": "I would like help finding a qualified solar inspection for connectors and thermal hot-spots."},
@@ -564,13 +586,14 @@ def page_cleaning(ctx):
 <li>A sprinkler request is a question to ask about, not a recommendation; water quality, drainage, roof load and hard-water spotting all matter.</li>
 <li>Never work on a live array or walk on panels without the right training and equipment.</li>
 </ul>
-<h2>Ask about cleaning or inspection</h2>
+<h2>Ask about cleaning or inspection availability</h2>
+{provider_note(ctx, "cleaning")}
 {_service_cards(services)}
 {enquiry_form(ctx, "Panel cleaning / inspection")}
 <h2>Questions about solar cleaning</h2>
 {faq_html(faq)}
 <p><a class="btn" href="winter-solar-calculator.html#generation">Estimate cleaning recovery in the calculator</a>
-<a class="btn ghost" href="index.html#installers">Browse installers</a></p>
+<a class="btn ghost" href="index.html#installers">Browse general solar installers</a></p>
 </section>
 {ctx["scripts"]}'''
     ld = _graph(
@@ -677,6 +700,7 @@ def page_calculator(ctx):
     inner = f'''<p class="crumb"><a href="index.html">Home</a> / Winter solar calculator</p>
 <header class="phead"><h1>Winter solar calculator for Pakistan</h1>
 <p class="note">Three parts: generation and cleaning recovery, daytime heating and battery, and hot-water sizing with payback. Use your own tariffs, appliance loads and installed quotes to compare scenarios.</p></header>
+{inventory_note(ctx)}
 <section class="block winter" id="calculator" data-winter-calc data-wa="{E(ctx['wa_num'])}">
 <div class="row winter-common">{_select("wc-gen-city", "Modeled city", [(c, c) for c in pvgis_cities], selected="Lahore")}
 {_num("wc-gen-kwp", "System size (kWp)", 'min="0.1" max="1000" step="0.1" value="5"')}

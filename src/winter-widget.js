@@ -18,7 +18,7 @@ form.addEventListener('submit',function(e){
  line(city.value+': '+number(k)+' kWp. Modeled Nov–Jan output: '+number(r.winterClean)+' kWh at the winter tilt scenario, or '+number(r.standardClean)+' kWh at standard tilt.');
  line('At '+number(s)+'% assumed additional soiling, cleaning recovers '+number(r.cleaningOnly)+' kWh at winter tilt. Cleaning plus winter tilt compared with a standard, dirty array: '+number(r.combined)+' kWh.');
  line('Long-term model with 14% system losses. Winter tilt is latitude +15°, not an optimized roof design.');
- var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.textContent='Ask about cleaning and winter tilt';
- a.href='https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent('Assalam o Alaikum, request: panel cleaning and winter tilt assessment. City: '+city.value+'. Solar: '+k+' kWp. Soiling assumption: '+s+'%. Modeled Nov–Jan: '+number(r.winterClean)+' kWh.');out.appendChild(a);out.hidden=false;
+ var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.textContent='Ask if cleaning or tilt help is available';
+ a.href='https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent('Assalam o Alaikum, is a qualified panel-cleaning or winter-tilt provider available? City: '+city.value+'. Solar: '+k+' kWp. Soiling assumption: '+s+'%. Modeled Nov–Jan: '+number(r.winterClean)+' kWh.');out.appendChild(a);out.hidden=false;
 });
 })();
