@@ -37,6 +37,7 @@ def load_hyphen_module(name, filename):
 
 # Register first so winter.py's `from winter_services import ...` resolves.
 ws = load_hyphen_module("winter_services", "winter-services.py")
+winter = load_hyphen_module("winter", "winter.py")
 
 
 def read(path):
@@ -108,7 +109,8 @@ def main():
         web = graph_node(nodes, "WebPage")
         assert web["publisher"]["@id"] == SITE + "#organization", f"{name}: publisher @id wrong"
         assert web["@id"] == canon + "#webpage", f"{name}: webpage @id wrong"
-        assert graph_node(nodes, "Service"), f"{name}: descriptive Service entity missing"
+        if not ws.evidence_count(ws.load(os.path.join(ROOT, "src", "winter-services.json"))):
+            assert not graph_node(nodes, "Service"), f"{name}: Service entity with no evidenced provider"
 
         assert "NaN" not in doc and "Infinity" not in doc, f"{name}: NaN/Infinity in output"
         # every WhatsApp link on the page uses the one reconfirmed number
@@ -154,6 +156,15 @@ def main():
     # --- 5. zero unverified winter badges -----------------------------------
     registry = ws.load(os.path.join(ROOT, "src", "winter-services.json"))
     expected_badges = ws.evidence_count(registry)
+    if not expected_badges:
+        assert 'id="winter-inventory-note"' in home, "empty winter inventory should be stated on home"
+        assert '<optgroup label="Winter services' not in home, "empty winter filters must not be offered"
+        assert "No winter-specific product or service provider has been verified" in home
+        assert "No winter-specific product or service provider has been verified" in calc
+        assert "No provider for solar thermal / water heating has been verified" in read(
+            os.path.join(OUT, "solar-water-heaters-pakistan.html"))
+        assert "No provider for solar panel cleaning has been verified" in read(
+            os.path.join(OUT, "solar-panel-cleaning-pakistan.html"))
     badges = 0
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
         badges += read(path).count('class="wsvc-badge"')
@@ -171,6 +182,10 @@ def main():
     assert ws.validate(valid, records) == {"nova-solar": ["thermal"]}
     assert ws.evidence_count({"nova-solar": valid["nova-solar"] * 2}) == 1
     assert ws.validate({}, records) == {}
+    schema_ctx = {"site": SITE, "winter_counts": {"thermal": 0}}
+    assert winter._service(SITE, schema_ctx, "thermal", "Solar thermal", "Example") is None
+    schema_ctx["winter_counts"]["thermal"] = 1
+    assert winter._service(SITE, schema_ctx, "thermal", "Solar thermal", "Example")["@type"] == "Service"
 
     def must_raise(bad, records_=records, label=""):
         try:

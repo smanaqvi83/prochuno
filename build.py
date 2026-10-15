@@ -38,6 +38,7 @@ import winter
 WINTER_PVGIS = winter.load_pvgis()
 WSVC = winter_services.validate(winter_services.load(), recs)
 WSVC_LABELS = winter_services.KNOWN_SERVICES
+WINTER_COUNTS = {key: sum(key in tags for tags in WSVC.values()) for key in WSVC_LABELS}
 WINTER_ASSETS = {}
 for _name in ('winter-solar','winter-solar-ui','winter-widget'):
     _bytes = pathlib.Path(f'src/{_name}.js').read_bytes()
@@ -204,7 +205,14 @@ def city_options(only=None):
 def rail(city=None, has_review=False):
     cityfield = '' if city else f'''<div class="field"><label for="city">City</label><select id="city">{city_options()}</select></div>'''
     svcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in LBL.items())
-    wsvcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in WSVC_LABELS.items())
+    available_winter = {key for r in recs if (not city or r['city'] == city)
+                        for key in WSVC.get(r['slug'], [])}
+    wsvcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in WSVC_LABELS.items()
+                        if k in available_winter)
+    winter_group = f'<optgroup label="Winter services (website evidence)">{wsvcopts}</optgroup>' if wsvcopts else ''
+    winter_place = f'in {E(city)}' if city else 'in this directory'
+    winter_empty = ('' if wsvcopts else f'<p class="hint" id="winter-inventory-note">No winter-specific service providers are verified {winter_place} yet. '
+                    '<a href="solar-water-heaters-pakistan.html">Read the winter solar guides</a> or ask a listed company directly about availability.</p>')
     # The rating controls stay disabled unless an approved review exists anywhere
     # in the set, so the home page never advertises an empty review filter.
     mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
@@ -217,9 +225,9 @@ def rail(city=None, has_review=False):
 <p class="hint">Valid means the validity date printed on the PPIB list hasn’t passed. Lapsed means it has, so ask for the renewed certificate.</p></div>
 <div class="field"><label for="size">System size</label><select id="size"><option value="">Any size</option><option value="250">Up to 250 kW</option><option value="500">251–500 kW</option><option value="big">Above 500 kW</option></select>
 <p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251–500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
-<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}<optgroup label="Winter services (evidence required)">{wsvcopts}</optgroup></select>
+<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}{winter_group}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p>
-<p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service yet. We do not reassign an existing maintenance or battery tag to it. Read the winter guides, or browse by city below.</p></div>
+<p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service in this directory yet. We do not reassign an existing maintenance or battery tag to it.</p>{winter_empty}</div>
 <div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 </aside>'''
@@ -642,7 +650,8 @@ def profile(r, others):
 # ---------- write everything
 # Shared context for the winter solar module. The home widget gets only the
 # reduced Nov-Dec-Jan view; the calculator page gets the full stored series.
-WINTER_BASE = {'site': SITE, 'site_relative': '', 'wa_num': WA_NUM, 'pvgis': WINTER_PVGIS}
+WINTER_BASE = {'site': SITE, 'site_relative': '', 'wa_num': WA_NUM, 'pvgis': WINTER_PVGIS,
+               'winter_counts': WINTER_COUNTS}
 WINTER_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,
                   scripts=WINTER_SCRIPT_SRC['widget'])
 WINTER_PAGE_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,
