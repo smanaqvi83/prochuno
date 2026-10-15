@@ -78,7 +78,7 @@
     a.target = '_blank';
     a.rel = 'noopener';
     a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(message);
-    a.textContent = 'Send these inputs to ProChuno on WhatsApp';
+    a.textContent = 'Ask ProChuno about availability on WhatsApp';
     node.appendChild(a);
   }
   function showErr(err, out, msg) {
@@ -179,7 +179,7 @@
         addLine(gOut, 'PVGIS is a long-term model, not a winter forecast or a smog measurement. Source: stored JRC PVGIS 5.3 ERA5 responses.', 'winter-source');
         if (wa) addWhatsApp(gOut, wa, 'Assalam o Alaikum, winter generation result. City: ' + c + '. Size: ' +
           fmt(k, 1) + ' kWp. Tilt: ' + tilt + '. Soiling assumption: ' + fmt(soil, 0) +
-          '%. Modeled Nov\u2013Jan: ' + fmt(gen.totalKwh, 0) + ' kWh. Request: panel cleaning and winter tilt assessment.');
+          '%. Modeled Nov\u2013Jan: ' + fmt(gen.totalKwh, 0) + ' kWh. Is any qualified panel-cleaning or tilt-assessment provider available?');
         gOut.hidden = false;
       });
     }
@@ -276,7 +276,7 @@
             '. This is a comparison of your own scenario, not a categorical optimum.'));
         addLine(hOut, val('wc-h-type',root)==='hybrid' ? 'Hybrid backup requires a compatible inverter, charged battery and sufficient discharge power; capacity alone is not a guarantee.' : 'Your grid-tied inverter stops during an outage; daytime sunshine does not provide outage backup.', 'winter-note');
         addLine(hOut, 'NEPRA rules differ by agreement and date. Check the official legal page.', 'winter-source');
-        if (wa) addWhatsApp(hOut, wa, 'Assalam o Alaikum, request: winter heating and battery assessment. City: '+val('wc-gen-city',root)+'. Solar: '+val('wc-gen-kwp',root)+' kWp. Daily heating: ' +
+        if (wa) addWhatsApp(hOut, wa, 'Assalam o Alaikum, is a winter heating or battery specialist available? City: '+val('wc-gen-city',root)+'. Solar: '+val('wc-gen-kwp',root)+' kWp. Daily heating: ' +
           fmt(heating, 2) + ' kWh plus ' + fmt(bg, 1) + ' kWh background. Inverter limit: ' + fmt(inv, 1) +
           ' kW. Sample schedule fits: ' + (sch.feasible ? 'yes' : 'no') + '. Window energy: '+fmt(winKwh,2)+' kWh/day. Nominal battery: '+fmt(bat.nominalKwh,2)+' kWh.');
         hOut.hidden = false;
@@ -336,7 +336,7 @@
             : 'Payback from the single entered cost: ' + fmt(single, 1) + ' years.');
         }
         addLine(wOut, 'Never base a year-round payback on winter radiation alone; the annual contribution figure is yours to enter and check.', 'winter-note');
-        if (wa) addWhatsApp(wOut, wa, 'Assalam o Alaikum, request: solar water heater sizing and quote. City: '+val('wc-gen-city',root)+'. Solar: '+val('wc-gen-kwp',root)+' kWp. Fuel: '+fuel+'. People: ' + fmt(people, 0) +
+        if (wa) addWhatsApp(wOut, wa, 'Assalam o Alaikum, is a solar water-heater supplier available for sizing or a quote? City: '+val('wc-gen-city',root)+'. Solar: '+val('wc-gen-kwp',root)+' kWp. Fuel: '+fuel+'. People: ' + fmt(people, 0) +
           '. Demand: ' + fmt(demand, 0) + ' L/day. Heat: ' + fmt(heat, 2) + ' kWh/day. Tank: ' +
           (cap.custom ? 'custom above 300 L' : cap.liters + ' L') + '. Annual solar contribution assumption: ' + fmt(frac, 0) + '%. Payback range: '+(pr.valid?fmt(pr.low,1)+'–'+fmt(pr.high,1)+' years':'not available as a range')+'.');
         wOut.hidden = false;
