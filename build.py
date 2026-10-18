@@ -35,6 +35,7 @@ winter_services = _ilu.module_from_spec(_wsvc_spec)
 sys.modules['winter_services'] = winter_services
 _wsvc_spec.loader.exec_module(winter_services)
 import winter
+import solar_tools
 WINTER_PVGIS = winter.load_pvgis()
 WSVC = winter_services.validate(winter_services.load(), recs)
 WSVC_LABELS = winter_services.KNOWN_SERVICES
@@ -468,8 +469,8 @@ def home_body(p='', home_json=''):
 {HELPER_JS}'''
 
 def home_ld():
-    return [{"@context":"https://schema.org","@type":"Organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923254967648","contactPoint":{"@type":"ContactPoint","telephone":"+923254967648","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
-            {"@context":"https://schema.org","@type":"WebSite","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
+    return [{"@context":"https://schema.org","@type":"Organization","@id":SITE+"#organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923254967648","contactPoint":{"@type":"ContactPoint","telephone":"+923254967648","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
+            {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"#website","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
 
 HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
@@ -676,9 +677,11 @@ open(f'{OUT}/assets/google-rating.js', 'w').write(GJS)
 for _filename, _content in WINTER_ASSETS.values():
     pathlib.Path(OUT, 'assets', _filename).write_bytes(_content)
 for f in os.listdir('static'): shutil.copy(f'static/{f}', f'{OUT}/assets/{f}')
-def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow'):
-    body = f'<div class="wrap">{nav("")}<main class="doc">{inner}</main>{footer("")}</div>'
-    open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld).replace('index, follow', robots), body))
+def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow', extra=''):
+    prefix = '../' * fname.count('/')
+    pathlib.Path(OUT, fname).parent.mkdir(parents=True, exist_ok=True)
+    body = f'<div class="wrap">{nav(prefix)}<main class="doc">{inner}</main>{footer(prefix)}</div>'
+    open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld, extra).replace('index, follow', robots), body))
 simple_page('methodology.html','How ProChuno works | Methodology and sources','How ProChuno builds its directory of certified solar installers in Pakistan: sources, checks, validity status and how to report a mistake.',
   f'<p class="crumb"><a href="index.html">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
@@ -715,7 +718,9 @@ CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calcu
 <li>Ask for the panel and inverter brand and model, and the warranty on each, in writing.</li>
 <li>Ask who applies for net metering with your distribution company, and what terms apply today.</li>
 <li>Ask for a site survey before you pay, and don’t pay the full amount in advance.</li>
-</ul></section>
+</ul>
+<p class="hint">Next: <a href="tools/solar-quote-comparison.html">compare written quotes side by side</a> or read the <a href="guides/choose-solar-installer.html">guide to choosing a solar installer</a>.</p>
+</section>
 <script>
 __CALC_JS__
 (function(){
@@ -757,6 +762,10 @@ simple_page('solar-calculator.html', 'Solar system size calculator for Pakistan 
 # forms and FAQs; JS only enhances the calculations.
 for _wp in winter.build_pages(WINTER_PAGE_CTX):
     simple_page(_wp['fname'], _wp['title'], _wp['desc'], _wp['inner'], _wp['ld'])
+# Free solar tools and durable guide. The worksheet is browser-only; the guide
+# is evergreen and links only to references already used by the directory.
+for _sp in solar_tools.build_pages({'site': SITE}):
+    simple_page(_sp['fname'], _sp['title'], _sp['desc'], _sp['inner'], _sp['ld'], extra=_sp.get('extra', ''))
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -777,6 +786,8 @@ Key facts:
 - [Home: search and compare all installers]({SITE})
 - [How this directory works: methodology and sources]({SITE}methodology.html)
 - [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
+- [Solar quote comparison worksheet: browser-only side-by-side comparison]({SITE}tools/solar-quote-comparison.html)
+- [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
@@ -790,6 +801,7 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
-urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html']
+urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
