@@ -37,8 +37,10 @@ _wsvc_spec.loader.exec_module(winter_services)
 import winter
 import solar_tools
 WINTER_PVGIS = winter.load_pvgis()
-WSVC = winter_services.validate(winter_services.load(), recs)
+WSVC_EVIDENCE = winter_services.load()
+WSVC = winter_services.validate(WSVC_EVIDENCE, recs)
 WSVC_LABELS = winter_services.KNOWN_SERVICES
+WINTER_COUNTS = {key: sum(key in tags for tags in WSVC.values()) for key in WSVC_LABELS}
 WINTER_ASSETS = {}
 for _name in ('winter-solar','winter-solar-ui','winter-widget'):
     _bytes = pathlib.Path(f'src/{_name}.js').read_bytes()
@@ -147,13 +149,13 @@ def card(r, p):
     if r['svc']:
         svc = '<div class="svc">' + ''.join(f'<span>{E(LBL[x])}</span>' for x in r['svc']) + f'<small>from {E(host(r["web"]))}</small></div>'
     # Winter evidence tags are rendered only when the registry has a real,
-    # domain-matched source. With the empty registry there are no badges.
+    # domain-matched source. They do not imply current PPIB certification.
     wtags = WSVC.get(r['slug'], [])
     wsvc = ''
     if wtags:
         wsvc = ('<div class="svc wsvc">' + ''.join(
             f'<button type="button" class="wsvc-badge" data-wsvc="{E(k)}" '
-            f'aria-label="Filter installers with confirmed {E(WSVC_LABELS[k])}">{E(WSVC_LABELS[k])}</button>'
+            f'aria-label="Filter listings with website evidence for {E(WSVC_LABELS[k])}">{E(WSVC_LABELS[k])}</button>'
             for k in wtags) + '</div>')
     rated = f'<p class="rated"><b>★ {avg}</b> <span>· {cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''
     acts = ''
@@ -205,7 +207,16 @@ def city_options(only=None):
 def rail(city=None, has_review=False):
     cityfield = '' if city else f'''<div class="field"><label for="city">City</label><select id="city">{city_options()}</select></div>'''
     svcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in LBL.items())
-    wsvcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in WSVC_LABELS.items())
+    available_winter = {key for r in recs if (not city or r['city'] == city)
+                        for key in WSVC.get(r['slug'], [])}
+    wsvcopts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in WSVC_LABELS.items()
+                        if k in available_winter)
+    winter_group = f'<optgroup label="Winter services (website evidence)">{wsvcopts}</optgroup>' if wsvcopts else ''
+    winter_source_note = ('<p class="hint">Winter tags come from company websites. Check each listing’s '
+                          'certificate date and confirm availability with the company.</p>' if wsvcopts else '')
+    winter_place = f'in {E(city)}' if city else 'in this directory'
+    winter_empty = ('' if wsvcopts else f'<p class="hint" id="winter-inventory-note">No winter-specific service providers are verified {winter_place} yet. '
+                    '<a href="solar-water-heaters-pakistan.html">Read the winter solar guides</a> or ask a listed company directly about availability.</p>')
     # The rating controls stay disabled unless an approved review exists anywhere
     # in the set, so the home page never advertises an empty review filter.
     mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
@@ -218,9 +229,9 @@ def rail(city=None, has_review=False):
 <p class="hint">Valid means the validity date printed on the PPIB list hasn’t passed. Lapsed means it has, so ask for the renewed certificate.</p></div>
 <div class="field"><label for="size">System size</label><select id="size"><option value="">Any size</option><option value="250">Up to 250 kW</option><option value="500">251–500 kW</option><option value="big">Above 500 kW</option></select>
 <p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251–500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
-<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}<optgroup label="Winter services (evidence required)">{wsvcopts}</optgroup></select>
+<div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}{winter_group}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p>
-<p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service yet. We do not reassign an existing maintenance or battery tag to it. Read the winter guides, or browse by city below.</p></div>
+<p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service in this directory yet. We do not reassign an existing maintenance or battery tag to it.</p>{winter_source_note}{winter_empty}</div>
 <div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 </aside>'''
@@ -553,6 +564,14 @@ def profile(r, others):
     if r['svc']: faq.append((f"What services does {name} offer?", "According to its own website: " + ', '.join(LBL[x] for x in r['svc']) + "."))
     svc = (f'<section class="panel"><h2>Services</h2><div class="svc" style="grid-column:auto">' + ''.join(f'<span>{E(LBL[x])}</span>' for x in r['svc']) + f'</div><p class="note">Listed on the company’s own website, <a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a>, checked October 2026.</p></section>') if r['svc'] else \
           f'<section class="panel"><h2>Services</h2><p class="note">We haven’t confirmed this company’s services yet. Ask them directly, or, if this is your company, <a href="mailto:info@prochuno.com?subject={urllib.parse.quote("Update listing: "+name)}">send us your services</a>.</p></section>'
+    winter_evidence = WSVC_EVIDENCE.get(r['slug'], [])
+    winter_svc = ('<section class="panel"><h2>Winter-relevant services</h2>'
+                  '<p class="note">These services are advertised on the company’s website. '
+                  'This is not proof of current PPIB certification or appointment availability.</p><ul>'
+                  + ''.join(f'<li>{E(WSVC_LABELS[row["service"]])}: '
+                            f'<a href="{E(row["source_url"])}" target="_blank" rel="noopener nofollow">company source</a> '
+                            f'(checked {E(fdate(row["checked_on"]))})</li>' for row in winter_evidence)
+                  + '</ul></section>') if winter_evidence else ''
     if cnt:
         revs = f'<p class="rated" style="grid-column:auto"><b>★ {avg} out of 5</b> <span>· {cnt} review{"s" if cnt>1 else ""}</span></p>' + ''.join(f'<div class="rv"><p class="rv-h"><b>{"★"*int(x["rating"])}{"☆"*(5-int(x["rating"]))}</b> {E(x["name"])} · <span class="note">{E(x.get("date",""))}</span></p><p>{E(x["text"])}</p></div>' for x in REV[r['slug']])
     else:
@@ -598,6 +617,7 @@ def profile(r, others):
 {f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}
 </section>
 {svc}
+{winter_svc}
 <section class="panel"><h2>Is this your company?</h2><p class="note">Add this link to your website so customers can see your certificate details. It says you are listed on ProChuno; it is not a certification or endorsement.</p><textarea class="badgecode" readonly rows="2" aria-label="Link code for your website" onfocus="this.select()">&lt;a href="{url}"&gt;{E(name)} on ProChuno: certificate and contact details&lt;/a&gt;</textarea><p class="note">To update your details, email <a href="mailto:info@prochuno.com?subject={urllib.parse.quote("Update listing: "+name)}">info@prochuno.com</a>.</p></section>
 <section class="panel"><h2>Questions about {E(name)}</h2>
 {''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}
@@ -643,7 +663,8 @@ def profile(r, others):
 # ---------- write everything
 # Shared context for the winter solar module. The home widget gets only the
 # reduced Nov-Dec-Jan view; the calculator page gets the full stored series.
-WINTER_BASE = {'site': SITE, 'site_relative': '', 'wa_num': WA_NUM, 'pvgis': WINTER_PVGIS}
+WINTER_BASE = {'site': SITE, 'site_relative': '', 'wa_num': WA_NUM, 'pvgis': WINTER_PVGIS,
+               'winter_counts': WINTER_COUNTS}
 WINTER_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,
                   scripts=WINTER_SCRIPT_SRC['widget'])
 WINTER_PAGE_CTX = dict(WINTER_BASE, home_data=WINTER_HOME_DATA, calc_data=WINTER_CALC_DATA,

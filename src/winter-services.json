@@ -1,1 +1,29 @@
-{}
+{
+  "alpha-renewables": [
+    {"service": "thermal", "source_url": "https://alphasolar.com.pk/solar-water-heaters-in-pakistan-2026-why-winter-decides-everything/", "checked_on": "2026-10-15"},
+    {"service": "cleaning", "source_url": "https://alphasolar.com.pk/solar-services/", "checked_on": "2026-10-15"},
+    {"service": "lithium", "source_url": "https://alphasolar.com.pk/fox-ess/", "checked_on": "2026-10-15"}
+  ],
+  "eco-cart": [
+    {"service": "lithium", "source_url": "https://ecocart.energy/blogs/news/solar-energy-solutions-in-lahore-a-complete-guide-to-solar-power-installation-amp-maintenance", "checked_on": "2026-10-15"}
+  ],
+  "penta-h": [
+    {"service": "cleaning", "source_url": "https://pentahenergy.com/services/operations-maintenance/", "checked_on": "2026-10-15"},
+    {"service": "lithium", "source_url": "https://pentahenergy.com/", "checked_on": "2026-10-15"}
+  ],
+  "premier-energy": [
+    {"service": "cleaning", "source_url": "https://premierenergy.com.pk/solar-services-in-pakistan/", "checked_on": "2026-10-15"}
+  ],
+  "primage": [
+    {"service": "lithium", "source_url": "https://primage.com.pk/about-us/", "checked_on": "2026-10-15"}
+  ],
+  "skyline-power-solution": [
+    {"service": "lithium", "source_url": "https://skylinepower.pk/residential-solution/", "checked_on": "2026-10-15"}
+  ],
+  "sympl-energy": [
+    {"service": "lithium", "source_url": "https://www.sympl.pk/about/hybrid/", "checked_on": "2026-10-15"}
+  ],
+  "wateen-solutions": [
+    {"service": "lithium", "source_url": "https://wateen.com/media/wateen-blog/battery-energy-storage-system-for-industries/", "checked_on": "2026-10-15"}
+  ]
+}
