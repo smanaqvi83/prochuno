@@ -38,6 +38,7 @@ import winter
 import solar_tools
 import prices
 import net_metering
+import indexnow
 WINTER_PVGIS = winter.load_pvgis()
 WSVC_EVIDENCE = winter_services.load()
 WSVC = winter_services.validate(WSVC_EVIDENCE, recs)
@@ -799,6 +800,9 @@ simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
 open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'Thanks for your review.', SITE+'thanks.html', []).replace('index, follow', 'noindex'), thanks_body))
+# IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
+open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
+open(f'{OUT}/version.txt', 'w').write(os.environ.get('COMMIT_REF', 'local') + '\n')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
 top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {n} listings' for c, n in cities.most_common())
 open(f'{OUT}/llms.txt', 'w').write(f'''# ProChuno

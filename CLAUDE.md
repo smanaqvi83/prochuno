@@ -43,6 +43,10 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - The plan is a proposal: implement only the phase Syed explicitly approves. It does not authorize site changes, outreach or deployment by itself.
 - This requirement applies only to SEO/AEO/GEO work. Existing source-data, review, design and publishing rules continue to apply; routine news and unrelated work retain their existing workflows.
 
+## IndexNow (Bing, Yandex)
+- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Netlify's `COMMIT_REF`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
+- Never delete or rename the `<KEY>.txt` key file the build writes, or change `KEY` without keeping the old file live.
+
 ## Agents in this repo
 - `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
 - `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked.
