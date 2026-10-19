@@ -213,7 +213,7 @@ SOLAR_CSS = """<style>
 .q-table tbody tr:last-child th,.q-table tbody tr:last-child td{border-bottom:0}
 .q-table ul{margin:0;padding-left:1.1em;display:grid;gap:3px}
 .q-col-label{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
-.guide{display:grid;gap:18px;max-width:78ch;min-width:0}
+.guide{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:78ch;min-width:0}
 .guide-answer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
 .guide h2{font-size:1.35rem;margin-top:6px}
 .guide h3{font-size:1.05rem;margin-top:4px}
@@ -433,7 +433,7 @@ def _guide_page(ctx):
 
 <section aria-labelledby="g-worksheet-h">
 <h2 id="g-worksheet-h">7. Put the quotes side by side</h2>
-<p>Use the <a href="../tools/solar-quote-comparison.html">solar quote comparison worksheet</a> to record two or three written quotes. It runs in your browser, and the page does not upload or save the figures. It shows cost per kWp and the gaps you have not recorded only when a quote has a positive total and system size.</p>
+<p>Use the <a href="../tools/solar-quote-comparison.html">solar quote comparison worksheet</a> to record two or three written quotes. It runs in your browser, and the page does not upload or save the figures. It shows cost per kWp and the gaps you have not recorded only when a quote has a positive total and system size. For a sense of current panel and battery rates before you negotiate, see <a href="solar-system-prices-pakistan.html">solar prices in Pakistan</a>.</p>
 </section>
 
 <section aria-labelledby="g-prochuno-h">

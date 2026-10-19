@@ -1,0 +1,71 @@
+{
+  "_readme": "Solar price reports for guides/solar-system-prices-pakistan.html. Add one row per dated, linked public price report; never invent or average figures. 'date' is when the source says its figures apply (or its last-updated date). Rows older than 60 days are hidden automatically; the page warns when the newest row is older than 30 days. Maintained by the solar-news agent.",
+  "rows": [
+    {
+      "item": "panels",
+      "spec": "A-grade N-type bifacial panels, 580–620 W, quoted by city (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta and others)",
+      "low": 38,
+      "high": 47,
+      "unit": "per_watt",
+      "date": "2026-10-17",
+      "source": "Daily Qudrat",
+      "url": "https://en.dailyqudrat.pk/107842/",
+      "seller": false
+    },
+    {
+      "item": "panels",
+      "spec": "A-grade Tier-1 N-type panels (LONGi, JA, Jinko, Canadian Solar, Trina, AstroEnergy, Inverex, Crown, AIKO), reference market rates",
+      "low": 38.5,
+      "high": 43,
+      "unit": "per_watt",
+      "date": "2026-10-01",
+      "source": "SolarPanelRates.net",
+      "url": "https://solarpanelrates.net/",
+      "seller": false
+    },
+    {
+      "item": "panels",
+      "spec": "B-grade panels (limited or no import documentation)",
+      "low": 25,
+      "high": 26,
+      "unit": "per_watt",
+      "date": "2026-10-01",
+      "source": "SolarPanelRates.net",
+      "url": "https://solarpanelrates.net/",
+      "seller": false
+    },
+    {
+      "item": "panels",
+      "spec": "Tier-1 standard N-type TOPCon (Jinko, JA, Trina)",
+      "low": 39.3,
+      "high": 43.75,
+      "unit": "per_watt",
+      "date": "2026-10-01",
+      "source": "Solar Citizen",
+      "url": "https://www.solarcitizen.com.pk/solar-panel-price-pakistan-today/",
+      "seller": true
+    },
+    {
+      "item": "panels",
+      "spec": "Tier-1 premium HPBC / HJT / ABC (LONGi X10, AIKO, Canadian Solar HJT)",
+      "low": 41.65,
+      "high": 46.2,
+      "unit": "per_watt",
+      "date": "2026-10-01",
+      "source": "Solar Citizen",
+      "url": "https://www.solarcitizen.com.pk/solar-panel-price-pakistan-today/",
+      "seller": true
+    },
+    {
+      "item": "batteries",
+      "spec": "Lithium battery bank, installed, GST included, battery only (no inverter)",
+      "low": 45000,
+      "high": 65000,
+      "unit": "per_kwh",
+      "date": "2026-10-16",
+      "source": "Solar Citizen",
+      "url": "https://www.solarcitizen.com.pk/lithium-battery-price-pakistan/",
+      "seller": true
+    }
+  ]
+}
