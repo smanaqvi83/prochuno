@@ -14,6 +14,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 |---|---|---|
 | `src/news.html` | One `<ol class="news" id="news-list">` block | Newest first, max 30 items, exact item markup below |
 | `src/reviews.json` | Approved customer reviews `{slug: [{rating, name, text, date}]}` | Only add reviews Syed has approved |
+| `src/prices.json` | Dated, linked solar price reports for the prices guide | One row per public report, figures copied as published, `seller: true` for sellers. Rows over 60 days old drop out automatically; `python3 src/prices.check.py` must pass |
 | `src/data.json` | Installer records from PPIB lists | Only change when Syed provides a new PPIB list; never invent fields |
 | `src/site.css`, `build.py` | Design and templates | Only when Syed asks for a design or page change |
 | `static/analytics.js` | GA4 and Clarity IDs | Only paste IDs Syed gives you |
