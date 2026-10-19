@@ -37,6 +37,7 @@ _wsvc_spec.loader.exec_module(winter_services)
 import winter
 import solar_tools
 import prices
+import net_metering
 WINTER_PVGIS = winter.load_pvgis()
 WSVC_EVIDENCE = winter_services.load()
 WSVC = winter_services.validate(WSVC_EVIDENCE, recs)
@@ -137,7 +138,7 @@ def footer(p):
   <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: category C-3 (2 October 2026), C-1 (25 October 2024) and C-2 (24 October 2024). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
   <p>Service tags come from each company’s own website, checked in October 2026. News items are short summaries written for this site, with a link to the original report.</p>
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
-  <p><a href="{p}methodology.html">How this directory works</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
+  <p><a href="{p}methodology.html">How this directory works</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
   <p>© 2026 ProChuno, prochuno.com</p>
 </footer>
 {INFO_JS}'''
@@ -513,7 +514,7 @@ def city_guide(c, rs):
 <li>Use the size calculator to get a rough system size from your bill: <a href="solar-calculator.html">solar size calculator</a>.</li>
 <li>Filter this list by category and validity, and tick Compare on up to three companies.</li>
 <li>Ask each for its current AEDB certificate, a site survey and a written quote for the same size and backup.</li>
-<li>Check current net-metering / net-billing terms and the application process on <a href="{link}" target="_blank" rel="noopener">{E(co)}’s official page</a>.</li>
+<li>Check current net-metering / net-billing terms and the application process on <a href="{link}" target="_blank" rel="noopener">{E(co)}’s official page</a>, and read <a href="guides/net-metering-pakistan.html">how net billing works</a>.</li>
 </ol>
 {''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}
 </section>'''
@@ -731,7 +732,7 @@ CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calcu
 <p id="c-roof"></p>
 <p id="c-inst"></p>
 <div class="actions"><a class="btn" id="c-list" href="index.html#installers">See valid installers</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
-<p class="hint">Net-metering and net-billing terms change. Ask the installer and your electricity distribution company what applies to you today.</p>
+<p class="hint">Net-metering and net-billing terms change. Ask the installer and your electricity distribution company what applies to you today, and read <a href="guides/net-metering-pakistan.html">how net billing affects system size</a>.</p>
 </div></section>
 <section class="panel" aria-labelledby="chk-h"><h2 id="chk-h">Before you sign with an installer</h2>
 <ul class="checks">
@@ -792,6 +793,8 @@ for _sp in solar_tools.build_pages({'site': SITE}):
 # stale rows drop out automatically (see src/prices.py).
 _pp = prices.build_page({'site': SITE, 'today': TODAY})
 simple_page(_pp['fname'], _pp['title'], _pp['desc'], _pp['inner'], _pp['ld'], extra=solar_tools.SOLAR_CSS)
+_nm = net_metering.build_page({'site': SITE, 'today': TODAY})
+simple_page(_nm['fname'], _nm['title'], _nm['desc'], _nm['inner'], _nm['ld'], extra=solar_tools.SOLAR_CSS)
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -815,6 +818,7 @@ Key facts:
 - [Solar quote comparison worksheet: browser-only side-by-side comparison]({SITE}tools/solar-quote-comparison.html)
 - [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
 - [Solar prices in Pakistan: dated per-watt panel and per-kWh battery ranges from linked reports]({SITE}{prices.FNAME})
+- [Net metering and net billing in Pakistan: NEPRA Prosumer Regulations 2026 and how to apply]({SITE}{net_metering.FNAME})
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
@@ -828,7 +832,7 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
-SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME]
+SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME]
 urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
