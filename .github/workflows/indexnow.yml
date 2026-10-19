@@ -1,0 +1,27 @@
+# After each push to main, wait until Netlify has deployed that commit, then
+# tell IndexNow engines (Bing, Yandex) which URLs changed. Google does not use IndexNow.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Also submit every installer profile
+        type: boolean
+        default: true
+concurrency: indexnow
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: python3 build.py
+      - name: Submit changed URLs
+        run: |
+          # Profiles change only with new list data or reviews; otherwise send the ~45 main pages.
+          if [ "${{ inputs.all }}" = "true" ] || git diff --name-only HEAD~1 HEAD | grep -qE '^src/(data|reviews)\.json$'; then ALL=--all; fi
+          python3 src/indexnow.py --wait-for "$GITHUB_SHA" $ALL
