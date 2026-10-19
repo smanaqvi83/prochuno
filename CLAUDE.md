@@ -7,7 +7,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
   (home, 33 city pages, ~576 installer profiles, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
 - **Netlify builds on every push to `main`** (see `netlify.toml`). Never commit `prochuno-site/` — it is gitignored.
-- Domain DNS and HTTPS are on Netlify DNS. Email (Spacemail) MX/TXT records live in Netlify DNS too — never delete them.
+- Domain DNS is on Spaceship's default nameservers (moved back from Netlify DNS so Spacemail works); the site is still hosted on Netlify. Email (Spacemail) MX/TXT records live in Spaceship DNS — never delete them.
 
 ## Files you may edit
 | File | What it is | Rules |
