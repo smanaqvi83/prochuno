@@ -37,7 +37,7 @@ Terms: **SEO** = organic search ranking. **AEO** = clear, self-contained answers
 | D4 | First new tool: quote comparison worksheet | **Approved by Syed, 18 Oct 2026 as part of the scoped slice; see D8** |
 | D5 | Owner for official list updates, editorial review, tariff/price upkeep | **Syed declined manual ownership (19 Oct 2026).** Prices approved as agent-maintained: `solar-news` adds dated, linked price reports weekly to `src/prices.json`; the build hides rows over 60 days old and warns after 30. Net-metering guide published without an owner as a durable explainer with a dated timeline and a 90-day review warning. Official-list upkeep remains open |
 | D6 | Monthly time/budget; free tools first (Search Console, Bing, GA4) | **Open** |
-| D7 | Installer outreach (badge, profile claims) | **Needs separate approval** |
+| D7 | Installer outreach (badge, profile claims) | **Needs separate approval.** Playbook, templates and target counts ready in [TRAFFIC-PLAN.md](TRAFFIC-PLAN.md) §2 (20 Oct 2026); Syed sends, agents only draft |
 | D8 | Scoped first SEO content/tool slice: choosing-an-installer guide + quote comparison worksheet | **Approved by Syed, 18 Oct 2026; deployed to production. Does not approve the remaining Phase 2/3 tasks** |
 
 Update this table when Syed decides. An agent must not change a status from "Awaiting"/"Open" to "Approved" on its own.
@@ -254,6 +254,8 @@ Add one line per completed task: date · who (Syed / agent name) · what · resu
 - 2026-10-13 · earlier agent session · First draft of plan written from keyword export and repository review.
 
 ## 10. Agent handoff and expansion recommendation (14 October 2026)
+
+> **Superseded for current work (20 Oct 2026):** start from [TRAFFIC-PLAN.md](TRAFFIC-PLAN.md): Search Console diagnosis, outreach (D7), Facebook/forum distribution, indexing upkeep and checkpoints. PR #9 below has since been merged; the rest of this section is history.
 
 - Current work is draft PR #9, `codex/compact-home-prototype`. Production `main` remains unchanged by this prototype. Read the PR and this plan before continuing.
 - Implemented: 12 initial homepage cards; full-directory filtering, sorting and three-company comparison; retry/city fallback; remembered city in the finder; full-set review controls; content-hashed lazy data. City/profile HTML stays crawlable. Checks and measured results are in §9.
