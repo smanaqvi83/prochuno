@@ -56,6 +56,7 @@ h2{font:800 1.5rem/1.15 var(--font);font-stretch:var(--wide);letter-spacing:-.01
 .hero h1{font:800 clamp(2.1rem,5.6vw,3.6rem)/1.02 var(--font);font-stretch:var(--wide);letter-spacing:-.02em;max-width:17ch}
 .hero .lede{margin:0;font-size:1.1rem;line-height:1.55;color:#D7E0EE;max-width:58ch}
 .hero .lede strong{color:#fff;font-weight:600}
+.hero .lede a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .finder{display:flex;flex-wrap:wrap;gap:10px;background:var(--surface);padding:10px;border-radius:16px;max-width:860px}
 .finder .search{flex:2 1 260px}
 .finder select{flex:1 1 180px;min-width:0;font:inherit;color:var(--ink);padding:13px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}

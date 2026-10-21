@@ -459,7 +459,7 @@ def home_body(p='', home_json=''):
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <h1>Find solar companies and installers in Pakistan</h1>
-  <p class="lede">ProChuno is an independent directory built from PPIB’s published lists of certified solar installers. Compare <strong>{N} solar companies in {len(cities)} cities</strong> for homes, shops, farms and factories by city, category and validity date, then contact them directly. Every listing shows its certificate number and the list it came from.</p>
+  <p class="lede">ProChuno is an independent directory built from PPIB’s published lists of certified solar installers. Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> for homes, shops, farms and factories by city, category and validity date, then contact them directly. Every listing shows its certificate number and the list it came from.</p>
   {finder()}
   <p class="factline"><b>{NCUR}</b> listings have a validity date still ahead, and <b>{NHIST}</b> have lapsed and may have renewed. Data checked {fdate(DATA_DATE.isoformat())}; confirm certification with the installer before you book.</p>
 </header>
@@ -533,7 +533,7 @@ def city_page(c):
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <h1>Solar companies and installers in {E(c)}</h1>
-  <p class="lede"><strong>{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</strong> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. <strong>{nv} of {len(rs)}</strong> are marked Valid because the validity date printed on the PPIB list is {fdate(TODAY.isoformat())} or later; the other {len(rs)-nv} are Lapsed, which may only mean a renewal isn’t on the list yet, so ask for the current certificate. Then call or WhatsApp them directly.</p>
+  <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. <strong>{nv} of {len(rs)}</strong> are marked Valid because the validity date printed on the PPIB list is {fdate(TODAY.isoformat())} or later; the other {len(rs)-nv} are Lapsed, which may only mean a renewal isn’t on the list yet, so ask for the current certificate. Then call or WhatsApp them directly.</p>
   {finder(city=c)}
   <p class="factline"><b>{sum(1 for r in rs if r['status']=='current')}</b> of these have a validity date still ahead. Data checked {fdate(DATA_DATE.isoformat())}.</p>
 </header>
