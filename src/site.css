@@ -108,6 +108,8 @@ section.block{padding-block:48px 0}
 .sort select{font:inherit;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .tofilters{display:none}
 @media (max-width:979px){.tofilters{display:inline-flex}}
+.rail-done{display:none}
+@media (max-width:979px){.dir.collapsible .rail{display:none}.dir.collapsible.open .rail{display:grid}.rail-done{display:inline-flex;justify-content:center}.rail{scroll-margin-top:84px}.rail:focus{outline:none}}
 
 /* Listing */
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}

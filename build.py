@@ -224,7 +224,7 @@ def rail(city=None, has_review=False):
     # in the set, so the home page never advertises an empty review filter.
     mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
     mrattr = '' if has_review else ' disabled'
-    return f'''<aside class="rail" id="filters" aria-label="Filters">
+    return f'''<aside class="rail" id="filters" aria-label="Filters" tabindex="-1">
 <h2>Filter installers</h2>
 <div class="field"><label for="q">Search</label><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, area, phone or certificate" autocomplete="off"></div></div>
 {cityfield}
@@ -237,6 +237,7 @@ def rail(city=None, has_review=False):
 <p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service in this directory yet. We do not reassign an existing maintenance or battery tag to it.</p>{winter_source_note}{winter_empty}</div>
 <div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
+<button type="button" class="btn rail-done" id="rail-done">Show results</button>
 </aside>'''
 
 JS = r'''
@@ -284,7 +285,7 @@ JS = r'''
   if(city){let saved='';try{saved=localStorage.getItem('city')||''}catch(e){} if(saved&&[...city.options].some(o=>o.value===saved)) city.value=saved;}
   sortCards(); apply();
   const fin=$('#finder'); if(fin){ const fq=$('#fq'), fc=$('#fcity'); if(fc&&city) fc.value=city.value;
-    fin.addEventListener('submit',e=>{e.preventDefault(); q.value=fq.value; if(fc&&city) city.value=fc.value; apply(); $('#installers').scrollIntoView();}); }
+    fin.addEventListener('submit',e=>{e.preventDefault(); q.value=fq.value; if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
   // compare up to three
   const bar=$('#cmpbar'), dlg=$('#cmpdlg'), boxes=$$('.cmpbox');
   function chosen(){return boxes.filter(b=>b.checked);}
@@ -319,6 +320,17 @@ def finder(city=None):
     sel = '' if city else f'<select id="fcity" aria-label="City">{city_options()}</select>'
     return f'''<form class="finder" id="finder" role="search"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Company, area, phone or certificate" aria-label="Search installers" autocomplete="off"></div>{sel}<button class="btn" type="submit">Find installers</button></form>'''
 
+# Phones and tablets (<980px): results come first and the filter panel opens from the
+# "Filters" button (a disclosure: aria-expanded/aria-controls). Without JS the panel
+# simply stays open, as before. Desktop keeps the sticky sidebar.
+FILTER_TOGGLE_JS = """<script>(function(){var d=document.querySelector('#installers .dir'),b=document.getElementById('tofilters'),r=document.getElementById('filters'),k=document.getElementById('rail-done'),res=document.querySelector('#installers .results');if(!d||!b||!r||!res)return;d.classList.add('collapsible');
+function act(){var n=0;['q','city','size','svc'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)n++;});var m=document.getElementById('minrating');if(m&&+m.value)n++;var st=r.querySelector('#status [aria-pressed=true]');if(st&&st.dataset.v)n++;return n;}
+function label(){var o=d.classList.contains('open'),n=act();b.textContent=o?'Hide filters':(n?'Filters ('+n+')':'Filters');}
+function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));label();}
+['input','change','click'].forEach(function(t){r.addEventListener(t,function(){setTimeout(label,0);});});label();
+b.addEventListener('click',function(){var o=!d.classList.contains('open');set(o);if(o){r.scrollIntoView({block:'start'});r.focus({preventScroll:true});}});
+if(k)k.addEventListener('click',function(){set(false);res.scrollIntoView({block:'start'});b.focus({preventScroll:true});});})();</script>"""
+
 def directory(rs, p, city=None):
     rs = sorted(rs, key=sortkey)
     return f'''<section class="block" id="installers" aria-labelledby="inst-h">
@@ -326,7 +338,7 @@ def directory(rs, p, city=None):
 <div class="dir">
 {rail(city)}
 <div class="results">
-<div class="resbar"><p class="count" id="count" aria-live="polite">{len(rs)} installers</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option><option value="rating" disabled>Highest rated (no reviews yet)</option></select></div><a class="btn ghost tofilters" href="#filters">Filters</a></div>
+<div class="resbar"><p class="count" id="count" aria-live="polite">{len(rs)} installers</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option><option value="rating" disabled>Highest rated (no reviews yet)</option></select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
 <ul class="list" id="list">
 {chr(10).join(card(r, p) for r in rs)}
 </ul>
@@ -334,6 +346,7 @@ def directory(rs, p, city=None):
 </div>
 </div>
 </section>
+{FILTER_TOGGLE_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -354,7 +367,7 @@ def home_directory(rs, p, json_name):
 <div class="dir">
 {rail(None, has_review=has_review)}
 <div class="results">
-<div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers · recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{rating_opt}</select></div><a class="btn ghost tofilters" href="#filters">Filters</a></div>
+<div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers · recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{rating_opt}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
 <div class="dir-status" id="dir-status" role="status" aria-live="polite"></div>
 <ul class="list" id="list" aria-busy="false">
 {chr(10).join(card(r, p) for r in initial)}
@@ -364,6 +377,7 @@ def home_directory(rs, p, json_name):
 </div>
 </div>
 </section>
+{FILTER_TOGGLE_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn" aria-live="polite">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -459,13 +473,13 @@ def home_body(p='', home_json=''):
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <h1>Find solar companies and installers in Pakistan</h1>
-  <p class="lede">ProChuno is an independent directory built from PPIB’s published lists of certified solar installers. Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> for homes, shops, farms and factories by city, category and validity date, then contact them directly. Every listing shows its certificate number and the list it came from.</p>
+  <p class="lede">Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> from PPIB’s certified installer lists, an independent directory. Check each certificate and validity date, then contact installers directly.</p>
   {finder()}
-  <p class="factline"><b>{NCUR}</b> listings have a validity date still ahead, and <b>{NHIST}</b> have lapsed and may have renewed. Data checked {fdate(DATA_DATE.isoformat())}; confirm certification with the installer before you book.</p>
+  <p class="factline"><b>{NCUR}</b> valid · <b>{NHIST}</b> lapsed (may have renewed) · data checked {fdate(DATA_DATE.isoformat())}. Confirm certification before you book.</p>
 </header>
 <main>
-{latest}
 {home_directory(recs, p, home_json)}
+{latest}
 {winter.home_widget_section(WINTER_CTX)}
 {cities_section(p)}
 {news}
@@ -533,9 +547,9 @@ def city_page(c):
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <h1>Solar companies and installers in {E(c)}</h1>
-  <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s lists of installers certified under the AEDB (Certification) Regulations, 2021. <strong>{nv} of {len(rs)}</strong> are marked Valid because the validity date printed on the PPIB list is {fdate(TODAY.isoformat())} or later; the other {len(rs)-nv} are Lapsed, which may only mean a renewal isn’t on the list yet, so ask for the current certificate. Then call or WhatsApp them directly.</p>
+  <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
-  <p class="factline"><b>{sum(1 for r in rs if r['status']=='current')}</b> of these have a validity date still ahead. Data checked {fdate(DATA_DATE.isoformat())}.</p>
+  <p class="factline"><b>{nv}</b> valid · <b>{len(rs)-nv}</b> lapsed (may only mean a renewal isn’t listed yet, so ask for the current certificate) · data checked {fdate(DATA_DATE.isoformat())}.</p>
 </header>
 <main>
 {directory(rs, '', c)}

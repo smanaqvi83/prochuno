@@ -445,8 +445,8 @@
         visible = step;
         ensureFull();
         render();
-        var inst = document.getElementById('installers');
-        if (inst) inst.scrollIntoView();
+        var res = document.querySelector('#installers .results');
+        if (res) res.scrollIntoView();
       });
     }
 
