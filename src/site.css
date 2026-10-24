@@ -73,7 +73,9 @@ h2{font:800 1.5rem/1.15 var(--font);font-stretch:var(--wide);letter-spacing:-.01
    number is repeated in the footer and on the Get listed button. */
 @media (max-width:560px){.topbar{gap:14px}}
 @media (max-width:420px){.brand-sub{display:none}.topbar{gap:10px}}
-@media (max-width:360px){.topcall{display:none}}
+/* .topbar .topcall and .topbar .btn beat the later single-class rules regardless of order. */
+@media (max-width:380px){.themetoggle{width:34px;height:34px}.topbar .btn{padding:11px 12px}}
+@media (max-width:360px){.topbar .topcall{display:none}}
 @media (max-width:380px){.topbar{gap:8px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 .95rem/1 var(--font);padding:11px 16px;border-radius:10px;background:var(--sun);color:var(--sun-ink);text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer}
 .btn:hover{background:#E19500}
