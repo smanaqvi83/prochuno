@@ -19,6 +19,7 @@ NEWS = open('src/news.html').read()
 GJS = open('src/google-rating.js').read()
 HELPER_JS = open('src/helper.js.html').read()
 PREVIEW_JS = open('src/preview.js.html').read()
+THEME_JS = open('src/theme.js').read()
 # Home-only compact directory script (city pages keep the inline JS below).
 HOME_DIR_JS = open('src/home-directory.js').read()
 HOME_JS = '<script>\n' + HOME_DIR_JS + '\n</script>'
@@ -133,6 +134,7 @@ def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
   <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro · <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
+  <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
   <a class="btn" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
 </nav>'''
@@ -427,6 +429,10 @@ def head(title, desc, canon, ld, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prochuno.com/assets/og.png">
+<meta name="theme-color" content="#F5F7FA">
+<script>
+{THEME_JS}
+</script>
 {FONTS}
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)}
 <style>
