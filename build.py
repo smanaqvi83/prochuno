@@ -854,6 +854,8 @@ Key facts:
 - [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
 - [Solar prices in Pakistan: dated per-watt panel and per-kWh battery ranges from linked reports]({SITE}{prices.FNAME})
 - [Net metering and net billing in Pakistan: NEPRA Prosumer Regulations 2026 and how to apply]({SITE}{net_metering.FNAME})
+- [Solar quotes from certified installers: one request, up to three listed installers]({SITE}{quote_desk.FNAME})
+- [Solar payback calculator: net billing compared with net metering, browser-only arithmetic]({SITE}{payback.FNAME})
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)

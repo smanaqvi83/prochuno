@@ -86,8 +86,7 @@ def _page_graph(site, canonical, name, description):
                 "@id": canonical + "#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "ProChuno", "item": site},
-                    {"@type": "ListItem", "position": 2, "name": "Solar tools", "item": site + "tools/solar-quote-comparison.html"},
-                    {"@type": "ListItem", "position": 3, "name": name, "item": canonical},
+                    {"@type": "ListItem", "position": 2, "name": name, "item": canonical},
                 ],
             },
         ],
@@ -123,11 +122,10 @@ def build_page(ctx):
     site = ctx["site"]
     today = ctx["today"]
     canonical = site + FNAME
-    title = "Solar payback calculator under net billing, Pakistan | ProChuno"
+    title = "Is solar worth it in Pakistan? Payback calculator | ProChuno"
     description = (
-        "Work out how long a rooftop solar system takes to pay for itself in Pakistan under net billing: "
-        "enter your system size, installed cost, per-unit rate and buy-back rate. Compares net billing with "
-        "the old net metering. Runs in your browser; nothing is uploaded."
+        "How long solar takes to pay back in Pakistan under net billing. Enter your cost, tariff and "
+        "buy-back rate; it compares net billing with net metering."
     )
 
     stale = ""
@@ -146,7 +144,7 @@ def build_page(ctx):
         f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in STEPS
     )
 
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Solar tools / Payback calculator</p>
+    inner = """<p class="crumb"><a href="../index.html">Home</a> / Payback calculator</p>
 <header class="phead">
 <h1>Will a solar system pay for itself under net billing?</h1>
 <p class="note pb-intro">Enter your own figures to see the monthly saving and the payback period, and how the same system compares with the old net metering rules. Runs in your browser; nothing is uploaded or saved.</p>
@@ -154,15 +152,16 @@ def build_page(ctx):
 
 <div class="guide">
 <section class="guide-answer pb-intro" aria-labelledby="pb-answer-h">
-<h2 id="pb-answer-h">The short answer</h2>
+<h2 id="pb-answer-h">How long does rooftop solar take to pay back in Pakistan now?</h2>
 __STALE__
-<p>Under net billing, a new system still saves money, but it pays back more slowly than the three-to-four-year paybacks people quote from the net-metering years. The reason is simple: <strong>a unit you use yourself is worth your full per-unit rate, while a unit you export is worth only the buy-back rate.</strong> So the number that now decides your payback is how much of your own generation you use during the day, not how much you export.</p>
+<p><strong>In most cases, yes, it still pays for itself &mdash; but more slowly than the three-to-four-year paybacks people quote from the net-metering years.</strong> The reason is simple: <strong>a unit you use yourself is worth your full per-unit rate, while a unit you export is worth only the buy-back rate.</strong> So the number that now decides your payback is how much of your own generation you use during the day, not how much you export.</p>
 <p>The case that got worse in 2026 is the biggest one: a system sized to cover your whole monthly bill and export the surplus. The case that still works is a system sized to your daytime load.</p>
 </section>
 
 <section class="panel" aria-labelledby="pb-in-h">
 <h2 id="pb-in-h">Your numbers</h2>
 <p class="hint">Nothing is prefilled for installed cost or your per-unit rate: both come from your own paperwork.</p>
+<noscript><p class="hint"><strong>The calculator needs JavaScript.</strong> The method, the reported buy-back rate, the limits and the sources are all on this page without it, and the <a href="../guides/net-metering-pakistan.html">net billing guide</a> explains the rules in full.</p></noscript>
 <form class="pb-form" id="p-form" novalidate>
 <div class="pb-grid">
 <div class="field"><label for="p-kw">System size (kWp)</label><input id="p-kw" type="number" inputmode="decimal" min="0.5" max="2000" step="0.5" value="10"><p class="hint">A typical house is 5 to 10 kWp. <a href="../solar-calculator.html">Size it from your bill</a>.</p></div>

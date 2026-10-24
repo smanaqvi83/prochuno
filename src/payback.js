@@ -79,6 +79,21 @@
       '</td><td class="num">' + yrs(s.payback) + '</td></tr>';
   }
 
+  var tracked = false;
+
+  function track(i, s) {
+    // One completion event per view: enough to measure tool use, no noise.
+    if (tracked || !window.gtag) return;
+    tracked = true;
+    try {
+      gtag('event', 'payback_calculated', {
+        system_kw_band: i.kw <= 5 ? 'up-to-5' : i.kw <= 15 ? '5-15' : i.kw <= 250 ? '15-250' : 'over-250',
+        self_use_band: i.self < 40 ? 'under-40' : i.self <= 70 ? '40-70' : 'over-70',
+        payback_band: !isFinite(s.payback) ? 'none' : s.payback <= 5 ? 'up-to-5y' : s.payback <= 10 ? '5-10y' : 'over-10y'
+      });
+    } catch (e) {}
+  }
+
   function update() {
     var err = el('p-error');
     var promptEl = el('p-prompt');
@@ -172,6 +187,7 @@
     tbody.innerHTML = rows.join('');
 
     out.hidden = false;
+    track(i, s);
   }
 
   function reset() {

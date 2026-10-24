@@ -85,6 +85,15 @@ FORM_JS = """(function(){
   f.addEventListener('input', sync);
   f.addEventListener('change', sync);
   sync();
+
+  // GA4 events for the two actions that matter on this page (see the traffic
+  // plan's measurement section). Guarded: gtag only exists on prochuno.com.
+  f.addEventListener('submit', function () {
+    if (window.gtag) { try { gtag('event', 'quote_request_submit', { need: label('need'), city: val('city') }); } catch (e) {} }
+  });
+  if (wa) wa.addEventListener('click', function () {
+    if (window.gtag) { try { gtag('event', 'quote_whatsapp_click', {}); } catch (e) {} }
+  });
 })();"""
 
 
@@ -179,11 +188,10 @@ def build_pages(ctx):
     today = ctx["today"]
     cities = ctx["cities"]
     canonical = site + FNAME
-    title = "Get 3 written solar quotes from certified installers | ProChuno"
+    title = "Solar quotes from certified installers in Pakistan | ProChuno"
     description = (
-        "Send your electricity bill details once and ProChuno passes your request to up to three "
-        "AEDB-certified solar installers currently listed in your city, so you can compare three "
-        "written quotes. Free for homeowners."
+        "Send your bill details once; up to three AEDB-certified solar installers in your city get "
+        "the request so you can compare written quotes. Free for homeowners."
     )
     city_opts = '<option value="">Choose your city</option>' + "".join(
         '<option value="%s">%s</option>' % (E(c), E(c)) for c in cities

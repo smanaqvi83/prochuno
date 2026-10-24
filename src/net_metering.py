@@ -92,7 +92,7 @@ def build_page(ctx):
 <li><strong>Consider a battery carefully.</strong> A battery stores daytime surplus for the evening instead of exporting it cheaply, but it adds a large cost. Compare quotes with and without one.</li>
 <li><strong>Know your limits.</strong> New systems are capped at your sanctioned load, and a DISCO can refuse new applications on a transformer that already carries a lot of solar.</li>
 </ul>
-<p>The <a href="../solar-calculator.html">solar size calculator</a> sizes a system to offset your monthly units. Under net billing, treat that as an upper limit and ask installers for a design matched to your daytime use.</p>
+<p>The <a href="../solar-calculator.html">solar size calculator</a> sizes a system to offset your monthly units. Under net billing, treat that as an upper limit and ask installers for a design matched to your daytime use. To see what that does to a payback in rupees, use the <a href="../tools/solar-payback-calculator.html">solar payback calculator</a>.</p>
 </section>
 
 <section aria-labelledby="n-apply-h">
