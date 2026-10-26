@@ -19,6 +19,7 @@ NEWS = open('src/news.html').read()
 GJS = open('src/google-rating.js').read()
 HELPER_JS = open('src/helper.js.html').read()
 PREVIEW_JS = open('src/preview.js.html').read()
+THEME_JS = open('src/theme.js').read()
 # Home-only compact directory script (city pages keep the inline JS below).
 HOME_DIR_JS = open('src/home-directory.js').read()
 HOME_JS = '<script>\n' + HOME_DIR_JS + '\n</script>'
@@ -38,6 +39,8 @@ import winter
 import solar_tools
 import prices
 import net_metering
+import quote_desk
+import payback
 import indexnow
 WINTER_PVGIS = winter.load_pvgis()
 WSVC_EVIDENCE = winter_services.load()
@@ -131,6 +134,7 @@ def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
   <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro · <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
+  <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
   <a class="btn" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
 </nav>'''
@@ -139,7 +143,7 @@ def footer(p):
   <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: category C-3 (2 October 2026), C-1 (25 October 2024) and C-2 (24 October 2024). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
   <p>Service tags come from each company’s own website, checked in October 2026. News items are short summaries written for this site, with a link to the original report.</p>
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
-  <p><a href="{p}methodology.html">How this directory works</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
+  <p><a href="{p}get-quotes.html">Get 3 quotes</a> · <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a> · <a href="{p}methodology.html">How this directory works</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
   <p>© 2026 ProChuno, prochuno.com</p>
 </footer>
 {INFO_JS}'''
@@ -425,6 +429,10 @@ def head(title, desc, canon, ld, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prochuno.com/assets/og.png">
+<meta name="theme-color" content="#F5F7FA">
+<script>
+{THEME_JS}
+</script>
 {FONTS}
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)}
 <style>
@@ -534,6 +542,12 @@ def city_guide(c, rs):
 {''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}
 </section>'''
 
+def quote_cta(c):
+    return (f'<section class="panel" aria-labelledby="cta-q-h"><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
+            f'<p>Send your bill details once and ProChuno passes the request to up to three installers currently listed '
+            f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p>'
+            f'<p><a class="btn" href="get-quotes.html">Request 3 written quotes</a></p></section>')
+
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
     latest, news = latest_and_news()
@@ -552,6 +566,7 @@ def city_page(c):
   <p class="factline"><b>{nv}</b> valid · <b>{len(rs)-nv}</b> lapsed (may only mean a renewal isn’t listed yet, so ask for the current certificate) · data checked {fdate(DATA_DATE.isoformat())}.</p>
 </header>
 <main>
+{quote_cta(c)}
 {directory(rs, '', c)}
 {winter.city_winter_section(WINTER_CTX, c)}
 {city_guide(c, rs)}
@@ -724,7 +739,7 @@ simple_page('methodology.html','How ProChuno works | Methodology and sources','H
   f'<p class="crumb"><a href="index.html">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
-  '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
+  '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
 CALC_JS = open('src/calc.js').read()
 CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": cslug(c) + ".html"} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
 CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
@@ -746,7 +761,7 @@ CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calcu
 <p id="c-hyb" hidden>A hybrid system also needs a battery and inverter sized to the appliances you want to run during outages. This estimate covers the panels only, so tell each installer which appliances those are.</p>
 <p id="c-roof"></p>
 <p id="c-inst"></p>
-<div class="actions"><a class="btn" id="c-list" href="index.html#installers">See valid installers</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
+<div class="actions"><a class="btn" id="c-list" href="index.html#installers">See valid installers</a><a class="btn ghost" href="tools/solar-payback-calculator.html">Will it pay back?</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
 <p class="hint">Net-metering and net-billing terms change. Ask the installer and your electricity distribution company what applies to you today, and read <a href="guides/net-metering-pakistan.html">how net billing affects system size</a>.</p>
 </div></section>
 <section class="panel" aria-labelledby="chk-h"><h2 id="chk-h">Before you sign with an installer</h2>
@@ -810,6 +825,14 @@ _pp = prices.build_page({'site': SITE, 'today': TODAY})
 simple_page(_pp['fname'], _pp['title'], _pp['desc'], _pp['inner'], _pp['ld'], extra=solar_tools.SOLAR_CSS)
 _nm = net_metering.build_page({'site': SITE, 'today': TODAY})
 simple_page(_nm['fname'], _nm['title'], _nm['desc'], _nm['inner'], _nm['ld'], extra=solar_tools.SOLAR_CSS)
+# Quote desk (Netlify Forms, no backend) and the browser-only payback
+# calculator. Neither page carries rupee figures of its own: the buy-back
+# rate is a dated, linked report and the rest is entered by the visitor.
+for _pd in quote_desk.build_pages({'site': SITE, 'today': TODAY, 'cities': [c for c, _ in cities.most_common()]}):
+    simple_page(_pd['fname'], _pd['title'], _pd['desc'], _pd['inner'], _pd['ld'],
+                robots=_pd.get('robots', 'index, follow'), extra=_pd.get('extra', ''))
+_pb = payback.build_page({'site': SITE, 'today': TODAY})
+simple_page(_pb['fname'], _pb['title'], _pb['desc'], _pb['inner'], _pb['ld'], extra=_pb['extra'])
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -817,7 +840,7 @@ open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'T
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
 open(f'{OUT}/version.txt', 'w').write(os.environ.get('COMMIT_REF', 'local') + '\n')
-open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
+open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /thanks-quote.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
 top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {n} listings' for c, n in cities.most_common())
 open(f'{OUT}/llms.txt', 'w').write(f'''# ProChuno
 
@@ -837,6 +860,8 @@ Key facts:
 - [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
 - [Solar prices in Pakistan: dated per-watt panel and per-kWh battery ranges from linked reports]({SITE}{prices.FNAME})
 - [Net metering and net billing in Pakistan: NEPRA Prosumer Regulations 2026 and how to apply]({SITE}{net_metering.FNAME})
+- [Solar quotes from certified installers: one request, up to three listed installers]({SITE}{quote_desk.FNAME})
+- [Solar payback calculator: net billing compared with net metering, browser-only arithmetic]({SITE}{payback.FNAME})
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
@@ -850,7 +875,7 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
-SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME]
+SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME]
 urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))

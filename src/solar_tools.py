@@ -287,7 +287,7 @@ def _worksheet_page(ctx):
 <li>Compare the gaps and the written terms. This worksheet does not review the design or approve any quote.</li>
 </ul>
 <p class="note"><strong>Estimate and organisation aid only.</strong> A quote based on a phone call is not a site survey. Ask for a site survey, a written scope and the model numbers before you pay.</p>
-<p class="note">Read the <a href="../guides/choose-solar-installer.html">guide to choosing a solar installer</a> for the checks behind these fields. For a rough system size from your bill, use the <a href="../solar-calculator.html">solar size calculator</a>.</p>
+<p class="note">Read the <a href="../guides/choose-solar-installer.html">guide to choosing a solar installer</a> for the checks behind these fields. For a rough system size from your bill, use the <a href="../solar-calculator.html">solar size calculator</a>, and to check whether a quote pays back under net billing, use the <a href="solar-payback-calculator.html">payback calculator</a>.</p>
 </section>
 <section class="worksheet" aria-labelledby="q-quotes-h">
 <div class="head"><h2 id="q-quotes-h">Your quotes</h2><p class="hint">Fill in two or three columns. Leave a field blank if the quote does not state it.</p></div>
@@ -433,6 +433,7 @@ def _guide_page(ctx):
 
 <section aria-labelledby="g-worksheet-h">
 <h2 id="g-worksheet-h">7. Put the quotes side by side</h2>
+<p>Need the quotes in the first place? <a href="../get-quotes.html">Ask ProChuno for three written quotes</a> from installers currently listed for your city; the list is free to use and nobody is ranked or recommended.</p>
 <p>Use the <a href="../tools/solar-quote-comparison.html">solar quote comparison worksheet</a> to record two or three written quotes. It runs in your browser, and the page does not upload or save the figures. It shows cost per kWp and the gaps you have not recorded only when a quote has a positive total and system size. For a sense of current panel and battery rates before you negotiate, see <a href="solar-system-prices-pakistan.html">solar prices in Pakistan</a>.</p>
 </section>
 

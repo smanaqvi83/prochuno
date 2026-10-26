@@ -155,7 +155,7 @@ def build_page(ctx, rows=None):
 </section>
 <section aria-labelledby="p-find-h">
 <h2 id="p-find-h">Get real quotes</h2>
-<p>Quotes from installers on the PPIB certified lists are the reliable price. Find them by city in the <a href="../index.html#installers">ProChuno directory</a>, then read <a href="choose-solar-installer.html">how to choose a solar installer</a> before you pay.</p>
+<p>Quotes from installers on the PPIB certified lists are the reliable price. Find them by city in the <a href="../index.html#installers">ProChuno directory</a>, then read <a href="choose-solar-installer.html">how to choose a solar installer</a> before you pay. Before you compare payback periods, check them against the <a href="../tools/solar-payback-calculator.html">payback calculator</a>, which shows what each exported unit is worth under net billing.</p>
 </section>
 <section class="guide-sources" aria-labelledby="p-sources-h">
 <h2 id="p-sources-h">How these prices are collected</h2>
