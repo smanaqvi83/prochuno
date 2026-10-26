@@ -171,6 +171,7 @@ __STALE__
 <div class="field"><label for="p-yieldM">Generation per kWp per month (kWh)</label><input id="p-yieldM" type="number" inputmode="numeric" min="40" max="250" step="5" value="125"><p class="hint">Planning assumption of __YIELD_RANGE__ units per kWp per month for a well-sited rooftop system. Lower it for shade, dust or a poor tilt.</p></div>
 <div class="field"><label for="p-self">Share of generation you use on site (%)</label><input id="p-self" type="number" inputmode="numeric" min="0" max="100" step="5" value="60"><p class="hint">The part used while the sun is up: air conditioners, pumps, shop or office load. Exports are the rest.</p></div>
 <div class="field"><label for="p-buyback">Buy-back rate for exported units (PKR/kWh)</label><input id="p-buyback" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="__BUYBACK__"><p class="hint">Reported as about Rs __LOW__&ndash;__HIGH__ per unit for new net-billing connections in February 2026, against about Rs __OLD__ under old contracts. __SOURCE_LINK__. Confirm the rate with your distribution company.</p></div>
+<div class="field"><label for="p-oldbuyback">Old net-metering rate for surplus units (PKR/kWh)</label><input id="p-oldbuyback" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="__OLD__"><p class="hint">Used only for the comparison with the old rules. Under net metering, units left over after netting against your own use were bought back, reported as about Rs __OLD__ under old contracts (same source). Set it to 0 to ignore surplus.</p></div>
 </div>
 <div class="actions no-print">
 <button class="btn" type="button" id="p-reset">Reset to defaults</button>
@@ -195,7 +196,7 @@ __STALE__
 </ul>
 <p class="pb-assume" id="r-cap" role="note" hidden></p>
 <div class="pb-assume" id="r-compare" hidden>
-<p class="pb-cmp-h"><strong>Compared with the old net metering rules.</strong> Under net metering, every generated unit cancelled an imported one, so the same system would have paid back in <span id="r-nm">&mdash;</span>. Under net billing it takes <span id="r-payback2">&mdash;</span> &mdash; <span id="r-gap">&mdash;</span>.</p>
+<p class="pb-cmp-h"><strong>Compared with the old net metering rules.</strong> Under net metering, every generated unit cancelled an imported one and any monthly surplus was bought back at the old rate, so the same system would have paid back in <span id="r-nm">&mdash;</span>. Under net billing it takes <span id="r-payback2">&mdash;</span> &mdash; <span id="r-gap">&mdash;</span>.</p>
 <p class="hint pb-cmp-n">Net metering is no longer available for new connections from 9 February 2026. Consumers with a valid net-metering agreement were told they keep their terms until it expires. <a href="../guides/net-metering-pakistan.html">Read the rules</a>.</p>
 </div>
 <p class="hint">Arithmetic on the numbers you entered. It is not a quote, a design, an approval or financial advice, and it does not rank any installer.</p>
@@ -233,7 +234,7 @@ __STALE__
 <p>Used on site = <code>generation &times; self-use share</code>, capped at your monthly units.</p>
 <p>Monthly saving under net billing = <code>used on site &times; your per-unit rate + exported units &times; buy-back rate</code>.</p>
 <p>Payback in years = <code>installed cost &divide; (monthly saving &times; 12)</code>.</p>
-<p>The comparison figure uses the old net metering rule: <code>min(generation, monthly units) &times; your per-unit rate</code>.</p>
+<p>The comparison figure uses the old net metering rule: <code>min(generation, monthly units) &times; your per-unit rate + any surplus above your monthly units &times; the old net-metering rate</code>.</p>
 </div>
 <p>That is the whole model. It is deliberately simple so you can check it, and it is the same arithmetic an installer uses when they quote a payback period.</p>
 </section>
@@ -288,7 +289,7 @@ __JS__
         .replace("__REPORT_DATE__", _fdate(reported_date))
         .replace("__NEPRA__", NEPRA_LEGAL)
         .replace("__REVIEWED__", _fdate(REVIEWED))
-        .replace("__JS__", PAYBACK_JS.replace("__BUYBACK_DEFAULT__", str(default_rate)))
+        .replace("__JS__", PAYBACK_JS.replace("__BUYBACK_DEFAULT__", str(default_rate)).replace("__OLD_DEFAULT__", str(BUYBACK_REPORTED[3])))
     )
 
     return {

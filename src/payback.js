@@ -25,7 +25,8 @@
     tariff: [1, 500, 'Your per-unit rate must be between Rs 1 and Rs 500.'],
     yieldM: [40, 250, 'Units per kWp per month must be between 40 and 250.'],
     self: [0, 100, 'Self-use share must be between 0 and 100 percent.'],
-    buyback: [0, 500, 'Buy-back rate must be between Rs 0 and Rs 500.']
+    buyback: [0, 500, 'Buy-back rate must be between Rs 0 and Rs 500.'],
+    oldbuyback: [0, 500, 'Old net-metering rate must be between Rs 0 and Rs 500, or left blank.']
   };
 
   function el(id) { return document.getElementById(id); }
@@ -112,6 +113,11 @@
       if (!u.ok) failed = u.msg;
       else vals.units = u.value;
     }
+    if (!failed) {
+      var ob = check('oldbuyback', true);
+      if (!ob.ok) failed = ob.msg;
+      else vals.oldbuyback = ob.value || 0;
+    }
 
     // Nothing is prefilled for cost or tariff: both belong to the visitor.
     var emptyInput = !String((el('p-cost') || {}).value || '').trim() ||
@@ -157,12 +163,11 @@
 
     var cmp = el('r-compare');
     if (i.units > 0) {
-      var nm = Math.min(s.gen, i.units) * i.tariff;
+      // Net metering netted generation against use; the monthly surplus was bought
+      // back at the old rate (about Rs 26), not thrown away.
+      var nm = Math.min(s.gen, i.units) * i.tariff + Math.max(0, s.gen - i.units) * i.oldbuyback;
       var nmPayback = nm > 0 ? i.cost / (nm * 12) : Infinity;
       el('r-nm').textContent = yrs(nmPayback);
-      // Net billing can beat net metering for an oversized system: under net metering
-      // exports beyond your own consumption earned nothing, while net billing pays the
-      // buy-back rate for them.
       var diff = s.payback - nmPayback;
       var size = function (n) { return (n < 10 ? n.toFixed(1) : String(Math.round(n))); };
       el('r-gap').textContent = (!isFinite(diff) || !isFinite(s.payback))
@@ -198,11 +203,12 @@
     el('p-yieldM').value = 125;
     el('p-self').value = 60;
     el('p-buyback').value = __BUYBACK_DEFAULT__;
+    el('p-oldbuyback').value = __OLD_DEFAULT__;
     update();
   }
 
   function init() {
-    var ids = ['p-kw', 'p-cost', 'p-units', 'p-tariff', 'p-yieldM', 'p-self', 'p-buyback'];
+    var ids = ['p-kw', 'p-cost', 'p-units', 'p-tariff', 'p-yieldM', 'p-self', 'p-buyback', 'p-oldbuyback'];
     for (var i = 0; i < ids.length; i++) {
       var node = el(ids[i]);
       if (node) node.addEventListener('input', update);
