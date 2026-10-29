@@ -527,7 +527,7 @@ def city_guide(c, rs):
     svc = sum(1 for r in rs if r['svc'])
     catline = ', '.join(f'{cats[k]} in {k} ({CATTXT[k][0].lower()+CATTXT[k][1:]})' for k in ('C-1','C-2','C-3') if cats[k])
     faq = [
-        (f"How many solar companies are there in {c}?", f"{len(rs)} companies with a registered office in {c} are on the PPIB certified installer lists: {catline}. {nv} have a validity date still ahead."),
+        (f"How many solar companies are there in {c}?", f"{len(rs)} companies with a registered office in {c} are on the PPIB certified installer lists: {catline}. " + (f"{nv} have a validity date still ahead." if nv else "Their printed validity dates have passed; many renew, so ask for the current certificate.")),
         (f"Which solar company in {c} is the best?", f"ProChuno doesn’t rank companies by workmanship. Shortlist three that suit your system size, confirm each one’s current certificate, and compare written quotes for the same size and backup."),
         (f"Do I need a certified installer for net metering in {c}?", f"Grid-connected rooftop systems must be installed by an AEDB-certified installer. Applications go to {co}; check {co}’s official page for the current terms, because net metering for new connections moved to net billing in February 2026."),
     ]
@@ -554,7 +554,7 @@ def city_page(c):
     url = f'{SITE}{cslug(c)}.html'
     nv = sum(1 for r in rs if r['status'] == 'current')
     title = f'Solar Companies & Installers in {c} | {len(rs)} listed | ProChuno'
-    desc = f'{len(rs)} solar companies and installers in {c} from PPIB/AEDB certified lists, {nv} with a validity date still ahead. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
+    desc = f'{len(rs)} solar companies and installers in {c} from PPIB/AEDB certified lists{", " + str(nv) + " with a validity date still ahead" if nv else ""}. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
     body = f'''<div class="wrap">
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
