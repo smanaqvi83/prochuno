@@ -184,13 +184,16 @@ assert.ok(fs.existsSync(homePath), 'Run python3 build.py before the generated-ou
     assert.deepStrictEqual(slugs, data.records.slice(0, initial).map(r => r.slug),
       'initial cards must match the payload recommended order');
     const hasReview = /data-has-review="1"/.test(home);
-    const minrating = home.match(/<select id="minrating"([^>]*)>/);
+    // With no approved review the rating controls stay out of sight, so the page
+    // never advertises an empty review filter; the script reveals them later.
+    const minrating = home.match(/<div class="field"( hidden)?><label for="minrating">Rating<\/label><select id="minrating"([^>]*)>/);
     const ratingOpt = home.match(/<option value="rating"([^>]*)>/);
-    assert.ok(minrating && ratingOpt, 'rating controls must be present');
-    assert.strictEqual(!/\bdisabled\b/.test(minrating[1]), hasReview,
+    assert.ok(minrating, 'rating field must be present');
+    assert.strictEqual(!minrating[1], hasReview, 'rating field must be visible exactly when an approved review exists');
+    assert.strictEqual(!/\bdisabled\b/.test(minrating[2]), hasReview,
       'minrating must be enabled exactly when an approved review exists');
-    assert.strictEqual(!/\bdisabled\b/.test(ratingOpt[1]), hasReview,
-      'Highest rated must be enabled exactly when an approved review exists');
+    assert.strictEqual(!!ratingOpt, hasReview, 'Highest rated must be offered exactly when an approved review exists');
+    assert.ok(!/no reviews yet/.test(home), 'home must not advertise "no reviews yet"');
     console.log('home payload: ' + rel + ', ' + data.total + ' records, ' + initial + ' initial cards');
 }
 

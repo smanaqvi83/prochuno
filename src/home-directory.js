@@ -329,11 +329,12 @@
       var hasRating = sectionHasReview || hasReviews(records);
       if (minr && hasRating) {
         minr.disabled = false;
-        if (minr.options[0]) minr.options[0].text = 'Any rating';
+        var fld = minr.closest('.field');
+        if (fld) fld.hidden = false;
       }
       if (sortSel) {
         var o = sortSel.querySelector('option[value="rating"]');
-        if (o && hasRating) { o.disabled = false; o.text = 'Highest rated'; }
+        if (!o && hasRating) sortSel.add(new Option('Highest rated', 'rating'));
       }
     }
 
