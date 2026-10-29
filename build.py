@@ -182,7 +182,7 @@ def card(r, p):
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
 <div><dt>Email</dt><dd>{f'<a href="mailto:{E(r["email"])}">{E(r["email"])}</a>' if r['email'] else '<i>Not provided</i>'}</dd></div>
-<div><dt>Website</dt><dd>{f'<a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a>' if r['web'] else '<i>Not provided</i>'}</dd></div>
+{f'<div><dt>Website</dt><dd><a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a></dd></div>' if r['web'] else ''}
 <div><dt>Listed coverage area (service, not address)</dt><dd>{E(r['area']) if r['area'] else '<i>Not shown on this list</i>'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
 </dl></details>
@@ -226,8 +226,9 @@ def rail(city=None, has_review=False):
                     '<a href="solar-water-heaters-pakistan.html">Read the winter solar guides</a> or ask a listed company directly about availability.</p>')
     # The rating controls stay disabled unless an approved review exists anywhere
     # in the set, so the home page never advertises an empty review filter.
-    mropts = ('<option value="0">Any rating</option>' if has_review else '<option value="0">Any rating (no reviews yet)</option>') + '<option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
+    mropts = '<option value="0">Any rating</option><option value="4">4★ and up</option><option value="4.5">4.5★ and up</option>'
     mrattr = '' if has_review else ' disabled'
+    mrhide = '' if has_review else ' hidden'
     return f'''<aside class="rail" id="filters" aria-label="Filters" tabindex="-1">
 <h2>Filter installers</h2>
 <div class="field"><label for="q">Search</label><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, area, phone or certificate" autocomplete="off"></div></div>
@@ -239,7 +240,7 @@ def rail(city=None, has_review=False):
 <div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}{winter_group}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p>
 <p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service in this directory yet. We do not reassign an existing maintenance or battery tag to it.</p>{winter_source_note}{winter_empty}</div>
-<div class="field"><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
+<div class="field"{mrhide}><label for="minrating">Rating</label><select id="minrating"{mrattr}>{mropts}</select></div>
 <button type="button" class="reset" id="reset">Reset filters</button>
 <button type="button" class="btn rail-done" id="rail-done">Show results</button>
 </aside>'''
@@ -252,7 +253,7 @@ JS = r'''
   const q=$('#q'), city=$('#city'), size=$('#size'), svc=$('#svc'), minr=$('#minrating'), sortSel=$('#sort'), count=$('#count'), empty=$('#empty'), note=$('#svc-note'), winterNote=$('#svc-winter-note');
   const WINTER=['thermal','cleaning','lithium','tilt'], isWinter=k=>WINTER.includes(k);
   const stBtns=$$('#status button'); let status='';
-  if(cards.some(c=>c.dataset.rating)){minr.disabled=false;minr.options[0].text='Any rating';const o=sortSel.querySelector('option[value="rating"]');o.disabled=false;o.text='Highest rated';}
+  if(cards.some(c=>c.dataset.rating)){minr.disabled=false;minr.closest('.field').hidden=false;if(!sortSel.querySelector('option[value="rating"]'))sortSel.add(new Option('Highest rated','rating'));}
   const sizeOk={'':()=>true,'250':c=>true,'500':c=>c!=='C-3','big':c=>c==='C-1'};
   function apply(){
     const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), cv=city?city.value:'', sv=svc.value, mr=parseFloat(minr.value||0), sz=size.value;
@@ -342,7 +343,7 @@ def directory(rs, p, city=None):
 <div class="dir">
 {rail(city)}
 <div class="results">
-<div class="resbar"><p class="count" id="count" aria-live="polite">{len(rs)} installers</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option><option value="rating" disabled>Highest rated (no reviews yet)</option></select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
+<div class="resbar"><p class="count" id="count" aria-live="polite">{len(rs)} installers</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{'<option value="rating">Highest rated</option>' if any_reviews(rs) else ''}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
 <ul class="list" id="list">
 {chr(10).join(card(r, p) for r in rs)}
 </ul>
@@ -364,8 +365,7 @@ def home_directory(rs, p, json_name):
     srt = sorted(rs, key=sortkey)
     initial = srt[:HOME_INITIAL]
     has_review = any_reviews(rs)
-    rating_opt = ('<option value="rating">Highest rated</option>' if has_review
-                  else '<option value="rating" disabled>Highest rated (no reviews yet)</option>')
+    rating_opt = '<option value="rating">Highest rated</option>' if has_review else ''
     return f'''<section class="block" id="installers" aria-labelledby="inst-h" data-total="{len(srt)}" data-initial="{HOME_INITIAL}" data-src="assets/{E(json_name)}" data-has-review="{1 if has_review else 0}">
 <div class="head"><h2 id="inst-h">Solar installers</h2></div>
 <div class="dir">
@@ -396,7 +396,7 @@ def cities_section(p, exclude=None):
     for prov, cs in PROV.items():
         have = [c for c in cs if cities.get(c) and c != exclude]
         if not have: continue
-        out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed, {cur_c.get(c,0)} valid</span></a></li>' for c in have) + '</ul></div>')
+        out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{f', {cur_c[c]} valid' if cur_c.get(c) else ''}</span></a></li>' for c in have) + '</ul></div>')
     return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
 
 def latest_and_news():
@@ -483,7 +483,7 @@ def home_body(p='', home_json=''):
   <h1>Find solar companies and installers in Pakistan</h1>
   <p class="lede">Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> from PPIB’s certified installer lists, an independent directory. Check each certificate and validity date, then contact installers directly.</p>
   {finder()}
-  <p class="factline"><b>{NCUR}</b> valid · <b>{NHIST}</b> lapsed (may have renewed) · data checked {fdate(DATA_DATE.isoformat())}. Confirm certification before you book.</p>
+  <p class="factline"><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}. For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</p>
 </header>
 <main>
 {home_directory(recs, p, home_json)}
@@ -563,7 +563,7 @@ def city_page(c):
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
-  <p class="factline"><b>{nv}</b> valid · <b>{len(rs)-nv}</b> lapsed (may only mean a renewal isn’t listed yet, so ask for the current certificate) · data checked {fdate(DATA_DATE.isoformat())}.</p>
+  <p class="factline">{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</p>
 </header>
 <main>
 {quote_cta(c)}
@@ -638,7 +638,7 @@ def profile(r, others):
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
 <div><dt>Email</dt><dd>{f'<a href="mailto:{E(r["email"])}">{E(r["email"])}</a>' if r['email'] else 'Not provided'}</dd></div>
-<div><dt>Website</dt><dd>{f'<a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a>' if r['web'] else 'Not provided'}</dd></div>
+{f'<div><dt>Website</dt><dd><a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a></dd></div>' if r['web'] else ''}
 <div><dt>Certificate</dt><dd>{E(r['cert'])}</dd></div>
 <div><dt>Category</dt><dd>{r['cat']}: {CATLONG[r['cat']]}</dd></div>
 <div><dt>Validity date (on list)</dt><dd>{fdate(r['valid'])}{'' if not hist else ', lapsed'}</dd></div>

@@ -111,7 +111,7 @@ def build_page(ctx, rows=None):
     fresh, age = freshness(rows, today)
     canonical = site + FNAME
     month = datetime.date.fromisoformat(fresh[0]["date"]).strftime("%B %Y") if fresh else ""
-    h1 = f"Solar prices in Pakistan{f' ({month})' if fresh else ''}"
+    h1 = f"Solar panel prices in Pakistan{f' ({month})' if fresh else ''}"
     title = "Solar panel price in Pakistan today: per-watt rates | ProChuno"
     description = ("Solar panel prices in Pakistan per watt and lithium battery prices per kWh, from dated, "
                    "linked market reports. A starting point for negotiating with certified installers.")
