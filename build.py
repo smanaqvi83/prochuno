@@ -396,7 +396,7 @@ def cities_section(p, exclude=None):
     for prov, cs in PROV.items():
         have = [c for c in cs if cities.get(c) and c != exclude]
         if not have: continue
-        out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{f', {cur_c[c]} valid' if cur_c.get(c) else ''}</span></a></li>' for c in have) + '</ul></div>')
+        out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{", " + str(cur_c[c]) + " valid" if cur_c.get(c) else ""}</span></a></li>' for c in have) + '</ul></div>')
     return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
 
 def latest_and_news():
