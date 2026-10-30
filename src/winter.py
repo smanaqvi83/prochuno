@@ -275,17 +275,17 @@ def _graph(*nodes):
 
 WATER_OPTIONS = [
     {"name": "Evacuated tube collector, 150 L", "capacity": "150 litres",
-     "power": "Backup element: check model nameplate; 1.5–2 kW is an example only",
+     "power": "Backup element: check model nameplate; 1.5 to 2 kW is an example only",
      "assumption": "Up to 3 people at 40 L/person/day",
      "limits": "Backup element for cloudy spells; freeze protection needed; cloud output is not guaranteed",
      "price": "Dated installed quote required"},
     {"name": "Evacuated tube collector, 200 L", "capacity": "200 litres",
-     "power": "Backup element: check model nameplate; 1.5–2 kW is an example only",
+     "power": "Backup element: check model nameplate; 1.5 to 2 kW is an example only",
      "assumption": "Up to 5 people at 40 L/person/day",
      "limits": "Backup element for cloudy spells; freeze protection needed; cloud output is not guaranteed",
      "price": "Dated installed quote required"},
     {"name": "Evacuated tube collector, 300 L", "capacity": "300 litres",
-     "power": "Backup element: 2–3 kW example only; check nameplate",
+     "power": "Backup element: 2 to 3 kW example only; check nameplate",
      "assumption": "Up to 7 people at 40 L/person/day",
      "limits": "Larger roof area and weight; backup element; freeze protection needed",
      "price": "Dated installed quote required"},
@@ -300,7 +300,7 @@ WATER_OPTIONS = [
      "limits": "High concurrent load; may exceed a small inverter or breaker",
      "price": "Dated installed quote required"},
     {"name": "Heat pump water heater", "capacity": "Model dependent; ask for specifications",
-     "power": "0.5–1.5 kW input example only; check nameplate",
+     "power": "0.5 to 1.5 kW input example only; check nameplate",
      "assumption": "Works best in a warm, ventilated space",
      "limits": "Needs suitable space; less effective in cold outdoor air",
      "price": "Dated installed quote required"},
@@ -443,7 +443,7 @@ def home_widget_section(ctx):
 <div class="row">
 <div class="field"><label for="wh-city">City (modeled)</label><select id="wh-city">{city_opts}</select></div>
 <div class="field"><label for="wh-kwp">System size (kWp)</label><input id="wh-kwp" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" value="5" autocomplete="off"></div>
-<div class="field"><label for="wh-soil">Additional soiling (%) &mdash; an assumption</label><input id="wh-soil" type="number" min="0" max="100" step="1" inputmode="numeric" value="0" autocomplete="off"></div>
+<div class="field"><label for="wh-soil">Additional soiling (%), an assumption</label><input id="wh-soil" type="number" min="0" max="100" step="1" inputmode="numeric" value="0" autocomplete="off"></div>
 </div>
 <button type="submit" class="btn">Estimate winter generation</button>
 <p class="err" id="wh-err" role="alert" hidden></p>
@@ -645,8 +645,8 @@ def page_calculator(ctx):
 <form id="wc-form-heating" class="winter-form">
 <p class="hint">Scenario watts and hours are editable starting points, not standards. Enter the actual nameplate watts where you know them.</p>
 <div class="table-scroll" role="region" aria-label="Editable appliance watts and hours" tabindex="0">
-<table class="winter-table winter-appliances"><caption>Daytime appliances (10:00&ndash;15:00)</caption>
-<thead><tr><th scope="col">Appliance</th><th scope="col">Watts (editable)</th><th scope="col">Hours (0&ndash;5)</th></tr></thead>
+<table class="winter-table winter-appliances"><caption>Daytime appliances (10:00 to 15:00)</caption>
+<thead><tr><th scope="col">Appliance</th><th scope="col">Watts (editable)</th><th scope="col">Hours (0 to 5)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Air conditioner</th><td><input id="wc-h-ac-w" aria-label="Air conditioner watts" type="number" min="0" step="10" value="1100"></td><td><input id="wc-h-ac-h" aria-label="Air conditioner hours" type="number" min="0" max="5" step="0.5" value="0"></td></tr>
 <tr><th scope="row">Storage geyser</th><td><input id="wc-h-geyser-w" aria-label="Storage geyser watts" type="number" min="0" step="10" value="2000"></td><td><input id="wc-h-geyser-h" aria-label="Storage geyser hours" type="number" min="0" max="5" step="0.5" value="0"></td></tr>
@@ -656,15 +656,15 @@ def page_calculator(ctx):
 <div class="row">
 {_num("wc-h-bg-w", "Continuous background load (W)", 'min="0" max="100000" step="10" value="0"', "Included in every half-hour slot and the inverter limit.")}
 {_select("wc-h-type", "Inverter type", [("grid", "On-grid, no outage backup"), ("hybrid", "Hybrid with compatible battery")])}
-{_num("wc-h-bg", "Additional background energy in 10:00–15:00 (kWh)", 'min="0" step="0.1" value="0"', "Other non-heating energy beyond the continuous watts. For the sample inverter check it is spread evenly over five hours.", required=False)}
+{_num("wc-h-bg", "Additional background energy in 10:00 to 15:00 (kWh)", 'min="0" step="0.1" value="0"', "Other non-heating energy beyond the continuous watts. For the sample inverter check it is spread evenly over five hours.", required=False)}
 {_num("wc-h-inv", "Inverter limit (kW)", 'min="0.1" step="0.1" value="5"', "Concurrent load in any slot must stay within this.")}
-{_select("wc-h-genmode", "10:00–15:00 generation input", [("fraction", "A fraction of modeled daily energy"), ("measured", "My own measured energy")], selected="fraction")}
+{_select("wc-h-genmode", "10:00 to 15:00 generation input", [("fraction", "A fraction of modeled daily energy"), ("measured", "My own measured energy")], selected="fraction")}
 {_num("wc-h-fraction", "Window fraction of daily generation (%)", 'min="0" max="100" step="1"', "Enter your own fraction; no default is assumed.", required=False)}
-{_num("wc-h-measured", "Measured 10:00–15:00 energy (kWh)", 'min="0" step="0.1"', "Use this instead of the fraction if you have it.", required=False)}
+{_num("wc-h-measured", "Measured 10:00 to 15:00 energy (kWh)", 'min="0" step="0.1"', "Use this instead of the fraction if you have it.", required=False)}
 {_num("wc-h-evening-w", "Evening load (W)", 'min="0" step="10"', "For battery sizing.", required=False)}
 {_num("wc-h-evening-h", "Evening hours", 'min="0" step="0.5"', "", required=False)}
-{_num("wc-h-dod", "Battery depth of discharge (0&ndash;1)", 'min="0" max="1" step="0.01"', "Required for a nominal capacity.", required=False)}
-{_num("wc-h-eff", "Battery round-trip efficiency (0&ndash;1)", 'min="0" max="1" step="0.01"', "", required=False)}
+{_num("wc-h-dod", "Battery depth of discharge (0 to 1)", 'min="0" max="1" step="0.01"', "Required for a nominal capacity.", required=False)}
+{_num("wc-h-eff", "Battery round-trip efficiency (0 to 1)", 'min="0" max="1" step="0.01"', "", required=False)}
 {_num("wc-h-lpg", "Monthly LPG spend you avoid (PKR)", 'min="0" step="1"', "Your own figure and scenario.", required=False)}
 {_num("wc-h-grid", "Incremental grid cost (PKR/month)", 'min="0" step="1"', "", required=False)}
 {_num("wc-h-self", "Self-consumed solar (kWh/month)", 'min="0" step="0.1"', "", required=False)}
