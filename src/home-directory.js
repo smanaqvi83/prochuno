@@ -17,7 +17,7 @@
   'use strict';
 
   var SHOW_STEP = 12;
-  var SEP = ' \u00b7 ';
+  var SEP = ', ';
   // Winter service keys are evidence-gated and stored separately from the
   // company-website service tags, so they must never be matched against svc.
   var WINTER_SERVICES = ['thermal', 'cleaning', 'lithium', 'tilt'];
