@@ -143,7 +143,7 @@ def footer(p):
   <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: category C-3 (2 October 2026), C-1 (25 October 2024) and C-2 (24 October 2024). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
   <p>Service tags come from each company’s own website, checked in October 2026. News items are short summaries written for this site, with a link to the original report.</p>
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
-  <p><a href="{p}get-quotes.html">Get 3 quotes</a> · <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a> · <a href="{p}methodology.html">How this directory works</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
+  <p><a href="{p}get-quotes.html">Get 3 quotes</a> · <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a> · <a href="{p}methodology.html">How this directory works</a> · <a href="{p}about.html">About</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
   <p>© 2026 ProChuno, prochuno.com</p>
 </footer>
 {INFO_JS}'''
@@ -740,6 +740,32 @@ simple_page('methodology.html','How ProChuno works | Methodology and sources','H
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
   '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
+ABOUT_BODY = f"""<p class="crumb"><a href="index.html">Home</a> / About</p>
+<header class="phead"><h1>About ProChuno</h1><p class="note">Who runs this directory, why it exists and how it stays independent.</p></header>
+<div class="panel prose">
+<h2>Who runs it</h2>
+<p>ProChuno is run by Syed, a software engineer based in Lahore. It is an independent project: it isn’t owned by an installer, a panel or inverter brand, or a government body.</p>
+<h2>Why it exists</h2>
+<p>Rooftop systems that connect to the grid must be installed by an AEDB-certified installer. PPIB publishes the certified installers as long PDF lists that are hard to search on a phone, and a certificate’s validity date can pass without a buyer noticing.</p>
+<p>ProChuno turns those lists into a directory you can search by city. Every listing shows its certificate number, category, the validity date printed on the list, and which list and page it came from, so you can check it yourself before you sign.</p>
+<h2>How it stays independent</h2>
+<ul>
+<li>No installer pays to be listed or for its position. Listings are ordered by certificate status, then by whether the company’s own website was checked for its services, then by name.</li>
+<li>If paid options are added in future, they will be clearly labelled, and certificate details will stay exactly as printed on the PPIB list.</li>
+<li>ProChuno doesn’t certify installers, rate their workmanship or endorse anyone. Reviews appear only after they are checked.</li>
+<li>Guides and price pages link to their sources, with dates, so you can read the original.</li>
+</ul>
+<p>The full process is on <a href="methodology.html">How this directory works</a>.</p>
+<h2>Contact and corrections</h2>
+<p>Spotted a mistake, renewed a certificate, or want a listing corrected? Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a> with the company name and the correct detail.</p>
+</div>"""
+simple_page('about.html','About ProChuno | Who runs this solar installer directory',
+  'Who runs ProChuno, why it lists PPIB/AEDB-certified solar installers in Pakistan, and how it stays independent of installers and brands.',
+  ABOUT_BODY,
+  [{"@context":"https://schema.org","@type":"AboutPage","name":"About ProChuno","url":SITE+"about.html",
+    "about":{"@id":SITE+"#organization"},
+    "mainEntity":{"@type":"Organization","@id":SITE+"#organization","name":"ProChuno","url":SITE,
+                  "founder":{"@type":"Person","name":"Syed","jobTitle":"Software engineer","homeLocation":{"@type":"Place","name":"Lahore, Pakistan"}}}}])
 CALC_JS = open('src/calc.js').read()
 CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": cslug(c) + ".html"} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
 CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
@@ -855,6 +881,7 @@ Key facts:
 ## Main pages
 - [Home: search and compare all installers]({SITE})
 - [How this directory works: methodology and sources]({SITE}methodology.html)
+- [About ProChuno: who runs it and how it stays independent]({SITE}about.html)
 - [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
 - [Solar quote comparison worksheet: browser-only side-by-side comparison]({SITE}tools/solar-quote-comparison.html)
 - [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
@@ -876,6 +903,6 @@ Each installer has a profile at {SITE}installers/<company-name>.html, listed in 
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
 SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME]
-urls = [SITE, SITE+'methodology.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
