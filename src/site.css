@@ -112,12 +112,12 @@ h3{font-size:var(--text-lg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themetoggle .i-sun{display:block}:root:not([data-theme="light"]) .themetoggle .i-moon{display:none}}
 @media (max-width:420px){.brand-sub{display:none}}
 @media (max-width:380px){.themetoggle{width:32px;height:32px}.topbar .btn{padding-inline:var(--space-sm)}}
-@media (max-width:360px){.topbar .topcall{display:none}}
 @media (max-width:380px){.topbar{gap:var(--space-xs)}}
 .topcall{display:inline-flex;align-items:center;gap:var(--space-xs);font:500 var(--text-sm)/1 var(--font-display);color:var(--color-ink);text-decoration:none;white-space:nowrap}
 .topcall svg{width:18px;height:18px}
 .topcall:hover span{text-decoration:underline;text-decoration-color:var(--color-accent)}
-@media (max-width:560px){.topcall span{display:none}.topcall svg{width:24px;height:24px}}
+/* Phones: the number gets its own row under the bar instead of being hidden */
+@media (max-width:560px){.topbar{flex-wrap:wrap;row-gap:var(--space-xs)}.topbar .topcall{order:10;flex-basis:100%;padding-top:var(--space-xs);border-top:var(--rule-hair) solid var(--color-rule)}}
 
 /* Controls: one filled (magenta) per screen region, one outlined, one quiet */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);font:500 var(--text-sm)/1 var(--font-display);padding:var(--space-sm) var(--space-md);border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);text-decoration:none;border:var(--rule-hair) solid var(--color-ink);white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
