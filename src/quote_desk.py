@@ -165,13 +165,14 @@ QUOTE_CSS = """<style>
 .quote-lead{max-width:78ch}
 .qd-steps{display:grid;gap:14px;grid-template-columns:1fr;margin:6px 0 0}
 @media (min-width:720px){.qd-steps{grid-template-columns:repeat(3,1fr)}}
-.qd-step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.qd-step{border:1px solid var(--line);border-radius:var(--radius-card,14px);padding:16px;background:var(--surface)}
 .qd-step b{display:block;font:800 .78rem/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .qd-step p{margin:0;font-size:.95rem}
 .quote-form{display:grid;gap:16px;min-width:0}
-.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.quote-form .field{display:grid;align-content:start;gap:6px}
+.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
 .quote-form .field>textarea{min-height:88px;resize:vertical}
-.quote-form fieldset{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0;display:grid;gap:14px;min-width:0}
+.quote-form fieldset{border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:16px;margin:0;display:grid;gap:14px;min-width:0}
 .quote-form legend{font:800 1.02rem/1.2 var(--font);padding:0 6px;color:var(--ink)}
 .q-row2{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:720px){.q-row2{grid-template-columns:1fr 1fr}}
@@ -179,7 +180,7 @@ QUOTE_CSS = """<style>
 .q-consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.95rem;line-height:1.5}
 .q-consent input{margin-top:.3em;width:20px;height:20px}
 .q-alt{margin-top:6px}
-.q-assure{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
+.q-assure{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-card,12px);background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
 </style>"""
 
 

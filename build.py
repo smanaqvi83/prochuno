@@ -91,15 +91,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 def status_txt(r):
     return f"Valid to {fdate(r['valid'])}" if r['status'] == 'current' else f"Validity lapsed {fdate(r['valid'])}"
 
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#151924"/><circle cx="16" cy="16" r="6.5" fill="#F5A300"/><path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M7.9 24.1l2.1-2.1M22 10l2.1-2.1" stroke="#F5A300" stroke-width="2" stroke-linecap="round"/></svg>'
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="lg-bg"/><circle class="lg-sun" cx="16" cy="16" r="6.5"/><path class="lg-ray" d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M7.9 24.1l2.1-2.1M22 10l2.1-2.1" stroke-width="2" stroke-linecap="round"/></svg>'
 WAICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>'
 PHONE_DISP = '+92 325 4967648'
 PHONE_TEL = 'tel:+923254967648'
 WA_NUM = '923254967648'
 PPIB_FOLDER = 'https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO'
 ANALYTICS = '<script src="/assets/analytics.js" defer></script>'
-ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2313213A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23F2A007%27/%3E%3C/svg%3E">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">'
+ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230D1821%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23E8ECF1%27/%3E%3C/svg%3E">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">'
 RESET = '<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>'
 
 cities = Counter(r['city'] for r in recs)
@@ -146,26 +146,37 @@ def helper(p, city=''):
 
 def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
-  <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro · <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
+  <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
   <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
-  <a class="btn" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
+  <a class="btn primary" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
 </nav>'''
 def footer(p):
     return f'''<footer>
   <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: categories C-1, C-2 and C-3 (all dated 29 October 2026). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
   <p>Service tags come from each company’s own website, checked in October 2026. News items are short summaries written for this site, with a link to the original report.</p>
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
-  <p><a href="{p}get-quotes.html">Get 3 quotes</a> · <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a> · <a href="{p}methodology.html">How this directory works</a> · <a href="{p}about.html">About</a> · <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a> · <a href="{p}guides/net-metering-pakistan.html">Net metering</a> · <a href="{p}privacy.html">Privacy</a> · <a href="mailto:info@prochuno.com">info@prochuno.com</a> · Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
+  <p class="flinks"><a href="{p}get-quotes.html">Get 3 quotes</a>
+    <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a>
+    <a href="{p}methodology.html">How this directory works</a>
+    <a href="{p}about.html">About</a>
+    <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a>
+    <a href="{p}guides/net-metering-pakistan.html">Net metering</a>
+    <a href="{p}privacy.html">Privacy</a>
+    <a href="mailto:info@prochuno.com">info@prochuno.com</a>
+    Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
   <p>© 2026 ProChuno, prochuno.com</p>
 </footer>
 {INFO_JS}'''
 
+PHONE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="currentColor"/></svg>'
+PIN_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>'
+
 def card(r, p):
     avg, cnt = rstats(r['slug'])
     hay = ' '.join([r['name'], r['addr'], r['city'], r['cert'], r['email'], r['phone'], r['area']]).lower()
-    nums = ' · '.join(f'<a href="{tel(n)}">{E(n)}</a>' for n in r['nums']) or E(r['phone']) or '<i>Not provided</i>'
+    nums = ', '.join(f'<a href="{tel(n)}">{E(n)}</a>' for n in r['nums']) or E(r['phone']) or '<i>Not provided</i>'
     svc = ''
     if r['svc']:
         svc = '<div class="svc">' + ''.join(f'<span>{E(LBL[x])}</span>' for x in r['svc']) + f'<small>from {E(host(r["web"]))}</small></div>'
@@ -178,20 +189,20 @@ def card(r, p):
             f'<button type="button" class="wsvc-badge" data-wsvc="{E(k)}" '
             f'aria-label="Filter listings with website evidence for {E(WSVC_LABELS[k])}">{E(WSVC_LABELS[k])}</button>'
             for k in wtags) + '</div>')
-    rated = f'<p class="rated"><b>★ {avg}</b> <span>· {cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''
+    rated = f'<p class="rated"><b>★ {avg}</b> <span>{cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''
     acts = ''
-    if r['nums']: acts += f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>'
+    if r['nums']: acts += f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>'
     if r['wa']: acts += f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>'
     return f'''<li class="card" data-slug="{r['slug']}" data-city="{E(r['city'])}" data-status="{r['status']}" data-cat="{r['cat']}" data-svc="{' '.join(r['svc'])}" data-wsvc="{' '.join(wtags)}" data-valid="{r['valid']}"{f' data-rating="{avg}" data-reviews="{cnt}"' if cnt else ''} data-hay="{E(hay)}">
 <div class="card-top">
 <label class="cmp"><input type="checkbox" class="cmpbox" value="{r['slug']}" aria-label="Compare {E(r['name'])}">Compare</label>
 <div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3>{status_badge(r)}</div>
 <p class="place">{E(r['city'])}, {E(r['province'])}</p>
-<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}</div>
-{rated}{svc}{wsvc}<p class="src">Source: {E(source_line(r))}</p>
+<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}<span class="src">Source: {E(source_line(r))}</span></div>
+{rated}{svc}{wsvc}
 </div>
-<div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews on Google</a></div>
-<details class="more"><summary>Address, contact &amp; source details</summary>
+<div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews on Google</a></div>
+<div class="card-foot"><details class="more"><summary>Address, contact &amp; source details</summary>
 <dl class="dl">
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
@@ -200,7 +211,7 @@ def card(r, p):
 <div><dt>Listed coverage area (service, not address)</dt><dd>{E(r['area']) if r['area'] else '<i>Not shown on this list</i>'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
 </dl></details>
-<div class="cardlinks"><a href="{p}installers/{r['slug']}.html">View full profile</a></div>
+<div class="cardlinks"><a href="{p}installers/{r['slug']}.html">View full profile</a></div></div>
 </li>'''
 
 def sortkey(r): return (0 if r['status']=='current' else 1, 0 if r['svc'] else 1, r['name'].lower())
@@ -245,12 +256,11 @@ def rail(city=None, has_review=False):
     mrhide = '' if has_review else ' hidden'
     return f'''<aside class="rail" id="filters" aria-label="Filters" tabindex="-1">
 <h2>Filter installers</h2>
-<div class="field"><label for="q">Search</label><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, area, phone or certificate" autocomplete="off"></div></div>
 {cityfield}
 <div class="field"><span class="lbl" id="st-l">Status</span><div class="seg" role="group" aria-labelledby="st-l" id="status"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="current" aria-pressed="false">Valid</button><button type="button" data-v="historical" aria-pressed="false">Lapsed</button></div>
 <p class="hint">Valid means the validity date printed on the PPIB list hasn’t passed. Lapsed means it has, so ask for the renewed certificate.</p></div>
-<div class="field"><label for="size">System size</label><select id="size"><option value="">Any size</option><option value="250">Up to 250 kW</option><option value="500">251–500 kW</option><option value="big">Above 500 kW</option></select>
-<p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251–500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
+<div class="field"><label for="size">System size</label><select id="size"><option value="">Any size</option><option value="250">Up to 250 kW</option><option value="500">251 to 500 kW</option><option value="big">Above 500 kW</option></select>
+<p class="hint">Based on the printed installer category. Up to 250 kW: C-1, C-2 or C-3. 251 to 500 kW: C-1 or C-2. Above 500 kW: C-1 only.</p></div>
 <div class="field"><label for="svc">Service</label><select id="svc"><option value="">Any service</option>{svcopts}{winter_group}</select>
 <p class="hint" id="svc-note" hidden>Only includes installers whose own website we have checked ({NSVC} so far).</p>
 <p class="hint" id="svc-winter-note" hidden>No confirmed providers for this precise winter service in this directory yet. We do not reassign an existing maintenance or battery tag to it.</p>{winter_source_note}{winter_empty}</div>
@@ -303,8 +313,9 @@ JS = r'''
   $('#reset').addEventListener('click',()=>{q.value='';if(city)city.value='';size.value='';svc.value='';minr.value='0';status='';stBtns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));apply();});
   if(city){let saved='';try{saved=localStorage.getItem('city')||''}catch(e){} if(saved&&[...city.options].some(o=>o.value===saved)) city.value=saved;}
   sortCards(); apply();
-  const fin=$('#finder'); if(fin){ const fq=$('#fq'), fc=$('#fcity'); if(fc&&city) fc.value=city.value;
-    fin.addEventListener('submit',e=>{e.preventDefault(); q.value=fq.value; if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
+  const fin=$('#finder'); if(fin){ const fc=$('#fcity'); if(fc&&city) fc.value=city.value;
+    if(fc&&city) fc.addEventListener('change',()=>{city.value=fc.value;city.dispatchEvent(new Event('change'));});
+    fin.addEventListener('submit',e=>{e.preventDefault(); if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
   // compare up to three
   const bar=$('#cmpbar'), dlg=$('#cmpdlg'), boxes=$$('.cmpbox');
   function chosen(){return boxes.filter(b=>b.checked);}
@@ -335,9 +346,32 @@ JS = r'''
 })();
 </script>'''
 
+def quick_chips(home, rs):
+    """One-tap filters under the search bar. Each sets an existing rail control, so the
+    list filters through the same code as the sidebar."""
+    btn = lambda attrs, label: f'<button type="button" class="qchip" {attrs} aria-pressed="false">{label}</button>'
+    top = [c for c in ('Lahore', 'Karachi', 'Islamabad') if cities.get(c)] if home else []
+    chips = [btn(f'data-city="{E(c)}"', f'{E(c)} <span class="n">({cities[c]})</span>') for c in top]
+    nv = sum(1 for r in rs if r['status'] == 'current')
+    if nv: chips.append(btn('data-status="current"', f'Valid certificates only <span class="n">({nv})</span>'))
+    if not chips: return ''
+    return f'<div class="quick" role="group" aria-label="Quick filters"><span class="quick-l">Popular:</span>{"".join(chips)}</div>'
+
+QUICK_JS = """<script>(function(){var g=document.querySelector('.quick');if(!g)return;
+function el(id){return document.getElementById(id);}
+function set(sel,v){var s=el(sel);if(!s)return;s.value=v;s.dispatchEvent(new Event('change'));var f=el('fcity');if(sel==='city'&&f)f.value=v;}
+function sync(){var c=el('city'),z=el('size'),st=document.querySelector('#status [aria-pressed=true]');
+g.querySelectorAll('.qchip').forEach(function(b){var on=b.dataset.city?(c&&c.value===b.dataset.city):b.dataset.size?(z&&z.value===b.dataset.size):(st&&st.dataset.v===b.dataset.status);b.setAttribute('aria-pressed',String(!!on));});}
+g.addEventListener('click',function(e){var b=e.target.closest('.qchip');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';
+if(b.dataset.city)set('city',on?'':b.dataset.city);
+else if(b.dataset.size)set('size',on?'':b.dataset.size);
+else{var t=document.querySelector('#status button[data-v="'+(on?'':b.dataset.status)+'"]');if(t)t.click();}
+sync();var r=document.querySelector('#installers .results');if(r)r.scrollIntoView({block:'start'});});
+['change','click'].forEach(function(t){document.addEventListener(t,function(){setTimeout(sync,0);});});sync();})();</script>"""
+
 def finder(city=None):
     sel = '' if city else f'<select id="fcity" aria-label="City">{city_options()}</select>'
-    return f'''<form class="finder" id="finder" role="search"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Company, area, phone or certificate" aria-label="Search installers" autocomplete="off"></div>{sel}<button class="btn" type="submit">Find installers</button></form>'''
+    return f'''<form class="finder" id="finder" role="search"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Company, area, phone or certificate" aria-label="Search installers" autocomplete="off"></div>{sel}<button class="btn primary" type="submit">Find installers</button></form>'''
 
 # Phones and tablets (<980px): results come first and the filter panel opens from the
 # "Filters" button (a disclosure: aria-expanded/aria-controls). Without JS the panel
@@ -366,6 +400,7 @@ def directory(rs, p, city=None):
 </div>
 </section>
 {FILTER_TOGGLE_JS}
+{QUICK_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -385,7 +420,7 @@ def home_directory(rs, p, json_name):
 <div class="dir">
 {rail(None, has_review=has_review)}
 <div class="results">
-<div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers · recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{rating_opt}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
+<div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers, recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name, A to Z</option>{rating_opt}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
 <div class="dir-status" id="dir-status" role="status" aria-live="polite"></div>
 <ul class="list" id="list" aria-busy="false">
 {chr(10).join(card(r, p) for r in initial)}
@@ -396,6 +431,7 @@ def home_directory(rs, p, json_name):
 </div>
 </section>
 {FILTER_TOGGLE_JS}
+{QUICK_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn" aria-live="polite">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -443,7 +479,7 @@ def head(title, desc, canon, ld, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prochuno.com/assets/og.png">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#0B1120">
 <script>
 {THEME_JS}
 </script>
@@ -493,11 +529,11 @@ def home_body(p='', home_json=''):
     return f'''<div class="wrap">
 {nav(p)}
 <header class="hero">
-  <div class="sun" aria-hidden="true"></div>
   <h1>Find solar companies and installers in Pakistan</h1>
-  <p class="lede">Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> from PPIB’s certified installer lists, an independent directory. Check each certificate and validity date, then contact installers directly.</p>
+  <p class="lede">Compare <a href="#installers">{N} solar companies on PPIB’s certified installer lists</a> across {len(cities)} cities. Check certificate validity and contact installers directly.</p>
   {finder()}
-  <p class="factline"><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}. For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</p>
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></span></p>
+  {quick_chips(True, recs)}
 </header>
 <main>
 {home_directory(recs, p, home_json)}
@@ -521,7 +557,9 @@ def home_body(p='', home_json=''):
 def home_ld():
     return [{"@context":"https://schema.org","@type":"Organization","@id":SITE+"#organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923254967648","contactPoint":{"@type":"ContactPoint","telephone":"+923254967648","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"#website","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
-            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
+            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
+            # The installers rendered on the page, pointing at their profiles (which carry the LocalBusiness markup).
+            {"@context":"https://schema.org","@type":"ItemList","name":"Certified solar installers in Pakistan","numberOfItems":HOME_INITIAL,"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(recs,key=sortkey)[:HOME_INITIAL])]}]
 
 HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
 HOME_DESC = f'Find solar companies and installers in {len(cities)} Pakistani cities. Compare {N} PPIB/AEDB certified-list records, certificate dates and contact details, then call or WhatsApp directly.'
@@ -557,10 +595,9 @@ def city_guide(c, rs):
 </section>'''
 
 def quote_cta(c):
-    return (f'<section class="panel" aria-labelledby="cta-q-h"><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
-            f'<p>Send your bill details once and ProChuno passes the request to up to three installers currently listed '
-            f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p>'
-            f'<p><a class="btn" href="get-quotes.html">Request 3 written quotes</a></p></section>')
+    return (f'<section class="panel qcta" aria-labelledby="cta-q-h"><p><strong id="cta-q-h">Get three written quotes in {E(c)}.</strong> '
+            f'Send your bill details once; up to three installers listed for {E(c)} contact you. Free, and nobody is ranked.</p>'
+            f'<a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></section>')
 
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
@@ -573,11 +610,11 @@ def city_page(c):
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
 <header class="hero">
-  <div class="sun" aria-hidden="true"></div>
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
-  <p class="factline">{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</p>
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></span></p>
+  {quick_chips(False, rs)}
 </header>
 <main>
 {quote_cta(c)}
@@ -606,7 +643,7 @@ def profile(r, others):
     url = f"{SITE}installers/{r['slug']}.html"
     avg, cnt = rstats(r['slug'])
     hist = r['status'] == 'historical'
-    nums = ' · '.join(f'<a href="{tel(n)}">{E(n)}</a>' for n in r['nums']) or E(r['phone']) or 'Not provided'
+    nums = ', '.join(f'<a href="{tel(n)}">{E(n)}</a>' for n in r['nums']) or E(r['phone']) or 'Not provided'
     faq = [(f"Is {name} a certified solar installer?", f"{name} is on the {r['list']} published by PPIB ({fdate(r['listdate'])}), with certificate {r['cert']} in category {r['cat']}. " + (f"The validity date printed on the list is {fdate(r['valid'])}, which has passed, so ask the company for its renewed certificate before you sign." if hist else f"The validity date printed on the list is {fdate(r['valid'])}.")),
            (f"What size of solar system can {name} install?", f"Category {r['cat']}: {CATLONG[r['cat']]}."),
            (f"Where is {name} located?", r['addr'] + (f" The list shows its coverage area as {r['area']}." if r['area'] else '')),
@@ -623,7 +660,7 @@ def profile(r, others):
                             f'(checked {E(fdate(row["checked_on"]))})</li>' for row in winter_evidence)
                   + '</ul></section>') if winter_evidence else ''
     if cnt:
-        revs = f'<p class="rated" style="grid-column:auto"><b>★ {avg} out of 5</b> <span>· {cnt} review{"s" if cnt>1 else ""}</span></p>' + ''.join(f'<div class="rv"><p class="rv-h"><b>{"★"*int(x["rating"])}{"☆"*(5-int(x["rating"]))}</b> {E(x["name"])} · <span class="note">{E(x.get("date",""))}</span></p><p>{E(x["text"])}</p></div>' for x in REV[r['slug']])
+        revs = f'<p class="rated" style="grid-column:auto"><b>★ {avg} out of 5</b> <span>{cnt} review{"s" if cnt>1 else ""}</span></p>' + ''.join(f'<div class="rv"><p class="rv-h"><b>{"★"*int(x["rating"])}{"☆"*(5-int(x["rating"]))}</b> {E(x["name"])} · <span class="note">{E(x.get("date",""))}</span></p><p>{E(x["text"])}</p></div>' for x in REV[r['slug']])
     else:
         revs = f'<p class="note">No reviews on ProChuno yet. Used {E(name)}? Your review helps others choose.</p>'
     ld = [{"@context":"https://schema.org","@type":"LocalBusiness","name":name,"url":url,"telephone":r['phone'],**({"email":r['email']} if r['email'] else {}),
@@ -634,7 +671,7 @@ def profile(r, others):
     title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
     desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
     sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {"valid" if o["status"]=="current" else "lapsed"}</span></a></li>' for o in others)
-    acts = (f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews and map on Google</a>'
+    acts = (f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
 <p class="crumb"><a href="../index.html">Home</a> / {city_link} / {E(name)}</p>
@@ -643,7 +680,7 @@ def profile(r, others):
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
   <h1>{E(name)}</h1>
   <p class="note">{E(r['addr'])}</p>
-  {f'<p class="rated" style="grid-column:auto"><b>★ {avg}</b> <span>· {cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''}
+  {f'<p class="rated" style="grid-column:auto"><b>★ {avg}</b> <span>{cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''}
   <div class="gbadge" id="g-rating" data-q="{E(name)}, {E(r['addr'])}" data-name="{E(name)}" hidden></div>
   <div class="pactions">{acts}</div>
 </header>
