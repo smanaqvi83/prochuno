@@ -138,13 +138,15 @@ def main():
         assert len(entry["winter"]["months"]) == 12, f"calc data {cname}: expected 12 months"
     assert "NaN" not in home and "Infinity" not in home, "home: NaN/Infinity in output"
 
+    # One city page per distinct city in the registry (the count changes when PPIB lists change).
+    n_cities = len({r["city"] for r in json.load(open(os.path.join(os.path.dirname(__file__), "data.json")))})
     city_files = sorted(glob.glob(os.path.join(OUT, "solar-installers-*.html")))
-    assert len(city_files) == 33, f"expected 33 city pages, found {len(city_files)}"
+    assert len(city_files) == n_cities, f"expected {n_cities} city pages, found {len(city_files)}"
     for path in city_files:
         doc = read(path)
         assert "winter-solar-calculator.html" in doc, f"{os.path.basename(path)}: no winter contextual link"
     home_city_links = set(re.findall(r'href="(solar-installers-[a-z0-9-]+\.html)"', home))
-    assert len(home_city_links) == 33, f"home: expected 33 city links, found {len(home_city_links)}"
+    assert len(home_city_links) == n_cities, f"home: expected {n_cities} city links, found {len(home_city_links)}"
 
     # --- 4. sitemap has exactly the three new pages -------------------------
     sm = read(os.path.join(OUT, "sitemap.xml"))
@@ -177,7 +179,11 @@ def main():
                     f"{slug}: exact company source not linked")
                 assert ws.KNOWN_SERVICES[entry["service"]] in profile, f"{slug}: service label missing"
     badges = 0
+    # One badge per evidence row on the city pages. The home page also shows whichever
+    # companies are in its first 12 cards, which changes with the data, so it is not counted.
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
+        if os.path.basename(path) == "index.html" and os.path.dirname(path) == OUT.rstrip("/"):
+            continue
         badges += read(path).count('class="wsvc-badge"')
     assert badges == expected_badges, f"found {badges} winter badges for {expected_badges} evidence rows"
     # scan every generated HTML once for NaN/Infinity tokens
@@ -213,7 +219,7 @@ def main():
     must_raise({"plain-co": [{"service": "thermal", "source_url": "https://plain.pk/x", "checked_on": "2026-10-14"}]}, label="record has no website")
     must_raise({"nova-solar": {"service": "thermal"}}, label="not a list")
 
-    print("winter-build ok: 3 pages, 5 FAQs each, parity, %d winter badges, 33 city pages, sitemap+llms" % badges)
+    print("winter-build ok: 3 pages, 5 FAQs each, parity, %d winter badges, %d city pages, sitemap+llms" % (badges, n_cities))
 
 
 if __name__ == "__main__":
