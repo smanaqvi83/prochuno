@@ -438,6 +438,11 @@
     if (fin) {
       var fq = document.getElementById('fq');
       var fcity = document.getElementById('fcity');
+      // One city choice: the hero city drives the rail city (and so the list) directly.
+      if (fcity && city) fcity.addEventListener('change', function () {
+        city.value = fcity.value;
+        city.dispatchEvent(new Event('change'));
+      });
       fin.addEventListener('submit', function (e) {
         e.preventDefault();
         if (fq && q) q.value = fq.value;

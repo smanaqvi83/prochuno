@@ -155,6 +155,9 @@ def footer(p):
 </footer>
 {INFO_JS}'''
 
+PHONE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="currentColor"/></svg>'
+PIN_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>'
+
 def card(r, p):
     avg, cnt = rstats(r['slug'])
     hay = ' '.join([r['name'], r['addr'], r['city'], r['cert'], r['email'], r['phone'], r['area']]).lower()
@@ -173,18 +176,18 @@ def card(r, p):
             for k in wtags) + '</div>')
     rated = f'<p class="rated"><b>★ {avg}</b> <span>{cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''
     acts = ''
-    if r['nums']: acts += f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>'
+    if r['nums']: acts += f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>'
     if r['wa']: acts += f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>'
     return f'''<li class="card" data-slug="{r['slug']}" data-city="{E(r['city'])}" data-status="{r['status']}" data-cat="{r['cat']}" data-svc="{' '.join(r['svc'])}" data-wsvc="{' '.join(wtags)}" data-valid="{r['valid']}"{f' data-rating="{avg}" data-reviews="{cnt}"' if cnt else ''} data-hay="{E(hay)}">
 <div class="card-top">
 <label class="cmp"><input type="checkbox" class="cmpbox" value="{r['slug']}" aria-label="Compare {E(r['name'])}">Compare</label>
 <div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3>{status_badge(r)}</div>
 <p class="place">{E(r['city'])}, {E(r['province'])}</p>
-<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}</div>
-{rated}{svc}{wsvc}<p class="src">Source: {E(source_line(r))}</p>
+<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}<span class="src">Source: {E(source_line(r))}</span></div>
+{rated}{svc}{wsvc}
 </div>
-<div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews on Google</a></div>
-<details class="more"><summary>Address, contact &amp; source details</summary>
+<div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews on Google</a></div>
+<div class="card-foot"><details class="more"><summary>Address, contact &amp; source details</summary>
 <dl class="dl">
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
@@ -193,7 +196,7 @@ def card(r, p):
 <div><dt>Listed coverage area (service, not address)</dt><dd>{E(r['area']) if r['area'] else '<i>Not shown on this list</i>'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
 </dl></details>
-<div class="cardlinks"><a href="{p}installers/{r['slug']}.html">View full profile</a></div>
+<div class="cardlinks"><a href="{p}installers/{r['slug']}.html">View full profile</a></div></div>
 </li>'''
 
 def sortkey(r): return (0 if r['status']=='current' else 1, 0 if r['svc'] else 1, r['name'].lower())
@@ -238,7 +241,6 @@ def rail(city=None, has_review=False):
     mrhide = '' if has_review else ' hidden'
     return f'''<aside class="rail" id="filters" aria-label="Filters" tabindex="-1">
 <h2>Filter installers</h2>
-<div class="field"><label for="q">Search</label><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, area, phone or certificate" autocomplete="off"></div></div>
 {cityfield}
 <div class="field"><span class="lbl" id="st-l">Status</span><div class="seg" role="group" aria-labelledby="st-l" id="status"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="current" aria-pressed="false">Valid</button><button type="button" data-v="historical" aria-pressed="false">Lapsed</button></div>
 <p class="hint">Valid means the validity date printed on the PPIB list hasn’t passed. Lapsed means it has, so ask for the renewed certificate.</p></div>
@@ -296,8 +298,9 @@ JS = r'''
   $('#reset').addEventListener('click',()=>{q.value='';if(city)city.value='';size.value='';svc.value='';minr.value='0';status='';stBtns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));apply();});
   if(city){let saved='';try{saved=localStorage.getItem('city')||''}catch(e){} if(saved&&[...city.options].some(o=>o.value===saved)) city.value=saved;}
   sortCards(); apply();
-  const fin=$('#finder'); if(fin){ const fq=$('#fq'), fc=$('#fcity'); if(fc&&city) fc.value=city.value;
-    fin.addEventListener('submit',e=>{e.preventDefault(); q.value=fq.value; if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
+  const fin=$('#finder'); if(fin){ const fc=$('#fcity'); if(fc&&city) fc.value=city.value;
+    if(fc&&city) fc.addEventListener('change',()=>{city.value=fc.value;city.dispatchEvent(new Event('change'));});
+    fin.addEventListener('submit',e=>{e.preventDefault(); if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
   // compare up to three
   const bar=$('#cmpbar'), dlg=$('#cmpdlg'), boxes=$$('.cmpbox');
   function chosen(){return boxes.filter(b=>b.checked);}
@@ -328,9 +331,32 @@ JS = r'''
 })();
 </script>'''
 
+def quick_chips(home, rs):
+    """One-tap filters under the search bar. Each sets an existing rail control, so the
+    list filters through the same code as the sidebar."""
+    btn = lambda attrs, label: f'<button type="button" class="qchip" {attrs} aria-pressed="false">{label}</button>'
+    top = [c for c in ('Lahore', 'Karachi', 'Islamabad') if cities.get(c)] if home else []
+    chips = [btn(f'data-city="{E(c)}"', f'{E(c)} <span class="n">({cities[c]})</span>') for c in top]
+    nv = sum(1 for r in rs if r['status'] == 'current')
+    if nv: chips.append(btn('data-status="current"', f'Valid certificates only <span class="n">({nv})</span>'))
+    if not chips: return ''
+    return f'<div class="quick" role="group" aria-label="Quick filters"><span class="quick-l">Popular:</span>{"".join(chips)}</div>'
+
+QUICK_JS = """<script>(function(){var g=document.querySelector('.quick');if(!g)return;
+function el(id){return document.getElementById(id);}
+function set(sel,v){var s=el(sel);if(!s)return;s.value=v;s.dispatchEvent(new Event('change'));var f=el('fcity');if(sel==='city'&&f)f.value=v;}
+function sync(){var c=el('city'),z=el('size'),st=document.querySelector('#status [aria-pressed=true]');
+g.querySelectorAll('.qchip').forEach(function(b){var on=b.dataset.city?(c&&c.value===b.dataset.city):b.dataset.size?(z&&z.value===b.dataset.size):(st&&st.dataset.v===b.dataset.status);b.setAttribute('aria-pressed',String(!!on));});}
+g.addEventListener('click',function(e){var b=e.target.closest('.qchip');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';
+if(b.dataset.city)set('city',on?'':b.dataset.city);
+else if(b.dataset.size)set('size',on?'':b.dataset.size);
+else{var t=document.querySelector('#status button[data-v="'+(on?'':b.dataset.status)+'"]');if(t)t.click();}
+sync();var r=document.querySelector('#installers .results');if(r)r.scrollIntoView({block:'start'});});
+['change','click'].forEach(function(t){document.addEventListener(t,function(){setTimeout(sync,0);});});sync();})();</script>"""
+
 def finder(city=None):
     sel = '' if city else f'<select id="fcity" aria-label="City">{city_options()}</select>'
-    return f'''<form class="finder" id="finder" role="search"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Company, area, phone or certificate" aria-label="Search installers" autocomplete="off"></div>{sel}<button class="btn primary" type="submit">Find installers</button></form>'''
+    return f'''<form class="finder" id="finder" role="search"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Company, area, phone or certificate" aria-label="Search installers" autocomplete="off"></div>{sel}<button class="btn primary" type="submit">Find installers</button></form>'''
 
 # Phones and tablets (<980px): results come first and the filter panel opens from the
 # "Filters" button (a disclosure: aria-expanded/aria-controls). Without JS the panel
@@ -359,6 +385,7 @@ def directory(rs, p, city=None):
 </div>
 </section>
 {FILTER_TOGGLE_JS}
+{QUICK_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -389,6 +416,7 @@ def home_directory(rs, p, json_name):
 </div>
 </section>
 {FILTER_TOGGLE_JS}
+{QUICK_JS}
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn" aria-live="polite">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
@@ -436,7 +464,7 @@ def head(title, desc, canon, ld, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prochuno.com/assets/og.png">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#0B1120">
 <script>
 {THEME_JS}
 </script>
@@ -480,35 +508,17 @@ def methodology_html(p, full=False):
 </div>
 </div>'''
 
-def register_sheet(p, rs=None):
-    """Hero figure: the first rows of the register, from the same records as the list below."""
-    rs = recs if rs is None else rs
-    one_city = len({r['city'] for r in rs}) == 1
-    rows = ''.join(
-        f'<tr><th scope="row"><a href="{p}installers/{r["slug"]}.html">{E(r["name"])}</a></th>'
-        + ('' if one_city else f'<td>{E(r["city"])}</td>')
-        + f'<td class="num cert">{E(r["cert"])}</td><td class="num">{r["valid"]}</td></tr>'
-        for r in sorted(rs, key=sortkey)[:8])
-    return f'''<figure class="sheet" aria-label="The first rows of the register">
-<div class="sheet-h"><span>PPIB certified installers</span><span class="num">{len(rs)} record{'s' if len(rs) != 1 else ''}</span></div>
-<table>
-<thead><tr><th scope="col">Company</th>{'' if one_city else '<th scope="col">City</th>'}<th scope="col" class="num cert">Certificate</th><th scope="col" class="num">Valid to</th></tr></thead>
-<tbody>{rows}</tbody></table>
-<figcaption>The first {min(8, len(rs))} record{'s' if min(8, len(rs)) != 1 else ''} in the list below. Dates are as printed on the PPIB list.</figcaption></figure>'''
-
 def home_body(p='', home_json=''):
     latest, news = latest_and_news()
     faq = '\n'.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     return f'''<div class="wrap">
 {nav(p)}
 <header class="hero">
-  <div class="hero-main">
   <h1>Find solar companies and installers in Pakistan</h1>
-  <p class="lede">Compare <a href="#installers">{N} solar companies in {len(cities)} cities</a> from PPIB’s certified installer lists, an independent directory. Check each certificate and validity date, then contact installers directly.</p>
+  <p class="lede">Compare <a href="#installers">{N} solar companies on PPIB’s certified installer lists</a> across {len(cities)} cities. Check certificate validity and contact installers directly.</p>
   {finder()}
-  <p class="factline"><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}. For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</p>
-  </div>
-  {register_sheet(p)}
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}. For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></p>
+  {quick_chips(True, recs)}
 </header>
 <main>
 {home_directory(recs, p, home_json)}
@@ -532,7 +542,9 @@ def home_body(p='', home_json=''):
 def home_ld():
     return [{"@context":"https://schema.org","@type":"Organization","@id":SITE+"#organization","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو"],"url":SITE,"logo":SITE+"assets/logo.png","email":"info@prochuno.com","telephone":"+923254967648","contactPoint":{"@type":"ContactPoint","telephone":"+923254967648","contactType":"customer support","areaServed":"PK","availableLanguage":["en","ur"]},"areaServed":"PK","description":"Independent directory of PPIB/AEDB-certified solar installers in Pakistan."},
             {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"#website","name":"ProChuno","alternateName":["Pro Chuno","پرو چنو","Pakistan Solar Installers"],"url":SITE,"description":"Directory of PPIB/AEDB-certified solar installers in Pakistan."},
-            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
+            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
+            # The installers rendered on the page, pointing at their profiles (which carry the LocalBusiness markup).
+            {"@context":"https://schema.org","@type":"ItemList","name":"Certified solar installers in Pakistan","numberOfItems":HOME_INITIAL,"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(recs,key=sortkey)[:HOME_INITIAL])]}]
 
 HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
 HOME_DESC = f'Find solar companies and installers in {len(cities)} Pakistani cities. Compare {N} PPIB/AEDB certified-list records, certificate dates and contact details, then call or WhatsApp directly.'
@@ -568,10 +580,10 @@ def city_guide(c, rs):
 </section>'''
 
 def quote_cta(c):
-    return (f'<section class="panel" aria-labelledby="cta-q-h"><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
+    return (f'<section class="panel qcta" aria-labelledby="cta-q-h"><div><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
             f'<p>Send your bill details once and ProChuno passes the request to up to three installers currently listed '
-            f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p>'
-            f'<p><a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></p></section>')
+            f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p></div>'
+            f'<a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></section>')
 
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
@@ -584,13 +596,11 @@ def city_page(c):
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
 <header class="hero">
-  <div class="hero-main">
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
-  <p class="factline">{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</p>
-  </div>
-  {register_sheet('', rs)}
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></p>
+  {quick_chips(False, rs)}
 </header>
 <main>
 {quote_cta(c)}
@@ -643,7 +653,7 @@ def profile(r, others):
     title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
     desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
     sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {"valid" if o["status"]=="current" else "lapsed"}</span></a></li>' for o in others)
-    acts = (f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews and map on Google</a>'
+    acts = (f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
 <p class="crumb"><a href="../index.html">Home</a> / <a href="../{cslug(c)}.html">{E(c)}</a> / {E(name)}</p>
