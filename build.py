@@ -599,6 +599,10 @@ def city_page(c):
 
 def profile(r, others):
     name, c = r['name'], r['city']
+    # Built here, not nested in the page f-string: Netlify runs Python 3.11, which rejects
+    # an f-string nested inside another that uses the same quote character.
+    city_link = f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)
+    see_all = f'<a href="../{cslug(c)}.html">See all in {E(c)}</a>' if c in page_cities else ''
     url = f"{SITE}installers/{r['slug']}.html"
     avg, cnt = rstats(r['slug'])
     hist = r['status'] == 'historical'
@@ -633,7 +637,7 @@ def profile(r, others):
     acts = (f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
-<p class="crumb"><a href="../index.html">Home</a> / {f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)} / {E(name)}</p>
+<p class="crumb"><a href="../index.html">Home</a> / {city_link} / {E(name)}</p>
 <main>
 <header class="phead">
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
@@ -648,7 +652,7 @@ def profile(r, others):
 <section class="panel"><h2>Key facts</h2>
 <dl class="facts">
 <div><dt>Company</dt><dd>{E(name)}</dd></div>
-<div><dt>City</dt><dd>{f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)}, {E(CITY2PROV.get(c,''))}</dd></div>
+<div><dt>City</dt><dd>{city_link}, {E(CITY2PROV.get(c,''))}</dd></div>
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
 <div><dt>Email</dt><dd>{f'<a href="mailto:{E(r["email"])}">{E(r["email"])}</a>' if r['email'] else 'Not provided'}</dd></div>
@@ -691,7 +695,7 @@ def profile(r, others):
 </section>
 </aside>
 </div>
-{f'<section class="block"><div class="head"><h2>Other solar installers in {E(c)}</h2>{f'<a href="../{cslug(c)}.html">See all in {E(c)}</a>' if c in page_cities else ''}</div><ul class="citytiles simlist">{sim}</ul></section>' if sim else ''}
+{f'<section class="block"><div class="head"><h2>Other solar installers in {E(c)}</h2>{see_all}</div><ul class="citytiles simlist">{sim}</ul></section>' if sim else ''}
 </main>
 {footer('../')}
 </div>
