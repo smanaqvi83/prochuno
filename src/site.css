@@ -230,6 +230,12 @@ section.block{padding-block:var(--space-2xl) 0}
 .title{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-xs) var(--space-sm);min-width:0}
 .card h3{font:500 var(--text-xl)/1.15 var(--font-body);letter-spacing:-.01em;max-width:none;min-width:0;overflow-wrap:anywhere}
 .card h3 a{text-decoration:none}
+/* Whole card opens the profile: the title link is stretched over the card, and the card's own
+   controls (compare, info tip, call, WhatsApp, Google, details) sit above it and keep working. */
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.card .cmp,.card .stwrap,.card .actions,.card details,.card .svc,.card .src a,.card .rated,.card .cardlinks{position:relative;z-index:1}
+.card details,.card .actions{cursor:auto}
 .card h3 a:hover{text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
 .place{margin:0;color:var(--color-muted);font-size:var(--text-md);grid-column:2}
 .status{display:inline-flex;align-items:center;font:500 var(--text-xs)/1 var(--font-display);padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-pill);white-space:nowrap}
