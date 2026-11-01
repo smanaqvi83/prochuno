@@ -30,7 +30,18 @@
    "Category – C-3 (upto 250KW)"
   ],
   "ppib_home_latest_news": "13-Jun-2023 Solarization of Public Sector Buildings on Own Cost Model",
-  "drive_folder": "https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO (not readable without Firecrawl/browser)"
+  "drive_folder": "https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO (not readable without Firecrawl/browser)",
+  "newest_on_ppib_drive": {
+   "C-1": "2026-10-29",
+   "C-2": "2026-10-29",
+   "C-3": "2026-10-29"
+  },
+  "drive_files": [
+   "List of Certified Installer C-1 (29-10-2026).pdf",
+   "List of Certified Installer C-2 (29-10-2026).pdf",
+   "List of Certified Installer C-3 (29-10-2026).pdf"
+  ],
+  "note": "2 Nov 2026: 29 Oct 2026 lists imported in PR #26 (pending merge). Drive folder was read by fetching its HTML (file names are embedded in the page)."
  },
  "news": {
   "nepra": [
