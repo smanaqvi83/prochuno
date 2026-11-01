@@ -111,10 +111,15 @@ def cslug(c): return 'solar-installers-' + re.sub(r'[^a-z0-9]+', '-', c.lower())
 # City pages only where a lead can be served: at least 3 installers with a validity date still
 # ahead (the quote desk sends each request to up to three). Installers elsewhere stay in the
 # directory and keep their profiles; their old city URLs redirect to the home page.
-# ponytail: the rule follows validity dates, so a city can lose its page when certificates lapse;
-# if that churns, add a grace margin or base it on demand data from Search Console.
+# Most certificates expire on 30 June, so pages count an installer as valid for PAGE_GRACE_DAYS
+# after its printed date; otherwise several cities would lose their pages on the same day.
+# Cards and counts on the page still show the true Valid/Lapsed status.
+# ponytail: based on certificate dates only; switch to Search Console demand once there is data.
 PAGE_MIN_VALID = 3
-page_cities = [c for c, _ in cities.most_common() if cur_c.get(c, 0) >= PAGE_MIN_VALID]
+PAGE_GRACE_DAYS = 90
+_page_cutoff = TODAY - datetime.timedelta(days=PAGE_GRACE_DAYS)
+page_valid = Counter(r['city'] for r in recs if r['valid'] and datetime.date.fromisoformat(r['valid']) >= _page_cutoff)
+page_cities = [c for c, _ in cities.most_common() if page_valid.get(c, 0) >= PAGE_MIN_VALID]
 def city_href(p, c):
     return f'{p}{cslug(c)}.html' if c in page_cities else f'{p}index.html#installers'
 
