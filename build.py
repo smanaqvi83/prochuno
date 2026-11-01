@@ -40,6 +40,7 @@ import solar_tools
 import prices
 import net_metering
 import quote_desk
+import forms
 import payback
 import indexnow
 WINTER_PVGIS = winter.load_pvgis()
@@ -676,9 +677,8 @@ def profile(r, others):
 <aside class="stack">
 <section class="panel"><h2>Reviews</h2>
 {revs}
-<form class="review" name="review" method="POST" action="../thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="review"><input type="hidden" name="company" value="{E(name)}"><input type="hidden" name="slug" value="{r['slug']}">
-<p class="hidden-field"><label>Leave empty <input name="bot-field"></label></p>
+{forms.form_open('review', '/thanks.html', 'class="review"')}
+<input type="hidden" name="company" value="{E(name)}"><input type="hidden" name="slug" value="{r['slug']}">
 <fieldset style="border:0;padding:0;margin:0"><legend class="note">Your rating</legend>
 <div class="stars">{''.join(f'<input type="radio" id="r{i}" name="rating" value="{i}" required><label for="r{i}" title="{i} star{"s" if i>1 else ""}">★</label>' for i in range(5,0,-1))}</div></fieldset>
 <input type="text" id="rv-name" name="name" placeholder="Your name" required aria-label="Your name">
@@ -701,7 +701,7 @@ def profile(r, others):
 </div>
 <script>
 (function(){{const f=document.querySelector('form.review'); if(!f) return;
- const live=/prochuno\\.com$|netlify\\.app$/.test(location.hostname);
+ const live=/prochuno\\.com$|netlify\\.app$|workers\\.dev$/.test(location.hostname);
  f.addEventListener('submit',e=>{{ if(!live){{e.preventDefault(); document.getElementById('formmsg').textContent='Reviews open once the site is live on prochuno.com.';}} }});
 }})();
 </script>
@@ -738,7 +738,7 @@ open(f'{OUT}/index.html', 'w').write(standalone(head(HOME_TITLE, HOME_DESC, SITE
 for c in page_cities:
     open(f'{OUT}/{cslug(c)}.html', 'w').write(city_page(c))
 # Cities without a page (fewer than PAGE_MIN_VALID valid installers) send their URL home.
-open(f'{OUT}/_redirects', 'w').write(''.join(f'/{cslug(c)}.html / 301\n' for c in sorted(cities) if c not in page_cities))
+open(f'{OUT}/_redirects', 'w').write('/ /index.html 200\n' + ''.join(f'/{cslug(c)}.html / 301\n' for c in sorted(cities) if c not in page_cities))
 byc = {}
 for r in recs: byc.setdefault(r['city'], []).append(r)
 for c, lst in byc.items():
@@ -885,7 +885,11 @@ thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank
 open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'Thanks for your review.', SITE+'thanks.html', []).replace('index, follow', 'noindex'), thanks_body))
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
-open(f'{OUT}/version.txt', 'w').write(os.environ.get('COMMIT_REF', 'local') + '\n')
+# Deployed commit (Netlify: COMMIT_REF, Cloudflare Workers Builds: WORKERS_CI_COMMIT_SHA); read by src/indexnow.py.
+open(f'{OUT}/version.txt', 'w').write((os.environ.get('COMMIT_REF') or os.environ.get('WORKERS_CI_COMMIT_SHA') or 'local') + '\n')
+# Cloudflare static assets: serve "/" from index.html (html_handling is off so .html URLs stay as they are)
+# and carry the Netlify headers. Netlify ignores the rewrite because index.html already answers "/".
+open(f'{OUT}/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=604800\n')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /thanks-quote.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
 top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {cities[c]} listings' for c in page_cities)
 open(f'{OUT}/llms.txt', 'w').write(f'''# ProChuno

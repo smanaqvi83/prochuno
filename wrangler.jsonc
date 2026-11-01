@@ -1,0 +1,15 @@
+// Cloudflare hosting: a Worker that only serves the static site in prochuno-site/.
+// Workers Builds runs `python3 build.py` (build command) and `npx wrangler deploy` (main)
+// or `npx wrangler versions upload` (other branches, which get a preview URL on the PR).
+{
+  "name": "prochuno",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./prochuno-site",
+    // Serve /page.html exactly as built: canonical tags, sitemap and links all use .html.
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

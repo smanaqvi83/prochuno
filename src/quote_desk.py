@@ -16,6 +16,8 @@ Call build_pages(ctx) from build.py; ctx carries 'site', 'today' and 'cities'.
 import datetime
 import html
 
+import forms
+
 FNAME = "get-quotes.html"
 THANKS_FNAME = "thanks-quote.html"
 WA_NUM = "923254967648"
@@ -197,9 +199,7 @@ def build_pages(ctx):
         '<option value="%s">%s</option>' % (E(c), E(c)) for c in cities
     ) + '<option value="Other city">Other city</option>'
 
-    form = """<form id="quote-form" class="quote-form" name="quote-request" method="POST" action="/{thanks}" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="quote-request">
-<p class="hidden-field"><label for="q-bot">Leave this field empty: <input id="q-bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    form = """{form_open}
 <fieldset>
 <legend>What do you need?</legend>
 <div class="q-row2">
@@ -232,7 +232,7 @@ def build_pages(ctx):
 <p class="hint">One request, three installers. If the form does not work, use the WhatsApp button: it carries the same answers.</p>
 <p class="hint" id="q-form-note">Nothing is charged to you. ProChuno does not take a commission on your system and does not act as your agent.</p>
 </form>""".format(
-        thanks=THANKS_FNAME,
+        form_open=forms.form_open("quote-request", "/" + THANKS_FNAME, 'id="quote-form" class="quote-form"'),
         wa_num=WA_NUM,
         need_field=_field(
             "need", "What do you need solar for?", '<select id="q-need" name="need"%REQ%>' + _options(NEEDS) + "</select>", required=True
