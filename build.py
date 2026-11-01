@@ -480,18 +480,21 @@ def methodology_html(p, full=False):
 </div>
 </div>'''
 
-def register_sheet(p):
+def register_sheet(p, rs=None):
     """Hero figure: the first rows of the register, from the same records as the list below."""
+    rs = recs if rs is None else rs
+    one_city = len({r['city'] for r in rs}) == 1
     rows = ''.join(
         f'<tr><th scope="row"><a href="{p}installers/{r["slug"]}.html">{E(r["name"])}</a></th>'
-        f'<td>{E(r["city"])}</td><td class="num">{E(r["cert"])}</td>'
-        f'<td class="num">{r["valid"]}</td></tr>' for r in sorted(recs, key=sortkey)[:8])
+        + ('' if one_city else f'<td>{E(r["city"])}</td>')
+        + f'<td class="num cert">{E(r["cert"])}</td><td class="num">{r["valid"]}</td></tr>'
+        for r in sorted(rs, key=sortkey)[:8])
     return f'''<figure class="sheet" aria-label="The first rows of the register">
-<div class="sheet-h"><span>PPIB certified installers</span><span class="num">{N} records</span></div>
+<div class="sheet-h"><span>PPIB certified installers</span><span class="num">{len(rs)} record{'s' if len(rs) != 1 else ''}</span></div>
 <table>
-<thead><tr><th scope="col">Company</th><th scope="col">City</th><th scope="col" class="num">Certificate</th><th scope="col" class="num">Valid to</th></tr></thead>
+<thead><tr><th scope="col">Company</th>{'' if one_city else '<th scope="col">City</th>'}<th scope="col" class="num cert">Certificate</th><th scope="col" class="num">Valid to</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<figcaption>The first eight records in the list below. Dates are as printed on the PPIB list.</figcaption></figure>'''
+<figcaption>The first {min(8, len(rs))} record{'s' if min(8, len(rs)) != 1 else ''} in the list below. Dates are as printed on the PPIB list.</figcaption></figure>'''
 
 def home_body(p='', home_json=''):
     latest, news = latest_and_news()
@@ -568,7 +571,7 @@ def quote_cta(c):
     return (f'<section class="panel" aria-labelledby="cta-q-h"><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
             f'<p>Send your bill details once and ProChuno passes the request to up to three installers currently listed '
             f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p>'
-            f'<p><a class="btn" href="get-quotes.html">Request 3 written quotes</a></p></section>')
+            f'<p><a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></p></section>')
 
 def city_page(c):
     rs = [r for r in recs if r['city'] == c]
@@ -581,10 +584,13 @@ def city_page(c):
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
 <header class="hero">
+  <div class="hero-main">
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
   <p class="factline">{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</p>
+  </div>
+  {register_sheet('', rs)}
 </header>
 <main>
 {quote_cta(c)}

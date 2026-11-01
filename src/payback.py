@@ -99,22 +99,22 @@ PAYBACK_CSS = """<style>
 .pb-grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:720px){.pb-grid{grid-template-columns:1fr 1fr}}
 .pb-form{display:grid;gap:14px;min-width:0}
-.pb-form .field>input,.pb-form .field>select{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.pb-form .field>input,.pb-form .field>select{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
 .pb-form label{font-weight:600}
 .pb-out{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .pb-out li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
 .pb-out li:last-child{border-bottom:0}
 .pb-out .k{color:var(--muted);font-size:.95rem}
 .pb-out .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.pb-hero-out{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--sun-soft)}
+.pb-hero-out{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius-card,14px);background:var(--sun-soft)}
 .pb-hero-out .big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
 .pb-hero-out .sub{color:var(--muted);font-size:.92rem}
-.pb-assume{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.9rem;line-height:1.55;max-width:78ch}
+.pb-assume{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-card,12px);font-size:.9rem;line-height:1.55;max-width:78ch}
 .pb-table td.num,.pb-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pb-formula{font-size:.95rem;line-height:1.7;max-width:78ch}
 .pb-cmp-h{margin:0 0 6px}
 .pb-cmp-n{margin:0}
-.pb-formula code{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+.pb-formula code{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,6px);padding:1px 6px;font-size:.92em}
 </style>"""
 
 

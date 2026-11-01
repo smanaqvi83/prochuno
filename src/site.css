@@ -124,8 +124,8 @@ h3{font-size:var(--text-lg)}
 .btn:hover{background:var(--color-paper-2)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled,.btn[aria-disabled=true]{color:var(--color-muted);border-color:var(--color-rule);cursor:not-allowed;transform:none}
-.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
-.btn.primary:hover{background:var(--color-accent-2);border-color:var(--color-accent-2)}
+.btn.primary,button.btn[type=submit]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover,button.btn[type=submit]:hover{background:var(--color-accent-2);border-color:var(--color-accent-2)}
 .btn.wa{background:var(--color-ink);color:var(--color-sheet)}
 .btn.wa:hover{background:var(--color-ink-2)}
 .btn.ghost{border-color:var(--color-rule-2);color:var(--color-ink-2)}
@@ -133,7 +133,7 @@ h3{font-size:var(--text-lg)}
 .btn svg{width:16px;height:16px;flex:none}
 
 /* Hero: head and finder left, the register's first rows on a sheet right */
-.hero{margin-top:var(--space-xl);padding-bottom:var(--space-xl);display:grid;gap:var(--space-lg);border-bottom:var(--rule-hair) solid var(--color-rule-2)}
+.hero{margin-top:var(--space-xl);padding-bottom:var(--space-xl);display:grid;gap:var(--space-lg)}
 .hero-main{display:grid;gap:var(--space-md);align-content:start;min-width:0}
 @media (min-width:980px){.hero:has(.sheet){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-xl);align-items:center}}
 .hero h1{font-size:clamp(2.5rem,4vw + .75rem,3.75rem);letter-spacing:-.035em;line-height:.95;max-width:12ch}
@@ -165,7 +165,7 @@ h3{font-size:var(--text-lg)}
 .sheet figcaption{font:400 var(--text-xs)/1.4 var(--font-body);color:var(--color-muted);padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule-2)}
 /* Phones: keep the register (it is the signature), as a compact sheet of five rows */
 @media (max-width:979px){.sheet{padding:var(--space-sm)}.sheet tbody tr:nth-child(n+6){display:none}}
-@media (max-width:600px){.sheet th:nth-child(3),.sheet td:nth-child(3){display:none}.sheet-h{font-size:var(--text-md)}}
+@media (max-width:600px){.sheet .cert{display:none}.sheet-h{font-size:var(--text-md)}}
 
 /* Sections */
 section.block{padding-block:var(--space-2xl) 0}

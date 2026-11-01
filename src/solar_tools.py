@@ -188,15 +188,15 @@ SOLAR_CSS = """<style>
 .worksheet-intro p,.worksheet-intro li{max-width:78ch}
 .q-print-head{display:none}
 .q-print-only{display:none}
-.worksheet-caveat{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
+.worksheet-caveat{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-card,12px);background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
 .quote-form{display:grid;gap:16px;min-width:0}
 .q-quotes{display:grid;gap:14px;grid-template-columns:1fr;min-width:0}
-.q-quote{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}
+.q-quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:16px;display:grid;gap:12px;min-width:0}
 .q-quote>legend{font:800 1.05rem/1.2 var(--font);font-stretch:var(--wide);padding:0 6px;color:var(--ink)}
 .q-quote h3{font:700 .95rem/1.3 var(--font);color:var(--ink);margin:2px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .q-grid{display:grid;gap:12px;grid-template-columns:1fr;min-width:0}
 .q-quote .field{min-width:0}
-.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
 .q-quote .field>textarea{min-height:82px;resize:vertical}
 .q-check{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;line-height:1.4;color:var(--ink)}
 .q-check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--link)}
@@ -214,7 +214,7 @@ SOLAR_CSS = """<style>
 .q-table ul{margin:0;padding-left:1.1em;display:grid;gap:3px}
 .q-col-label{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
 .guide{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:78ch;min-width:0}
-.guide-answer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.guide-answer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:18px;display:grid;gap:10px}
 .guide h2{font-size:1.35rem;margin-top:6px}
 .guide h3{font-size:1.05rem;margin-top:4px}
 .guide p{margin:0;max-width:72ch}
@@ -225,7 +225,7 @@ SOLAR_CSS = """<style>
 .guide-table thead th{background:var(--paper);font-weight:700}
 .guide-table tbody th{white-space:nowrap;font-weight:600}
 .guide-table tr:last-child th,.guide-table tr:last-child td{border-bottom:0}
-.guide-sources{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.guide-sources{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:18px;display:grid;gap:10px}
 .guide-sources .srclist{margin:0}
 @media (min-width:720px){
   .q-quotes{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
