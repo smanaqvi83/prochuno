@@ -108,6 +108,15 @@ N, NCUR = len(recs), sum(1 for r in recs if r['status'] == 'current')
 NHIST = N - NCUR
 NSVC = sum(1 for r in recs if r['svc'])
 def cslug(c): return 'solar-installers-' + re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')
+# City pages only where a lead can be served: at least 3 installers with a validity date still
+# ahead (the quote desk sends each request to up to three). Installers elsewhere stay in the
+# directory and keep their profiles; their old city URLs redirect to the home page.
+# ponytail: the rule follows validity dates, so a city can lose its page when certificates lapse;
+# if that churns, add a grace margin or base it on demand data from Search Console.
+PAGE_MIN_VALID = 3
+page_cities = [c for c, _ in cities.most_common() if cur_c.get(c, 0) >= PAGE_MIN_VALID]
+def city_href(p, c):
+    return f'{p}{cslug(c)}.html' if c in page_cities else f'{p}index.html#installers'
 
 def helper(p, city=''):
     cities_sorted = [c for c, _ in cities.most_common()]
@@ -394,7 +403,7 @@ def home_directory_data(rs):
 def cities_section(p, exclude=None):
     out = []
     for prov, cs in PROV.items():
-        have = [c for c in cs if cities.get(c) and c != exclude]
+        have = [c for c in cs if c in page_cities and c != exclude]
         if not have: continue
         out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{", " + str(cur_c[c]) + " valid" if cur_c.get(c) else ""}</span></a></li>' for c in have) + '</ul></div>')
     return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
@@ -611,7 +620,7 @@ def profile(r, others):
     ld = [{"@context":"https://schema.org","@type":"LocalBusiness","name":name,"url":url,"telephone":r['phone'],**({"email":r['email']} if r['email'] else {}),
            "address":{"@type":"PostalAddress","streetAddress":r['addr'],"addressLocality":c,"addressCountry":"PK"},"areaServed":r['area'] or c,"knowsAbout":"Solar PV installation",
            **({"aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":cnt,"bestRating":5,"worstRating":1}} if cnt else {})},
-          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"},{"@type":"ListItem","position":3,"name":name,"item":url}]},
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},*([{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"}] if c in page_cities else []),{"@type":"ListItem","position":3 if c in page_cities else 2,"name":name,"item":url}]},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
     title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
     desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
@@ -619,7 +628,7 @@ def profile(r, others):
     acts = (f'<a class="btn" href="{tel(r["nums"][0])}">Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
-<p class="crumb"><a href="../index.html">Home</a> / <a href="../{cslug(c)}.html">{E(c)}</a> / {E(name)}</p>
+<p class="crumb"><a href="../index.html">Home</a> / {f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)} / {E(name)}</p>
 <main>
 <header class="phead">
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
@@ -634,7 +643,7 @@ def profile(r, others):
 <section class="panel"><h2>Key facts</h2>
 <dl class="facts">
 <div><dt>Company</dt><dd>{E(name)}</dd></div>
-<div><dt>City</dt><dd><a href="../{cslug(c)}.html">{E(c)}</a>, {E(CITY2PROV.get(c,''))}</dd></div>
+<div><dt>City</dt><dd>{f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)}, {E(CITY2PROV.get(c,''))}</dd></div>
 <div><dt>Registered address</dt><dd>{E(r['addr'])}</dd></div>
 <div><dt>Phone</dt><dd>{nums}</dd></div>
 <div><dt>Email</dt><dd>{f'<a href="mailto:{E(r["email"])}">{E(r["email"])}</a>' if r['email'] else 'Not provided'}</dd></div>
@@ -677,7 +686,7 @@ def profile(r, others):
 </section>
 </aside>
 </div>
-{f'<section class="block"><div class="head"><h2>Other solar installers in {E(c)}</h2><a href="../{cslug(c)}.html">See all in {E(c)}</a></div><ul class="citytiles simlist">{sim}</ul></section>' if sim else ''}
+{f'<section class="block"><div class="head"><h2>Other solar installers in {E(c)}</h2>{f'<a href="../{cslug(c)}.html">See all in {E(c)}</a>' if c in page_cities else ''}</div><ul class="citytiles simlist">{sim}</ul></section>' if sim else ''}
 </main>
 {footer('../')}
 </div>
@@ -717,8 +726,10 @@ hb = home_body('', home_json)
 # artifact page (skeleton added at publish) and standalone index
 if os.environ.get('ARTIFACT'): open('page.html', 'w').write(head(HOME_TITLE, HOME_DESC, SITE, home_ld()) + '\n' + hb + '\n' + PREVIEW_JS + '\n')
 open(f'{OUT}/index.html', 'w').write(standalone(head(HOME_TITLE, HOME_DESC, SITE, home_ld()), hb))
-for c in cities:
+for c in page_cities:
     open(f'{OUT}/{cslug(c)}.html', 'w').write(city_page(c))
+# Cities without a page (fewer than PAGE_MIN_VALID valid installers) send their URL home.
+open(f'{OUT}/_redirects', 'w').write(''.join(f'/{cslug(c)}.html / 301\n' for c in sorted(cities) if c not in page_cities))
 byc = {}
 for r in recs: byc.setdefault(r['city'], []).append(r)
 for c, lst in byc.items():
@@ -767,7 +778,7 @@ simple_page('about.html','About ProChuno | Who runs this solar installer directo
     "mainEntity":{"@type":"Organization","@id":SITE+"#organization","name":"ProChuno","url":SITE,
                   "founder":{"@type":"Person","name":"Syed","jobTitle":"Software engineer","homeLocation":{"@type":"Place","name":"Lahore, Pakistan"}}}}])
 CALC_JS = open('src/calc.js').read()
-CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": cslug(c) + ".html"} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
+CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": city_href('', c)} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
 CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
 <header class="phead"><h1>How big a solar system do I need?</h1><p class="note">A rough size from your electricity bill. It is an estimate, not a design or a quote: an installer confirms it with a site survey.</p></header>
 <section class="panel calc" aria-labelledby="calc-h"><h2 id="calc-h">Your numbers</h2>
@@ -867,7 +878,7 @@ open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'T
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
 open(f'{OUT}/version.txt', 'w').write(os.environ.get('COMMIT_REF', 'local') + '\n')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /thanks-quote.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
-top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {n} listings' for c, n in cities.most_common())
+top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {cities[c]} listings' for c in page_cities)
 open(f'{OUT}/llms.txt', 'w').write(f'''# ProChuno
 
 > ProChuno is an independent directory of solar installers in Pakistan certified under the AEDB (Certification) Regulations, 2021. It lists {N} installers in {len(cities)} cities, built from the PPIB certified installer lists (categories C-1, C-2 and C-3). Each listing shows the certificate number, the validity date printed on the list, the coverage area, the registered address, phone and WhatsApp, and the exact source list and page.
@@ -903,6 +914,6 @@ Each installer has a profile at {SITE}installers/<company-name>.html, listed in 
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
 SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME]
-urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-print('records', N, 'current', NCUR, 'cities', len(cities), 'urls', len(urls))
+print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))
