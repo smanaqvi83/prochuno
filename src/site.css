@@ -116,8 +116,9 @@ h3{font-size:var(--text-lg)}
 .topcall{display:inline-flex;align-items:center;gap:var(--space-xs);font:500 var(--text-sm)/1 var(--font-display);color:var(--color-ink);text-decoration:none;white-space:nowrap}
 .topcall svg{width:18px;height:18px}
 .topcall:hover span{text-decoration:underline;text-decoration-color:var(--color-accent)}
-/* Phones: the number gets its own row under the bar instead of being hidden */
-@media (max-width:560px){.topbar{flex-wrap:wrap;row-gap:var(--space-xs)}.topbar .topcall{order:10;flex-basis:100%;padding-top:var(--space-xs);border-top:var(--rule-hair) solid var(--color-rule)}}
+/* Phones: WhatsApp icon only; the number stays in the footer and behind the icon */
+@media (max-width:560px){.topcall span{display:none}.topcall svg{width:24px;height:24px}}
+@media (max-width:340px){.topbar{gap:6px}.topbar .btn{padding-inline:10px}}
 
 /* Controls: one filled (magenta) per screen region, one outlined, one quiet */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);font:500 var(--text-sm)/1 var(--font-display);padding:var(--space-sm) var(--space-md);border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);text-decoration:none;border:var(--rule-hair) solid var(--color-ink);white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
@@ -156,6 +157,7 @@ h3{font-size:var(--text-lg)}
 .qchip:hover{border-color:var(--color-ink)}
 .qchip[aria-pressed=true]{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
 .qchip[aria-pressed=true] .n{color:inherit}
+@media (max-width:600px){.fl-more{display:none}}
 /* Phones: search full width, city + button share a row, chips scroll sideways */
 @media (max-width:600px){.finder .search{flex-basis:100%}.finder select{flex:1 1 0}.finder .btn{flex:0 0 auto;padding:0 var(--space-md)}.quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.quick::-webkit-scrollbar{display:none}.qchip,.quick-l{flex:none}}
 .factline b{color:var(--color-ink);font-weight:500;font-family:var(--font-outlier)}
@@ -163,12 +165,11 @@ h3{font-size:var(--text-lg)}
 /* Sections */
 section.block{padding-block:var(--space-2xl) 0}
 #installers.block{padding-top:var(--space-sm)}
-.panel.qcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm) var(--space-lg);padding:var(--space-md) var(--space-lg)}
-.panel.qcta>div{flex:1 1 420px;display:grid;gap:4px}
-.panel.qcta h2{font-size:var(--text-lg)}
-.panel.qcta p{font-size:var(--text-sm);color:var(--color-muted)}
+.panel.qcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-xs) var(--space-lg);padding:8px var(--space-md);margin-top:0}
+.panel.qcta p{flex:1 1 420px;font-size:var(--text-sm);color:var(--color-muted);max-width:none}
+.panel.qcta strong{color:var(--color-ink);font-weight:600}
 .panel.qcta .btn{flex:none}
-#installers .head{margin-bottom:var(--space-xs);padding-top:var(--space-sm)}
+#installers .head{margin-bottom:0;padding-top:var(--space-xs)}
 #installers .head h2{font-size:var(--text-xl)}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-sm);flex-wrap:wrap;margin-bottom:var(--space-md);padding-top:var(--space-md);border-top:var(--rule-bar) solid var(--color-ink)}
 .head a{font:500 var(--text-sm)/1 var(--font-display)}
@@ -221,8 +222,8 @@ section.block{padding-block:var(--space-2xl) 0}
 @media (max-width:979px){.dir.collapsible .rail{display:none}.dir.collapsible.open .rail{display:grid}.rail-done{display:inline-flex;justify-content:center}.rail{scroll-margin-top:84px}.rail:focus{outline:none}}
 
 /* Listing: the register's rows, on a printed sheet */
-.list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-sm)}
-.card{background:var(--color-sheet);border:var(--rule-hair) solid var(--color-rule);border-radius:4px;padding:var(--space-md) var(--space-lg);display:grid;gap:var(--space-sm);min-width:0;transition:box-shadow var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{background:var(--color-sheet);border:var(--rule-hair) solid var(--color-rule);border-radius:4px;padding:14px var(--space-lg);display:grid;gap:10px;min-width:0;transition:box-shadow var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
 .card:hover{box-shadow:var(--card-shadow);border-color:var(--color-rule-2)}
 .card-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--space-md);align-items:start}
 .cmp{display:grid;justify-items:center;gap:var(--space-2xs);font:400 var(--text-xs)/1 var(--font-body);color:var(--color-muted);cursor:pointer;padding-top:var(--space-2xs)}
@@ -259,7 +260,7 @@ section.block{padding-block:var(--space-2xl) 0}
 .rated b{color:var(--color-accent);font-weight:500}
 .rated span{color:var(--color-muted)}
 .actions{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
-.actions .btn{flex:1 1 0;min-width:112px;padding-block:11px}
+.actions .btn{flex:1 1 0;min-width:112px;padding-block:9px}
 .card-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-xs) var(--space-md);border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-xs)}
 .more{flex:1 1 260px;min-width:0}
 .cardlinks{flex:none}

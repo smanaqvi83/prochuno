@@ -517,7 +517,7 @@ def home_body(p='', home_json=''):
   <h1>Find solar companies and installers in Pakistan</h1>
   <p class="lede">Compare <a href="#installers">{N} solar companies on PPIB’s certified installer lists</a> across {len(cities)} cities. Check certificate validity and contact installers directly.</p>
   {finder()}
-  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}. For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></p>
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></span></p>
   {quick_chips(True, recs)}
 </header>
 <main>
@@ -580,9 +580,8 @@ def city_guide(c, rs):
 </section>'''
 
 def quote_cta(c):
-    return (f'<section class="panel qcta" aria-labelledby="cta-q-h"><div><h2 id="cta-q-h">Get three written quotes in {E(c)}</h2>'
-            f'<p>Send your bill details once and ProChuno passes the request to up to three installers currently listed '
-            f'for {E(c)}. Free for homeowners; nobody is ranked or recommended.</p></div>'
+    return (f'<section class="panel qcta" aria-labelledby="cta-q-h"><p><strong id="cta-q-h">Get three written quotes in {E(c)}.</strong> '
+            f'Send your bill details once; up to three installers listed for {E(c)} contact you. Free, and nobody is ranked.</p>'
             f'<a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></section>')
 
 def city_page(c):
@@ -599,7 +598,7 @@ def city_page(c):
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
-  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}. {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></p>
+  <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></span></p>
   {quick_chips(False, rs)}
 </header>
 <main>
