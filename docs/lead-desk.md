@@ -108,8 +108,8 @@ Rules:
 
 ## 5. What not to say
 
-- **Do not open with "your certificate has lapsed."** The C-1 and C-2 source lists date from
-  October 2024, so some listings are stale rather than genuinely expired. Ask instead:
+- **Do not open with "your certificate has lapsed."** A printed date can pass before a renewal
+  reaches PPIB's next list, so a lapsed listing is not proof the company is uncertified. Ask instead:
   *"is your AEDB certificate current?"* and offer to update the profile when they send it.
 - Do not promise a job, a price, a payback period, or a number of leads per month.
 - Do not tell a customer an installer is "verified", "best" or "recommended". The listing is
