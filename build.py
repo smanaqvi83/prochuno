@@ -564,34 +564,77 @@ def home_ld():
 HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
 HOME_DESC = f'Find solar companies and installers in {len(cities)} Pakistani cities. Compare {N} PPIB/AEDB certified-list records, certificate dates and contact details, then call or WhatsApp directly.'
 
-# Official electricity-company page per city, for net-metering/net-billing applications.
-# Checked 13 Oct 2026. Add a city only with a verified official URL.
+# Electricity company (DISCO) per city page, with the official page checked on 3 Nov 2026.
+# kind: 'page' = its own net-metering / net-billing page; 'site' = official website only
+# (no net-metering page found); None = no official page could be reached, so no link.
+# Add or change a link only after opening it and confirming it is the company's own site.
 UTILITY = {
-    'Lahore': ('LESCO', 'https://www.lesco.gov.pk/NetMetering/NetMetering.asp'),
-    'Karachi': ('K-Electric', 'https://ke.com.pk/customer-services/net-metering'),
+    'Lahore': ('LESCO', 'https://www.lesco.gov.pk/NetMetering/NetMetering.asp', 'page'),
+    'Karachi': ('K-Electric', 'https://ke.com.pk/new-connections/net-metering/', 'page'),
+    'Islamabad': ('IESCO', 'https://www.iesco.com.pk/', 'site'),
+    'Rawalpindi': ('IESCO', 'https://www.iesco.com.pk/', 'site'),
+    'Peshawar': ('PESCO', None, None),
+    'Multan': ('MEPCO', 'https://mepco.com.pk/sop-disco-net-metering/', 'page'),
+    'Rahim Yar Khan': ('MEPCO', 'https://mepco.com.pk/sop-disco-net-metering/', 'page'),
+    'Faisalabad': ('FESCO', 'https://www.fesco.com.pk/net_metering', 'page'),
+    'Gujranwala': ('GEPCO', 'https://www.gepco.com.pk/NetMetering.aspx', 'page'),
+    'Hyderabad': ('HESCO', 'https://www.hesco.gov.pk/net_metering.asp', 'page'),
+    'Quetta': ('QESCO', 'http://qesco.com.pk/Netmeating.aspx', 'page'),
 }
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+def city_yield(c):
+    """PVGIS long-term output for 1 kW in this city, from the stored winter data (None if not modeled)."""
+    v = WINTER_PVGIS['cities'].get(c)
+    if not v: return None
+    s = v['standard']; e = [m['E_m'] for m in s['months']]
+    return dict(tilt=s['inputs']['mounting_system']['fixed']['slope']['value'], year=round(sum(e)),
+                dec=round(e[11]), jun=round(e[5]), low=MONTHS[min(range(12), key=lambda i: e[i])],
+                y0=s['inputs']['meteo_data']['year_min'], y1=s['inputs']['meteo_data']['year_max'])
 
 def city_guide(c, rs):
     if c not in UTILITY: return ''
-    co, link = UTILITY[c]
+    co, link, kind = UTILITY[c]
     nv = sum(1 for r in rs if r['status'] == 'current')
     cats = Counter(r['cat'] for r in rs)
     svc = sum(1 for r in rs if r['svc'])
     catline = ', '.join(f'{cats[k]} in {k} ({CATTXT[k][0].lower()+CATTXT[k][1:]})' for k in ('C-1','C-2','C-3') if cats[k])
+    if kind == 'page':
+        where = f'<a href="{E(link)}" target="_blank" rel="noopener">{E(co)}’s official net-metering page</a>'
+        where_txt = f"{co}’s official net-metering page"
+    elif kind == 'site':
+        where = f'<a href="{E(link)}" target="_blank" rel="noopener">{E(co)}’s official website</a> or your local {E(co)} customer service centre'
+        where_txt = f"{co}’s official website or your local {co} customer service centre"
+    else:
+        where = f'your local {E(co)} customer service centre'
+        where_txt = where
+    y = city_yield(c)
     faq = [
         (f"How many solar companies are there in {c}?", f"{len(rs)} {'company' if len(rs)==1 else 'companies'} with a registered office in {c} {'is' if len(rs)==1 else 'are'} on the PPIB certified installer lists: {catline}. " + (f"{nv} have a validity date still ahead." if nv else "Their printed validity dates have passed; many renew, so ask for the current certificate.")),
+        (f"Which electricity company handles net billing in {c}?", f"{co} supplies {c}. Rooftop systems connected to the grid apply through {co}; check {where_txt} for the current forms and terms, because new connections moved from net metering to net billing in February 2026."),
         (f"Which solar company in {c} is the best?", f"ProChuno doesn’t rank companies by workmanship. Shortlist three that suit your system size, confirm each one’s current certificate, and compare written quotes for the same size and backup."),
-        (f"Do I need a certified installer for net metering in {c}?", f"Grid-connected rooftop systems must be installed by an AEDB-certified installer. Applications go to {co}; check {co}’s official page for the current terms, because net metering for new connections moved to net billing in February 2026."),
+        (f"Do I need a certified installer for net billing in {c}?", f"Grid-connected rooftop systems must be installed by an AEDB-certified installer, and the application goes to {co}. Ask the installer for its current certificate before you sign."),
     ]
+    if y:
+        faq.insert(1, (f"How much electricity does a 10 kW solar system produce in {c}?",
+            f"About {y['year']*10:,} units a year, or roughly {round(y['year']*10/12):,} a month on average, for panels facing south at {y['tilt']}°, on PVGIS long-term averages for {c} ({y['y0']}–{y['y1']}). "
+            f"December comes out at about {y['dec']*10:,} units, close to June’s {y['jun']*10:,}, partly because heat lowers panel output and monsoon cloud cuts sunshine; the lowest month is {y['low']}. "
+            f"These are modeled figures: smog, dust, shade and wiring losses lower real output."))
+    out = f'''<p>Each kilowatt of panels in {E(c)} produces about <strong>{y['year']:,} units a year</strong> (PVGIS long-term average, south-facing at {y['tilt']}°), so a 10 kW system averages about {round(y['year']*10/12):,} units a month. Output in December is close to June’s; the lowest month is {y['low']}. Modeled, not measured: smog, dust and shade lower real output. <a href="winter-solar-calculator.html#city={urllib.parse.quote(c)}">See the month-by-month figures</a>.</p>''' if y else ''
+    src = (' Output figures: <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">PVGIS 5.3</a>, '
+           'European Commission Joint Research Centre, 1 kW crystalline silicon with 14% system loss.') if y else ''
     return f'''<section class="block" id="guide" aria-labelledby="guide-h"><div class="head"><h2 id="guide-h">Choosing a solar company in {E(c)}</h2></div>
-<p>{len(rs)} companies on the PPIB lists have their <strong>registered office</strong> in {E(c)}. Companies based elsewhere may also work here, and a company listed here may not have a branch near you, so ask about their {E(c)} team and site visits. {svc} of them have services confirmed from their own website.</p>
+<p>{len(rs)} companies on the PPIB lists have their <strong>registered office</strong> in {E(c)}. Companies based elsewhere may also work here, and a company listed here may not have a branch near you, so ask about their {E(c)} team and site visits.{f' {svc} of them have services confirmed from their own website.' if svc else ''}</p>
+<p><strong>Electricity company:</strong> {E(co)}. Net-billing applications for {E(c)} go to {E(co)}; check {where} for the current forms and terms.</p>
+{out}
 <ol class="checks">
 <li>Use the size calculator to get a rough system size from your bill: <a href="solar-calculator.html">solar size calculator</a>.</li>
 <li>Filter this list by category and validity, and tick Compare on up to three companies.</li>
 <li>Ask each for its current AEDB certificate, a site survey and a written quote for the same size and backup.</li>
-<li>Check current net-metering / net-billing terms and the application process on <a href="{link}" target="_blank" rel="noopener">{E(co)}’s official page</a>, and read <a href="guides/net-metering-pakistan.html">how net billing works</a>.</li>
+<li>Check current net-billing terms and the application process with {where}, and read <a href="guides/net-metering-pakistan.html">how net billing works</a>.</li>
 </ol>
 {''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}
+<p class="hint">Electricity-company pages checked 3 Nov 2026.{src}</p>
 </section>'''
 
 def quote_cta(c):
