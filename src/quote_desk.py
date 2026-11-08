@@ -2,7 +2,7 @@
 
 A homeowner sends their requirement once; ProChuno passes it to up to three
 certified installers who are currently listed, and the homeowner compares three
-written quotes. The form posts to Netlify Forms (no backend, no database); the
+written quotes. The form posts to Web3Forms when a key is set in src/forms.json, otherwise Netlify Forms (see formcfg.py); the
 WhatsApp button carries the same answers so the desk still works if the form is
 not yet wired up.
 
@@ -15,6 +15,8 @@ Call build_pages(ctx) from build.py; ctx carries 'site', 'today' and 'cities'.
 
 import datetime
 import html
+
+import formcfg
 
 FNAME = "get-quotes.html"
 THANKS_FNAME = "thanks-quote.html"
@@ -198,8 +200,7 @@ def build_pages(ctx):
         '<option value="%s">%s</option>' % (E(c), E(c)) for c in cities
     ) + '<option value="Other city">Other city</option>'
 
-    form = """<form id="quote-form" class="quote-form" name="quote-request" method="POST" action="/{thanks}" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="quote-request">
+    form = """{form_open}
 <p class="hidden-field"><label for="q-bot">Leave this field empty: <input id="q-bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <fieldset>
 <legend>What do you need?</legend>
@@ -233,7 +234,7 @@ def build_pages(ctx):
 <p class="hint">One request, three installers. If the form does not work, use the WhatsApp button: it carries the same answers.</p>
 <p class="hint" id="q-form-note">Nothing is charged to you. ProChuno does not take a commission on your system and does not act as your agent.</p>
 </form>""".format(
-        thanks=THANKS_FNAME,
+        form_open=formcfg.form_open('quote-request', 'id="quote-form" class="quote-form"', '/' + THANKS_FNAME, site + THANKS_FNAME, 'New solar quote request'),
         wa_num=WA_NUM,
         need_field=_field(
             "need", "What do you need solar for?", '<select id="q-need" name="need"%REQ%>' + _options(NEEDS) + "</select>", required=True

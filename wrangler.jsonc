@@ -1,0 +1,12 @@
+// Cloudflare Workers static-assets hosting for prochuno.com.
+// Build: python3 build.py   Deploy: npx wrangler deploy
+// html_handling "none" keeps the exact .html URLs used by canonical tags and the sitemap.
+{
+  "name": "prochuno",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./prochuno-site",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
