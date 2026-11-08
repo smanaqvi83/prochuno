@@ -414,6 +414,7 @@ def _guide_page(ctx):
 <h2 id="g-cert-h">5. Check certificate status with the company and PPIB</h2>
 <p>Installers who connect rooftop systems to the grid must be certified under the AEDB (Certification) Regulations, 2021. The category limits the system size: C-1 covers any size, C-2 up to 500 kW and C-3 up to 250 kW. Ask for a copy of the current certificate and match the company name, category and certificate number.</p>
 <p>ProChuno&rsquo;s directory records the certificate number, category, the validity date printed on the PPIB list and the source list. The methodology page records the import date for those lists. That record is a snapshot, not live verification. The list ProChuno holds may be out of date, and a printed validity date can pass. Confirm the current certificate with the company and PPIB before you pay.</p>
+<p><a href="../tools/installer-certificate-check.html">Search the certificate records and see how to check one on PPIB&rsquo;s list</a>.</p>
 <p><a href="{ppib}" target="_blank" rel="noopener">PPIB certified installer lists</a> &middot; <a href="{aedb}" target="_blank" rel="noopener">AEDB (Certification) Regulations, 2021</a> &middot; <a href="../methodology.html">ProChuno methodology and source dates</a></p>
 </section>
 
