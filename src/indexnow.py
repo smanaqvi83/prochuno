@@ -22,6 +22,7 @@ import urllib.request
 KEY = "eea80d835e7d10e8b5fa337788cc9b36"
 HOST = "prochuno.com"
 SITE = f"https://{HOST}/"
+UA = "Mozilla/5.0 (compatible; ProChuno-IndexNow/1.0; +https://prochuno.com)"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 SITEMAP = pathlib.Path("prochuno-site/sitemap.xml")
 
@@ -35,11 +36,15 @@ def wait_for(sha, timeout=900, every=20):
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            with urllib.request.urlopen(SITE + "version.txt", timeout=20) as r:
-                if r.read().decode().strip() == sha:
+            # Cloudflare answers 403 to the default "Python-urllib" user agent.
+            req = urllib.request.Request(SITE + "version.txt", headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                live = r.read().decode().strip()
+                if live == sha:
                     return
-        except OSError:
-            pass
+                print(f"live: {live[:12]}, waiting for {sha[:12]}", flush=True)
+        except OSError as e:
+            print(f"version.txt: {e}", flush=True)
         time.sleep(every)
     sys.exit(f"Deploy of {sha} not live after {timeout}s; nothing submitted.")
 
@@ -56,7 +61,7 @@ def main():
         return
     if a.wait_for:
         wait_for(a.wait_for)
-    req = urllib.request.Request(ENDPOINT, json.dumps(body).encode(), {"Content-Type": "application/json; charset=utf-8"})
+    req = urllib.request.Request(ENDPOINT, json.dumps(body).encode(), {"Content-Type": "application/json; charset=utf-8", "User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             print("IndexNow", r.status, len(body["urlList"]), "urls")
