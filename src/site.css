@@ -7,19 +7,22 @@
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-display-s: clamp(1.75rem, 1.6vw + 1.1rem, 2.25rem);
+  --text-display: clamp(2rem, 2.2vw + 1.2rem, 2.75rem);
+  --text-section: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+  --text-title: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-lead: clamp(1.05rem, 0.3vw + 0.95rem, 1.2rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --container: 1200px; --gutter: 32px; --gap-columns: 32px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Warm newsprint paper, navy ink, and a sun-orange accent (the brand's sun, darkened for contrast).
+  /* Cool grey paper, navy ink, and a sun-orange accent (the brand's sun, darkened for contrast).
      All text pairs pass WCAG AA in both themes. */
-  --color-paper: #FAF8F5; --color-paper-2: oklch(93% 0.014 85); --color-paper-3: oklch(89% 0.016 85);
-  --color-ink: oklch(18% 0.020 255); --color-ink-2: oklch(26% 0.020 255); --color-muted: oklch(45% 0.018 255);
-  --color-rule: oklch(85% 0.014 85); --color-rule-2: oklch(35% 0.020 255);
-  --color-accent: oklch(50% 0.150 45); --color-accent-2: oklch(43% 0.140 45); --color-accent-ink: oklch(99% 0.006 85); --color-focus: oklch(50% 0.150 45);
+  --color-paper: #F7F9FC; --color-paper-2: #EEF2F8; --color-paper-3: #E2E8F2;
+  --color-ink: #14213D; --color-ink-2: #2B3A55; --color-muted: #5B6B82;
+  --color-rule: #E3E8F0; --color-rule-2: #C5CEDB;
+  --color-accent: #C2410C; --color-accent-2: #9A3412; --color-accent-ink: #FFFFFF; --color-focus: #2563EB;
   --color-sheet: #FFFFFF;
   /* Conversion colours: calls amber, WhatsApp green, validity green, capacity teal.
      Shades picked so text on them passes WCAG AA (white on #16A34A and #D97706 does not). */
@@ -27,17 +30,16 @@
   --cta-wa: #13793F; --cta-wa-2: #0F6634; --cta-wa-ink: #FFFFFF;
   --ok-bg: #DCFCE7; --ok-ink: #166534; --ok-dot: #16A34A;
   --cap-bg: #CCFBF1; --cap-ink: #115E59;
-  --card-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 6px 18px rgb(16 24 40 / .08);
+  --card-shadow: 0 1px 2px rgb(20 33 61 / .06), 0 4px 14px rgb(20 33 61 / .06);
   --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", system-ui, sans-serif;
-  --radius-card: 0; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
-  --tracking-display: -0.02em; --display-weight: 600;
+  --radius-card: 12px; --radius-pill: 8px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
+  --tracking-display: -0.02em; --display-weight: 700;
 }
-/* Dark navy/slate is the default theme; light applies only when the visitor picks it
-   (src/theme.js sets data-theme). Without JS the page is dark too. */
-:root:not([data-theme="light"]) {
+/* Dark navy theme: applies only when the visitor picks it with the toggle (src/theme.js sets data-theme). */
+:root[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #0B1120; --color-paper-2: #111827; --color-paper-3: #1F2937;
   --color-ink: #F9FAFB; --color-ink-2: #E5E7EB; --color-muted: #9CA3AF;
@@ -48,8 +50,7 @@
   --cap-bg: rgb(95 208 160 / .08); --cap-ink: #5FD0A0;
   --card-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 8px 24px rgb(0 0 0 / .45);
 }
-:root[data-theme="light"] { color-scheme: light; }
-@media print { :root, :root:not([data-theme="light"]) { color-scheme: light;
+@media print { :root, :root[data-theme="dark"] { color-scheme: light;
   --color-paper: #fff; --color-paper-2: #f3f3f3; --color-sheet: #fff; --color-ink: #000; --color-ink-2: #111; --color-muted: #444; --color-rule: #bbb; --color-rule-2: #555; }
   .themetoggle { display: none; } }
 
@@ -66,7 +67,7 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-
 ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.2; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }
 img, video { max-width: 100%; height: auto; display: block; }
@@ -75,8 +76,8 @@ svg { display: block; }
 button, input, select, textarea { font: inherit; }
 .num, .figure, td.num { font-variant-numeric: tabular-nums; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 48px; --section-gap: 56px; --section-gap-l: 64px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 40px; --section-gap: 48px; --section-gap-l: 56px; --gap-columns: 16px; } }
 @media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 html{scroll-behavior:auto}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -86,7 +87,7 @@ a{text-decoration-color:var(--color-accent)}
 a:hover{text-decoration-thickness:2px}
 button,input,select,textarea{font-family:var(--font-display)}
 h1,h2,h3{color:var(--color-ink)}
-h2{font-size:clamp(1.75rem,1.6vw + 1.25rem,2.5rem);max-width:none}
+h2{font-size:clamp(1.375rem,1vw + 1rem,1.75rem);max-width:none}
 h3{font-size:var(--text-lg)}
 .hint,.note,.crumb{color:var(--color-muted)}
 
@@ -108,8 +109,8 @@ h3{font-size:var(--text-lg)}
 .themetoggle:hover{background:var(--color-paper-2)}
 .themetoggle svg{width:18px;height:18px}
 .themetoggle .i-sun{display:none}
-:root:not([data-theme="light"]) .themetoggle .i-sun{display:block}
-:root:not([data-theme="light"]) .themetoggle .i-moon{display:none}
+:root[data-theme="dark"] .themetoggle .i-sun{display:block}
+:root[data-theme="dark"] .themetoggle .i-moon{display:none}
 @media (max-width:420px){.brand-sub{display:none}}
 @media (max-width:380px){.themetoggle{width:32px;height:32px}.topbar .btn{padding-inline:var(--space-sm)}}
 @media (max-width:380px){.topbar{gap:var(--space-xs)}}

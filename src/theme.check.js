@@ -6,10 +6,10 @@ const assert = require('assert');
 
 // ---- pure helpers ----
 const api = require('./theme.js');
-assert.strictEqual(api.resolveTheme(null), 'dark', 'no choice = dark (the default theme)');
+assert.strictEqual(api.resolveTheme(null), 'light', 'no choice = light (the default theme)');
 assert.strictEqual(api.resolveTheme('light'), 'light', 'a stored light choice wins');
 assert.strictEqual(api.resolveTheme('dark'), 'dark');
-assert.strictEqual(api.resolveTheme('nonsense'), 'dark', 'unknown value falls back to dark');
+assert.strictEqual(api.resolveTheme('nonsense'), 'light', 'unknown value falls back to light');
 assert.strictEqual(api.nextTheme('dark'), 'light');
 assert.strictEqual(api.nextTheme('light'), 'dark');
 assert.strictEqual(api.nextTheme(null), 'dark', 'no current theme toggles to dark');
@@ -40,32 +40,34 @@ function harness(opts) {
   return { root, meta, btn, store, click() { listeners.click({ target: { closest: () => btn } }); } };
 }
 
-// First visit, nothing stored: dark, and the button offers light.
+// First visit, nothing stored: light, and the button offers dark.
 let h = harness();
-assert.strictEqual(h.root.attrs['data-theme'], 'dark', 'dark on first load');
-assert.strictEqual(h.meta.content, '#0B1120', 'theme-color follows the theme');
-assert.strictEqual(h.btn.label, 'Switch to light theme', 'label names the action');
+assert.strictEqual(h.root.attrs['data-theme'], 'light', 'light on first load');
+assert.strictEqual(h.meta.content, '#F7F9FC', 'theme-color follows the theme');
+assert.strictEqual(h.btn.label, 'Switch to dark theme', 'label names the action');
 
-// One click: dark -> light, stored.
-h.click();
-assert.strictEqual(h.root.attrs['data-theme'], 'light');
-assert.strictEqual(h.store['prochuno-theme'], 'light', 'choice is stored');
-assert.strictEqual(h.meta.content, '#FAF8F5');
-assert.strictEqual(h.btn.label, 'Switch to dark theme');
-
-// Clicking again goes back to dark.
+// One click: light -> dark, stored.
 h.click();
 assert.strictEqual(h.root.attrs['data-theme'], 'dark');
-assert.strictEqual(h.store['prochuno-theme'], 'dark');
+assert.strictEqual(h.store['prochuno-theme'], 'dark', 'choice is stored');
+assert.strictEqual(h.meta.content, '#0B1120');
+assert.strictEqual(h.btn.label, 'Switch to light theme');
+
+// Clicking again goes back to light.
+h.click();
+assert.strictEqual(h.root.attrs['data-theme'], 'light');
+assert.strictEqual(h.store['prochuno-theme'], 'light');
+assert.strictEqual(h.meta.content, '#F7F9FC');
 
 // A stored light choice wins on reload.
 h = harness({ store: { 'prochuno-theme': 'light' } });
 assert.strictEqual(h.root.attrs['data-theme'], 'light', 'a stored choice wins on reload');
+assert.strictEqual(h.meta.content, '#F7F9FC');
 
-// Storage that throws (private mode) must not break the page: dark.
+// Storage that throws (private mode) must not break the page: light.
 global.window = { get localStorage() { throw new Error('blocked'); } };
 delete require.cache[require.resolve('./theme.js')];
 require('./theme.js');
-assert.strictEqual(global.document.documentElement.attrs['data-theme'], 'dark', 'blocked storage still renders, in dark');
+assert.strictEqual(global.document.documentElement.attrs['data-theme'], 'light', 'blocked storage still renders, in light');
 
 console.log('theme.check.js: all assertions passed');
