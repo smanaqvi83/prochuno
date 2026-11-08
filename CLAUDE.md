@@ -6,8 +6,9 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
   (home, 33 city pages, ~576 installer profiles, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
-- **Netlify builds on every push to `main`** (see `netlify.toml`). Never commit `prochuno-site/` — it is gitignored.
-- Domain DNS is on Spaceship's default nameservers (moved back from Netlify DNS so Spacemail works); the site is still hosted on Netlify. Email (Spacemail) MX/TXT records live in Spaceship DNS — never delete them.
+- **Cloudflare (Workers static assets) builds and deploys on every push to `main`** (see `wrangler.jsonc` and `worker.js`). Every other branch and PR gets a preview URL on `*.smanaqvi83.workers.dev`. Never commit `prochuno-site/` — it is gitignored.
+- DNS for prochuno.com is on Cloudflare (nameservers harmony/porter.ns.cloudflare.com; registrar is still Spaceship). The apex has a placeholder proxied A record (192.0.2.1) and `www` is a proxied CNAME; the Worker routes serve both, and `worker.js` redirects www to the apex. Email (Spacemail) MX, SPF, DKIM (`spacemail._domainkey`) and the autodiscover SRV live in Cloudflare DNS — never delete them.
+- Forms (review, quote-request) post to Web3Forms using the public key in `src/forms.json`; submissions are emailed to info@prochuno.com.
 
 ## Files you may edit
 | File | What it is | Rules |
@@ -45,7 +46,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - This requirement applies only to SEO/AEO/GEO work. Existing source-data, review, design and publishing rules continue to apply; routine news and unrelated work retain their existing workflows.
 
 ## IndexNow (Bing, Yandex)
-- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Netlify's `COMMIT_REF`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
+- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Cloudflare's `WORKERS_CI_COMMIT_SHA`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
 - Never delete or rename the `<KEY>.txt` key file the build writes, or change `KEY` without keeping the old file live.
 
 ## Agents in this repo

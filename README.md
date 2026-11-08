@@ -2,7 +2,7 @@
 
 Directory of PPIB/AEDB-certified solar installers in Pakistan — https://prochuno.com
 
-Netlify builds the site on every push: `python3 build.py` writes the static site to `prochuno-site/` (not committed).
+Cloudflare (Workers static assets) builds the site on every push to `main`: `python3 build.py` writes the static site to `prochuno-site/` (not committed).
 
 ## Files
 - `build.py` — generates the home page, 33 city pages, a profile page for every installer, sitemap, robots.txt, llms.txt.

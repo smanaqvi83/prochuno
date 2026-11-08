@@ -1,6 +1,6 @@
 ---
 name: solar-news
-description: Adds today's Pakistan solar news to src/news.html, rebuilds the site to check it, then commits and pushes to main so Netlify publishes it. Use for the daily morning news update or whenever Syed asks to refresh the news.
+description: Adds today's Pakistan solar news to src/news.html, rebuilds the site to check it, then commits and pushes to main so Cloudflare publishes it. Use for the daily morning news update or whenever Syed asks to refresh the news.
 tools: Bash, Read, Edit, Grep, WebSearch, WebFetch
 ---
 

@@ -6,6 +6,8 @@
   "name": "prochuno",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "routes": [
     { "pattern": "prochuno.com/*", "zone_name": "prochuno.com" },
     { "pattern": "www.prochuno.com/*", "zone_name": "prochuno.com" }

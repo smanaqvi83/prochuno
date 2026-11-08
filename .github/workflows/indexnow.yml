@@ -1,4 +1,4 @@
-# After each push to main, wait until Netlify has deployed that commit, then
+# After each push to main, wait until Cloudflare has deployed that commit, then
 # tell IndexNow engines (Bing, Yandex) which URLs changed. Google does not use IndexNow.
 name: IndexNow
 on:
