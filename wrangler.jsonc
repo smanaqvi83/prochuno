@@ -1,16 +1,20 @@
 // Cloudflare Workers static-assets hosting for prochuno.com.
 // Build: python3 build.py   Deploy: npx wrangler deploy
 // html_handling "none" keeps the exact .html URLs used by canonical tags and the sitemap;
-// worker.js only maps "/" to index.html.
+// worker.js maps "/" to index.html and redirects www to the apex.
 {
   "name": "prochuno",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "prochuno.com/*", "zone_name": "prochuno.com" },
+    { "pattern": "www.prochuno.com/*", "zone_name": "prochuno.com" }
+  ],
   "assets": {
     "directory": "./prochuno-site",
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/"]
+    "run_worker_first": true
   }
 }
