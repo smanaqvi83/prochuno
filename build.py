@@ -648,8 +648,8 @@ def city_page(c):
     latest, news = latest_and_news()
     url = f'{SITE}{cslug(c)}.html'
     nv = sum(1 for r in rs if r['status'] == 'current')
-    title = f'Solar Companies & Installers in {c} | {len(rs)} listed | ProChuno'
-    desc = f'{len(rs)} solar {"company" if len(rs)==1 else "companies"} and {"installer" if len(rs)==1 else "installers"} in {c} from PPIB/AEDB certified lists{", " + str(nv) + " with a validity date still ahead" if nv else ""}. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.'
+    title = f'Solar Companies in {c}: {nv} with Valid Certificates | ProChuno' if nv else f'Solar Companies & Installers in {c} | {len(rs)} listed | ProChuno'
+    desc = (f'{len(rs)} solar companies in {c} from official PPIB/AEDB lists, {nv} with valid certificates. Check the certificate, call or WhatsApp, or get 3 free quotes.' if nv and len(rs) > 1 else f'{len(rs)} solar {"company" if len(rs)==1 else "companies"} and {"installer" if len(rs)==1 else "installers"} in {c} from PPIB/AEDB certified lists{", " + str(nv) + " with a validity date still ahead" if nv else ""}. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.')
     body = f'''<div class="wrap">
 {nav('')}
 <p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
