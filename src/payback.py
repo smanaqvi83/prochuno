@@ -94,27 +94,105 @@ def _page_graph(site, canonical, name, description):
 
 
 PAYBACK_CSS = """<style>
-/* Payback calculator: page-scoped styles only. */
-.pb-intro p{max-width:78ch}
-.pb-grid{display:grid;gap:14px;grid-template-columns:1fr}
-@media (min-width:720px){.pb-grid{grid-template-columns:1fr 1fr}}
-.pb-form{display:grid;gap:14px;min-width:0}
-.pb-form .field>input,.pb-form .field>select{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
-.pb-form label{font-weight:600}
-.pb-out{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.pb-out li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
-.pb-out li:last-child{border-bottom:0}
-.pb-out .k{color:var(--muted);font-size:.95rem}
-.pb-out .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.pb-hero-out{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius-card,14px);background:var(--sun-soft)}
-.pb-hero-out .big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-.pb-hero-out .sub{color:var(--muted);font-size:.92rem}
-.pb-assume{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-card,12px);font-size:.9rem;line-height:1.55;max-width:78ch}
-.pb-table td.num,.pb-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pb-formula{font-size:.95rem;line-height:1.7;max-width:78ch}
-.pb-cmp-h{margin:0 0 6px}
-.pb-cmp-n{margin:0}
-.pb-formula code{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,6px);padding:1px 6px;font-size:.92em}
+/* Payback calculator: EnergySage & SolarReviews inspired card layout */
+.pb-intro p { max-width: 76ch; }
+.pb-grid { display: grid; gap: 18px 22px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pb-grid { grid-template-columns: 1fr 1fr; } }
+.pb-form { display: grid; gap: 20px; min-width: 0; }
+.pb-form .field {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.pb-form .field > input, .pb-form .field > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  font: 600 1.05rem/1.2 var(--font-display);
+  padding: 10px 14px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.pb-form .field > input:focus, .pb-form .field > select:focus {
+  border-color: var(--color-link);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 16%, transparent);
+  outline: none;
+}
+.pb-form label { font-weight: 700; color: var(--color-ink); font-size: 0.95rem; }
+.pb-form .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-rule);
+}
+.pb-out {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pb-out li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+}
+.pb-out .k { color: var(--color-muted); font-size: 0.85rem; font-weight: 600; }
+.pb-out .v { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; color: var(--color-ink); }
+.pb-hero-out {
+  display: grid;
+  gap: 6px;
+  padding: 20px 24px;
+  border: 1px solid var(--sun-border);
+  border-left: 5px solid var(--cta-call);
+  border-radius: 12px;
+  background: var(--sun-soft);
+}
+.pb-hero-out .big {
+  font-size: clamp(1.85rem, 2.5vw + 1rem, 2.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+.pb-hero-out .sub { color: var(--color-muted); font-size: 0.95rem; font-weight: 500; }
+.pb-assume {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--color-rule-2);
+  border-radius: 10px;
+  background: var(--color-paper);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-width: 82ch;
+}
+.pb-table td.num, .pb-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pb-formula { font-size: 0.96rem; line-height: 1.75; max-width: 78ch; display: grid; gap: 8px; }
+.pb-cmp-h { margin: 0 0 6px; }
+.pb-cmp-n { margin: 0; }
+.pb-formula code {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: var(--font-outlier);
+  font-size: 0.9em;
+  color: var(--color-ink);
+}
 </style>"""
 
 
@@ -174,9 +252,9 @@ __STALE__
 <div class="field"><label for="p-oldbuyback">Old net-metering rate for surplus units (PKR/kWh)</label><input id="p-oldbuyback" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="__OLD__"><p class="hint">Used only for the comparison with the old rules. Under net metering, units left over after netting against your own use were bought back, reported as about Rs __OLD__ under old contracts (same source). Set it to 0 to ignore surplus.</p></div>
 </div>
 <div class="actions no-print">
-<button class="btn" type="button" id="p-reset">Reset to defaults</button>
-</div>
 <p class="hint" id="p-prompt">Enter your installed cost and your per-unit rate to see the payback. The other fields are already set to typical values you can change.</p>
+<button class="btn ghost" type="button" id="p-reset">Reset to defaults</button>
+</div>
 <p class="err" id="p-error" role="alert" hidden></p>
 </form>
 </section>

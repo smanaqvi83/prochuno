@@ -172,9 +172,9 @@ QUOTE_CSS = """<style>
 .qd-step p{margin:0;font-size:.95rem}
 .quote-form{display:grid;gap:16px;min-width:0}
 .quote-form .field{display:grid;align-content:start;gap:6px}
-.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
+.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 12px;border:1.5px solid var(--input-border,var(--line-strong));border-radius:var(--radius-pill,8px);background:var(--input-bg,var(--surface));color:var(--ink)}
 .quote-form .field>textarea{min-height:88px;resize:vertical}
-.quote-form fieldset{border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:16px;margin:0;display:grid;gap:14px;min-width:0}
+.quote-form fieldset{border:1px solid var(--line);border-radius:var(--radius-card,12px);padding:20px;margin:0;display:grid;gap:14px;min-width:0;background:var(--paper)}
 .quote-form legend{font:800 1.02rem/1.2 var(--font);padding:0 6px;color:var(--ink)}
 .q-row2{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:720px){.q-row2{grid-template-columns:1fr 1fr}}

@@ -196,7 +196,7 @@ SOLAR_CSS = """<style>
 .q-quote h3{font:700 .95rem/1.3 var(--font);color:var(--ink);margin:2px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .q-grid{display:grid;gap:12px;grid-template-columns:1fr;min-width:0}
 .q-quote .field{min-width:0}
-.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
+.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 12px;border:1.5px solid var(--input-border,var(--line-strong));border-radius:var(--radius-pill,8px);background:var(--input-bg,var(--surface));color:var(--ink)}
 .q-quote .field>textarea{min-height:82px;resize:vertical}
 .q-check{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;line-height:1.4;color:var(--ink)}
 .q-check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--link)}

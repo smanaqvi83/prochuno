@@ -480,7 +480,7 @@ def head(title, desc, canon, ld, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prochuno.com/assets/og.png">
-<meta name="theme-color" content="#0B1120">
+<meta name="theme-color" content="#F4F7FB">
 <script>
 {THEME_JS}
 </script>
