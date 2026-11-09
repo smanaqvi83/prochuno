@@ -7,12 +7,35 @@ sys.path.insert(0, str(ROOT/'src'))
 from data_consts import *
 
 SITE = 'https://prochuno.com/'
-TODAY = datetime.date.today()          # build date: decides Valid / Lapsed
+PKT = datetime.timezone(datetime.timedelta(hours=5))  # Pakistan time, no daylight saving
+TODAY = datetime.datetime.now(PKT).date()  # build date in Pakistan: decides Valid / Lapsed
 DATA_DATE = datetime.date(2026, 11, 2)  # when the registry data was last imported
 OUT = 'prochuno-site'
 recs = json.load(open('src/data.json'))
+
+# --- Certificate status: the one place the Valid/Lapsed rule lives -------------------------
+# A record has one of two states, decided only by the validity date printed on the PPIB list:
+#   'current'    -> shown as "Valid"   (printed date is on or after the day the site is built)
+#   'historical' -> shown as "Lapsed"  (printed date has passed)
+# The site is rebuilt every night (.github/workflows/daily-rebuild.yml), so a certificate
+# flips to Lapsed the day after its date. City pages use the same rule with a grace period
+# (PAGE_GRACE_DAYS, below) only to decide whether a city keeps its page.
+# Separately, a record can come from an older PPIB list than the newest one for its category;
+# on_latest_list() is False for those and pages say so.
+STATUS_LABEL = {'current': 'Valid', 'historical': 'Lapsed'}
+def cert_status(valid, on=TODAY):
+    """'current' while the printed validity date is on or after `on`, else 'historical'."""
+    return 'current' if valid and datetime.date.fromisoformat(valid) >= on else 'historical'
 for _r in recs:
-    _r['status'] = 'current' if _r['valid'] and datetime.date.fromisoformat(_r['valid']) >= TODAY else 'historical'
+    _r['status'] = cert_status(_r['valid'])
+LATEST_LIST = {}
+for _r in recs:
+    LATEST_LIST[_r['cat']] = max(LATEST_LIST.get(_r['cat'], ''), _r['listdate'])
+def on_latest_list(r):
+    """True when the record comes from the newest PPIB list we have for its category."""
+    return r['listdate'] == LATEST_LIST[r['cat']]
+def old_list_chip(r):
+    return '' if on_latest_list(r) else f'<span class="chip" title="Listed on PPIB\u2019s {fdate(r["listdate"])} list, not on the newest {r["cat"]} list ({fdate(LATEST_LIST[r["cat"]])})">Not on the latest PPIB list</span>'
 REV = json.load(open('src/reviews.json'))
 CSS = open('src/site.css').read()
 NEWS = open('src/news.html').read()
@@ -84,7 +107,7 @@ def status_tip(r):
             else "Lapsed: the validity date printed on the PPIB list has passed. Many companies renew, so ask the company for its current certificate.")
 def status_badge(r):
     return (f'<span class="stwrap"><span class="status {r["status"]}">{status_txt(r)}</span>'
-            f'<button type="button" class="info" aria-label="What does {"Valid" if r["status"]=="current" else "Lapsed"} mean?" aria-expanded="false">i</button>'
+            f'<button type="button" class="info" aria-label="What does {STATUS_LABEL[r["status"]]} mean?" aria-expanded="false">i</button>'
             f'<span class="tip" role="tooltip">{status_tip(r)}</span></span>')
 INFO_JS = """<script>
 document.addEventListener('click',function(e){var b=e.target.closest('.info');document.querySelectorAll('.stwrap.open').forEach(function(w){if(!b||w!==b.parentNode){w.classList.remove('open');w.querySelector('.info').setAttribute('aria-expanded','false')}});if(!b)return;var w=b.parentNode,t=w.classList.toggle('open'),tp=w.querySelector('.tip');b.setAttribute('aria-expanded',t);tp.classList.remove('r');if(t&&tp.getBoundingClientRect().right>innerWidth-8)tp.classList.add('r')});
@@ -120,7 +143,7 @@ def cslug(c): return 'solar-installers-' + re.sub(r'[^a-z0-9]+', '-', c.lower())
 PAGE_MIN_VALID = 3
 PAGE_GRACE_DAYS = 90
 _page_cutoff = TODAY - datetime.timedelta(days=PAGE_GRACE_DAYS)
-page_valid = Counter(r['city'] for r in recs if r['valid'] and datetime.date.fromisoformat(r['valid']) >= _page_cutoff)
+page_valid = Counter(r['city'] for r in recs if cert_status(r['valid'], _page_cutoff) == 'current')
 page_cities = [c for c, _ in cities.most_common() if page_valid.get(c, 0) >= PAGE_MIN_VALID]
 def city_href(p, c):
     return f'{p}{cslug(c)}.html' if c in page_cities else f'{p}index.html#installers'
@@ -201,7 +224,7 @@ def card(r, p):
 <label class="cmp"><input type="checkbox" class="cmpbox" value="{r['slug']}" aria-label="Compare {E(r['name'])}">Compare</label>
 <div class="title"><h3><a href="{p}installers/{r['slug']}.html">{E(r['name'])}</a></h3>{status_badge(r)}</div>
 <p class="place">{E(r['city'])}, {E(r['province'])}</p>
-<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}<span class="src">Source: {E(source_line(r))}</span></div>
+<div class="chips"><span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span><span class="chip">Certificate <b>{E(r['cert'])}</b></span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{old_list_chip(r)}<span class="src">Source: {E(source_line(r))}</span></div>
 {rated}{svc}{wsvc}
 </div>
 <div class="actions">{acts}<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews on Google</a></div>
@@ -498,8 +521,8 @@ def standalone(inner_head, body):
 def tiles_html(rs):
     n = len(rs); cur = sum(1 for r in rs if r['status']=='current'); cs = len(set(r['city'] for r in rs)); sv = sum(1 for r in rs if r['svc'])
     return f'''<ul class="tiles">
-<li><b>{cur}</b><span>Current registry records</span><small>validity date on or after {fdate(TODAY.isoformat())}</small></li>
-<li><b>{n-cur}</b><span>Historical registry records</span><small>printed validity date has passed</small></li>
+<li><b>{cur}</b><span>Valid certificates</span><small>validity date on or after {fdate(TODAY.isoformat())}</small></li>
+<li><b>{n-cur}</b><span>Lapsed certificates</span><small>printed validity date has passed</small></li>
 <li><b>{cs}</b><span>{'Cities with listings' if cs>1 else 'City'}</span><small>across Pakistan</small></li>
 <li><b>{sv}</b><span>Services confirmed</span><small>from the company’s own website</small></li>
 </ul>'''
@@ -716,14 +739,14 @@ def profile(r, others):
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
     title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
     desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
-    sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {"valid" if o["status"]=="current" else "lapsed"}</span></a></li>' for o in others)
+    sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {STATUS_LABEL[o["status"]].lower()}</span></a></li>' for o in others)
     acts = (f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
 <p class="crumb"><a href="../index.html">Home</a> / {city_link} / {E(name)}</p>
 <main>
 <header class="phead">
-  <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}</div>
+  <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}{old_list_chip(r)}</div>
   <h1>{E(name)}</h1>
   <p class="note">{E(r['addr'])}</p>
   {f'<p class="rated" style="grid-column:auto"><b>★ {avg}</b> <span>{cnt} review{"s" if cnt>1 else ""} on ProChuno</span></p>' if cnt else ''}
@@ -747,7 +770,7 @@ def profile(r, others):
 <div><dt>Listed coverage area</dt><dd>{E(r['area']) or 'Not shown on this list'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
 </dl>
-{f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}
+{f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}{'' if on_latest_list(r) else f'<p class="warnbox">This company is on PPIB’s {fdate(r["listdate"])} list but not on the newest {r["cat"]} list ({fdate(LATEST_LIST[r["cat"]])}). Ask the company for its current AEDB certificate, or check with PPIB, before you sign.</p>'}
 </section>
 {svc}
 {winter_svc}
