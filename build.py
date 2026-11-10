@@ -707,6 +707,8 @@ def city_page(c):
           {"@context":"https://schema.org","@type":"ItemList","name":f"Certified solar installers in {c}","numberOfItems":len(rs),"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(rs,key=sortkey))]}]
     return standalone(head(title, desc, url, ld), body)
 
+DHA_META, _dha_rows = dha_lahore.load(recs)
+DHA_SLUGS = {x['slug'] for _, _, x in _dha_rows if x}
 def profile(r, others):
     name, c = r['name'], r['city']
     # Built here, not nested in the page f-string: Netlify runs Python 3.11, which rejects
@@ -773,6 +775,7 @@ def profile(r, others):
 <div><dt>Technology</dt><dd>{E(r['tech'])}</dd></div>
 <div><dt>Listed coverage area</dt><dd>{E(r['area']) or 'Not shown on this list'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
+{f'<div><dt>DHA Lahore</dt><dd>Named on DHA Lahore&rsquo;s approved solar companies list (to {fdate(DHA_META["list_date"])}). <a href="../{dha_lahore.FNAME}">See the DHA Lahore list</a></dd></div>' if r['slug'] in DHA_SLUGS else ''}
 </dl>
 {f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}{'' if on_latest_list(r) else f'<p class="warnbox">This company is on PPIB’s {fdate(r["listdate"])} list but not on the newest {r["cat"]} list ({fdate(LATEST_LIST[r["cat"]])}). Ask the company for its current AEDB certificate, or check with PPIB, before you sign.</p>'}
 </section>

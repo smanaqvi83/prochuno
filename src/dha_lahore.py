@@ -63,9 +63,28 @@ def build_page(ctx):
     lapsed = len(matched) - valid
     unmatched = total - len(matched)
 
-    title = "DHA Lahore approved solar companies and their PPIB certificates | ProChuno"
-    description = (f"The {total} solar companies on DHA Lahore's approved list (to {list_date}), each with its PPIB "
-                   f"certificate category and validity date. {valid} have a validity date still ahead as of {asof}.")
+    title = f"DHA Lahore Approved Solar Companies ({total}) | ProChuno"      # under ~60 chars
+    description = (f"The {total} solar companies on DHA Lahore's approved list (to {list_date}), with each one's PPIB "
+                   f"category and validity date. {valid} are currently valid.")  # ~155 chars
+
+    # Visible questions with the answer directly under each heading (plan §7); no FAQPage markup.
+    faq = [
+        ("How many solar companies are approved by DHA Lahore?",
+         f"{total}, on DHA&rsquo;s list of approved solar companies dated {list_date}. DHA can add or remove companies, "
+         f"so open DHA&rsquo;s own list for the current one."),
+        ("Does DHA Lahore require a PPIB-certified installer?",
+         "Yes. DHA&rsquo;s guidelines say only a vendor approved by PPIB and eligible to work in Punjab may install "
+         "the system, and DHA asks for a valid copy of the installer&rsquo;s PPIB licence."),
+        ("Are all DHA-approved companies&rsquo; PPIB certificates current?",
+         (f"Not on the printed dates. Of the {total}, {valid} have a PPIB validity date still ahead as of {asof} and "
+          f"{lapsed} have a printed date that has passed. " if lapsed else
+          f"As of {asof}, all {valid} matched companies have a PPIB validity date still ahead. ")
+         + "A passed date does not prove a company is uncertified, so ask for its current certificate."),
+        ("Do I need DHA&rsquo;s approval before installing solar panels?",
+         "Yes. DHA&rsquo;s guidelines ask for a complete proposal, with the installation design, to be approved by DHA "
+         "before work starts."),
+    ]
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq)
 
     stale = ""
     if (today - checked).days > STALE_DAYS:
@@ -138,6 +157,11 @@ def build_page(ctx):
 <p>Not in DHA? See <a href="../solar-installers-lahore.html">all solar companies in Lahore</a>.</p>
 </section>
 
+<section aria-labelledby="dha-faq-h">
+<h2 id="dha-faq-h">Common questions</h2>
+{faq_html}
+</section>
+
 <section class="guide-sources" aria-labelledby="dha-sources-h">
 <h2 id="dha-sources-h">Sources</h2>
 <ul class="srclist">
@@ -156,5 +180,24 @@ def build_page(ctx):
             {"@type": "ListItem", "position": 2, "name": "Solar companies in Lahore", "item": site + "solar-installers-lahore.html"},
             {"@type": "ListItem", "position": 3, "name": "DHA Lahore approved solar companies", "item": canonical},
         ],
+    }, {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": "DHA Lahore approved solar companies and their PPIB certificates",
+        "description": description,
+        "dateModified": d["checked"],            # when DHA's list was last read, not the nightly rebuild
+        "publisher": {"@type": "Organization", "name": "ProChuno", "url": site},
+        "isBasedOn": [d["list_url"], ctx["ppib_folder"]],
+        "mainEntity": {
+            "@type": "ItemList",                 # DHA's printed order, not a quality rank
+            "name": f"DHA Lahore approved solar companies (DHA list to {list_date})",
+            "numberOfItems": total,
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": r["name"] if r else name,
+                 **({"url": f'{site}installers/{r["slug"]}.html'} if r else {})}
+                for n, name, r in rows],
+        },
     }]
     return {"fname": FNAME, "title": title, "desc": description, "inner": inner, "ld": ld}
