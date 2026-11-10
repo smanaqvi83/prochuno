@@ -75,7 +75,7 @@ def build_page(ctx):
     top3_n = sum(c[1] for c in top3)
     top3_names = ", ".join(c[0] for c in top3[:-1]) + " and " + top3[-1][0]
 
-    title = "Certified solar installers in Pakistan: numbers by city | ProChuno"
+    title = "Certified Solar Installers in Pakistan by City | ProChuno"       # under ~60 chars
     description = (f"{n} companies are on PPIB's certified solar installer lists; {valid} ({pct(valid, n)}) have a "
                    f"current validity date as of {asof}. By city, province and category.")  # keep to ~155 chars
 
