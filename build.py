@@ -69,6 +69,7 @@ import net_metering
 import quote_desk
 import payback
 import cert_check
+import installer_stats
 import indexnow
 WINTER_PVGIS = winter.load_pvgis()
 WSVC_EVIDENCE = winter_services.load()
@@ -189,6 +190,7 @@ def footer(p):
     <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a>
     <a href="{p}tools/installer-certificate-check.html">Certificate check</a>
     <a href="{p}methodology.html">How this directory works</a>
+    <a href="{p}{installer_stats.FNAME}">Installer numbers</a>
     <a href="{p}about.html">About</a>
     <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a>
     <a href="{p}guides/net-metering-pakistan.html">Net metering</a>
@@ -990,6 +992,11 @@ _pb = payback.build_page({'site': SITE, 'today': TODAY})
 simple_page(_pb['fname'], _pb['title'], _pb['desc'], _pb['inner'], _pb['ld'], extra=_pb['extra'])
 _cc = cert_check.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'data_date': DATA_DATE, 'fdate': fdate, 'catlong': CATLONG})
 simple_page(_cc['fname'], _cc['title'], _cc['desc'], _cc['inner'], _cc['ld'], extra=_cc['extra'])
+# Registry statistics: every figure computed from recs with the site's own Valid/Lapsed rule.
+_st = installer_stats.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'data_date': DATA_DATE, 'fdate': fdate,
+    'latest_list': LATEST_LIST, 'ppib_folder': PPIB_FOLDER,
+    'city_url': lambda c: f'{cslug(c)}.html' if c in page_cities else ''})
+simple_page(_st['fname'], _st['title'], _st['desc'], _st['inner'], _st['ld'], extra=solar_tools.SOLAR_CSS)
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -1023,6 +1030,7 @@ Key facts:
 - [Solar quotes from certified installers: one request, up to three listed installers]({SITE}{quote_desk.FNAME})
 - [Solar payback calculator: net billing compared with net metering, browser-only arithmetic]({SITE}{payback.FNAME})
 - [Installer certificate check: search PPIB/AEDB certificate records by company name or certificate number, and how to verify on PPIB's lists]({SITE}{cert_check.FNAME})
+- [Certified solar installers in Pakistan, in numbers: counts by status, category, province and city from the PPIB lists]({SITE}{installer_stats.FNAME})
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
@@ -1036,7 +1044,7 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
-SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME]
+SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME]
 urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))
