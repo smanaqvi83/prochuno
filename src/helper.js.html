@@ -13,7 +13,7 @@
     const msg=`Assalam o Alaikum ProChuno, I need help finding a solar installer.\nNeed: ${ans.need}\nCity: ${ans.city}\nSystem size: ${ans.size}\nTimeline: ${ans.when}`;
     document.getElementById('hlp-wa').href='https://wa.me/'+'923254967648'+'?text='+encodeURIComponent(msg);
     const br=document.getElementById('hlp-browse'), slug=ans.city&&ans.city!=='Other city'?'solar-installers-'+ans.city.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'';
-    br.href=box.dataset.base+(slug?slug+'.html':'index.html#installers'); br.textContent=slug?`Or browse ${ans.city} installers`:'Or browse all installers';
+    br.href=slug?box.dataset.base+slug+'.html':'/#installers'; br.textContent=slug?`Or browse ${ans.city} installers`:'Or browse all installers';
     if(window.gtag) gtag('event','helper_complete',{need:ans.need,city:ans.city,size:ans.size,timeline:ans.when});
   }
   qs.forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(!b) return; ans[q.dataset.k]=b.dataset.v; next();}));

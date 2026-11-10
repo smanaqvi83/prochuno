@@ -122,7 +122,7 @@ def build_page(ctx, rows=None):
                   f'{HIDE_DAYS} days, so no figures are shown. Prices in Pakistan change every few weeks; ask '
                   'two or three dealers or installers for today&rsquo;s rate.</p>')
         tables = ""
-    inner = f"""<p class="crumb"><a href="../index.html">Home</a> / Solar prices</p>
+    inner = f"""<p class="crumb"><a href="/">Home</a> / Solar prices</p>
 <header class="phead">
 <h1>{h1}</h1>
 <p class="note">Price ranges for solar panels and lithium batteries from dated, linked market reports. Use them to start a negotiation, not as a quote.</p>
@@ -155,7 +155,7 @@ def build_page(ctx, rows=None):
 </section>
 <section aria-labelledby="p-find-h">
 <h2 id="p-find-h">Get real quotes</h2>
-<p>Quotes from installers on the PPIB certified lists are the reliable price. Find them by city in the <a href="../index.html#installers">ProChuno directory</a>, then read <a href="choose-solar-installer.html">how to choose a solar installer</a> before you pay. Before you compare payback periods, check them against the <a href="../tools/solar-payback-calculator.html">payback calculator</a>, which shows what each exported unit is worth under net billing.</p>
+<p>Quotes from installers on the PPIB certified lists are the reliable price. Find them by city in the <a href="/#installers">ProChuno directory</a>, then read <a href="choose-solar-installer.html">how to choose a solar installer</a> before you pay. Before you compare payback periods, check them against the <a href="../tools/solar-payback-calculator.html">payback calculator</a>, which shows what each exported unit is worth under net billing.</p>
 </section>
 <section class="guide-sources" aria-labelledby="p-sources-h">
 <h2 id="p-sources-h">How these prices are collected</h2>

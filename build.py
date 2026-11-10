@@ -28,6 +28,9 @@ def cert_status(valid, on=TODAY):
     return 'current' if valid and datetime.date.fromisoformat(valid) >= on else 'historical'
 for _r in recs:
     _r['status'] = cert_status(_r['valid'])
+    # UAN lines (0xx-111-xxx-xxx) are not in the imported 'nums'; a company whose only number
+    # is a UAN would otherwise get no Call button.
+    if not _r['nums']: _r['nums'] = re.findall(r'\b0\d{2}-111-\d{3}-\d{3}\b', _r['phone'])
 LATEST_LIST = {}
 for _r in recs:
     LATEST_LIST[_r['cat']] = max(LATEST_LIST.get(_r['cat'], ''), _r['listdate'])
@@ -146,7 +149,7 @@ _page_cutoff = TODAY - datetime.timedelta(days=PAGE_GRACE_DAYS)
 page_valid = Counter(r['city'] for r in recs if cert_status(r['valid'], _page_cutoff) == 'current')
 page_cities = [c for c, _ in cities.most_common() if page_valid.get(c, 0) >= PAGE_MIN_VALID]
 def city_href(p, c):
-    return f'{p}{cslug(c)}.html' if c in page_cities else f'{p}index.html#installers'
+    return f'{p}{cslug(c)}.html' if c in page_cities else '/#installers'
 
 def helper(p, city=''):
     cities_sorted = [c for c, _ in cities.most_common()]
@@ -162,7 +165,7 @@ def helper(p, city=''):
 <div class="hlp-q" data-k="when" hidden><h3>When do you want it installed?</h3><div class="hlp-opts"><button type="button" data-v="This month">This month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Just comparing prices">Just comparing prices</button></div></div>
 <div class="hlp-done" hidden><h3>Here’s what we have</h3><dl class="hlp-sum"></dl>
 <a class="btn wa hlp-wa" id="hlp-wa" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">{WAICON}Continue on WhatsApp</a>
-<a class="btn ghost" id="hlp-browse" href="{p}index.html#installers">Browse installers</a>
+<a class="btn ghost" id="hlp-browse" href="/#installers">Browse installers</a>
 <p class="hlp-alt">Or call ProChuno on <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
 <button type="button" class="hlp-reset" id="hlp-reset">Start over</button></div>
 <button type="button" class="hlp-back" id="hlp-back" hidden>Back</button>
@@ -171,8 +174,8 @@ def helper(p, city=''):
 
 def nav(p):
     return f'''<nav class="topbar" aria-label="Main">
-  <a class="brand" href="{p}index.html" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
-  <div class="nav"><a href="{p}index.html#installers">Installers</a><a href="{p}index.html#cities">Cities</a><details class="navmenu"><summary>Guides &amp; tools</summary><div class="navmenu-panel"><div><p class="navmenu-h">Calculators</p><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}tools/solar-payback-calculator.html">Payback calculator</a><a href="{p}get-quotes.html">Get 3 quotes</a></div><div><p class="navmenu-h">Guides</p><a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a><a href="{p}guides/net-metering-pakistan.html">Net metering</a><a href="{p}tools/installer-certificate-check.html">Check a certificate</a><a href="{p}methodology.html">How this directory works</a></div><a class="navmenu-cta" href="{p}get-quotes.html"><strong>Get quotes from certified installers</strong><span>Compare up to three written quotes. Free for homeowners.</span></a></div></details><a href="{p}index.html#news">News</a><a href="{p}index.html#faq">FAQ</a></div>
+  <a class="brand" href="/" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
+  <div class="nav"><a href="/#installers">Installers</a><a href="/#cities">Cities</a><details class="navmenu"><summary>Guides &amp; tools</summary><div class="navmenu-panel"><div><p class="navmenu-h">Calculators</p><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}tools/solar-payback-calculator.html">Payback calculator</a><a href="{p}get-quotes.html">Get 3 quotes</a></div><div><p class="navmenu-h">Guides</p><a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a><a href="{p}guides/net-metering-pakistan.html">Net metering</a><a href="{p}tools/installer-certificate-check.html">Check a certificate</a><a href="{p}methodology.html">How this directory works</a></div><a class="navmenu-cta" href="{p}get-quotes.html"><strong>Get quotes from certified installers</strong><span>Compare up to three written quotes. Free for homeowners.</span></a></div></details><a href="/#news">News</a><a href="/#faq">FAQ</a></div>
   <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
   <a class="btn primary" href="https://wa.me/{WA_NUM}?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20list%20my%20solar%20company%20on%20ProChuno." target="_blank" rel="noopener">Get listed</a>
@@ -677,7 +680,7 @@ def city_page(c):
     desc = (f'{len(rs)} solar companies in {c} from official PPIB/AEDB lists, {nv} with valid certificates. Check the certificate, call or WhatsApp, or get 3 free quotes.' if nv and len(rs) > 1 else f'{len(rs)} solar {"company" if len(rs)==1 else "companies"} and {"installer" if len(rs)==1 else "installers"} in {c} from PPIB/AEDB certified lists{", " + str(nv) + " with a validity date still ahead" if nv else ""}. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.')
     body = f'''<div class="wrap">
 {nav('')}
-<p class="crumb"><a href="index.html">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
+<p class="crumb"><a href="/">Home</a> / {E(CITY2PROV.get(c,''))} / {E(c)}</p>
 <header class="hero">
   <h1>Solar companies and installers in {E(c)}</h1>
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
@@ -743,7 +746,7 @@ def profile(r, others):
     acts = (f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews and map on Google</a>'
     body = f'''<div class="wrap">
 {nav('../')}
-<p class="crumb"><a href="../index.html">Home</a> / {city_link} / {E(name)}</p>
+<p class="crumb"><a href="/">Home</a> / {city_link} / {E(name)}</p>
 <main>
 <header class="phead">
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}{old_list_chip(r)}</div>
@@ -862,11 +865,11 @@ def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow', extra=
     body = f'<div class="wrap">{nav(prefix)}<main class="doc">{inner}</main>{footer(prefix)}</div>'
     open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld, extra).replace('index, follow', robots), body))
 simple_page('methodology.html','How ProChuno works | Methodology and sources','How ProChuno builds its directory of certified solar installers in Pakistan: sources, checks, validity status and how to report a mistake.',
-  f'<p class="crumb"><a href="index.html">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
+  f'<p class="crumb"><a href="/">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
-  '<p class="crumb"><a href="index.html">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
-ABOUT_BODY = f"""<p class="crumb"><a href="index.html">Home</a> / About</p>
+  '<p class="crumb"><a href="/">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
+ABOUT_BODY = f"""<p class="crumb"><a href="/">Home</a> / About</p>
 <header class="phead"><h1>About ProChuno</h1><p class="note">Who runs this directory, why it exists and how it stays independent.</p></header>
 <div class="panel prose">
 <h2>Who runs it</h2>
@@ -894,7 +897,7 @@ simple_page('about.html','About ProChuno | Who runs this solar installer directo
                   "founder":{"@type":"Person","name":"Syed","jobTitle":"Software engineer","homeLocation":{"@type":"Place","name":"Lahore, Pakistan"}}}}])
 CALC_JS = open('src/calc.js').read()
 CALC_CITIES = json.dumps({c: {"n": cities[c], "v": cur_c.get(c, 0), "u": city_href('', c)} for c in sorted(cities, key=lambda c: (-cities[c], c))}, ensure_ascii=False)
-CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calculator</p>
+CALC_BODY = """<p class="crumb"><a href="/">Home</a> / Solar size calculator</p>
 <header class="phead"><h1>How big a solar system do I need?</h1><p class="note">A rough size from your electricity bill. It is an estimate, not a design or a quote: an installer confirms it with a site survey.</p></header>
 <section class="panel calc" aria-labelledby="calc-h"><h2 id="calc-h">Your numbers</h2>
 <form id="calc" novalidate>
@@ -913,7 +916,7 @@ CALC_BODY = """<p class="crumb"><a href="index.html">Home</a> / Solar size calcu
 <p id="c-hyb" hidden>A hybrid system also needs a battery and inverter sized to the appliances you want to run during outages. This estimate covers the panels only, so tell each installer which appliances those are.</p>
 <p id="c-roof"></p>
 <p id="c-inst"></p>
-<div class="actions"><a class="btn" id="c-list" href="index.html#installers">See valid installers</a><a class="btn ghost" href="tools/solar-payback-calculator.html">Will it pay back?</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
+<div class="actions"><a class="btn" id="c-list" href="/#installers">See valid installers</a><a class="btn ghost" href="tools/solar-payback-calculator.html">Will it pay back?</a><button type="button" class="btn wa" id="c-wa">__WAICON__Send to ProChuno on WhatsApp</button></div>
 <p class="hint">Net-metering and net-billing terms change. Ask the installer and your electricity distribution company what applies to you today, and read <a href="guides/net-metering-pakistan.html">how net billing affects system size</a>.</p>
 </div></section>
 <section class="panel" aria-labelledby="chk-h"><h2 id="chk-h">Before you sign with an installer</h2>
@@ -988,8 +991,8 @@ simple_page(_pb['fname'], _pb['title'], _pb['desc'], _pb['inner'], _pb['ld'], ex
 _cc = cert_check.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'data_date': DATA_DATE, 'fdate': fdate, 'catlong': CATLONG})
 simple_page(_cc['fname'], _cc['title'], _cc['desc'], _cc['inner'], _cc['ld'], extra=_cc['extra'])
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
-  '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/index.html">Go to the home page</a></p></header>', robots='noindex')
-thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="index.html">Back to ProChuno</a></p></header></main>{footer("")}</div>'
+  '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
+thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
 open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'Thanks for your review.', SITE+'thanks.html', []).replace('index, follow', 'noindex'), thanks_body))
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)

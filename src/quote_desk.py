@@ -268,7 +268,7 @@ def build_pages(ctx):
         ),
     )
 
-    inner = """<p class="crumb"><a href="index.html">Home</a> / Get 3 written quotes</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Get 3 written quotes</p>
 <header class="phead">
 <h1>Get three written quotes from certified installers</h1>
 <p class="note quote-lead">Send your details once. ProChuno passes your request to up to three solar installers that are currently listed in our directory for your city, so you can compare three written quotes for the same size and backup. Free for homeowners.</p>
@@ -320,7 +320,7 @@ def build_pages(ctx):
 <details class="faq"><summary>How many installers will contact me?</summary><p>Up to three. Keeping it to three means each one has a reason to quote properly, and you can actually compare what you get.</p></details>
 <details class="faq"><summary>How quickly will they call?</summary><p>Usually within a working day, but ProChuno does not control an installer's response time. If nobody has contacted you after two working days, message ProChuno on <a href="https://wa.me/{wa_num}" target="_blank" rel="noopener">WhatsApp</a> and we will follow up.</p></details>
 <details class="faq"><summary>Will I be added to a marketing list?</summary><p>Not by ProChuno. The installers who receive your request may follow up about your enquiry. Tell them to stop if you are not interested.</p></details>
-<details class="faq"><summary>Can I choose which installers see my request?</summary><p>Shortlist them yourself from the <a href="index.html#installers">directory</a> and contact them directly using the call and WhatsApp buttons on their profile. The quote desk is for people who would rather have three installers come to them.</p></details>
+<details class="faq"><summary>Can I choose which installers see my request?</summary><p>Shortlist them yourself from the <a href="/#installers">directory</a> and contact them directly using the call and WhatsApp buttons on their profile. The quote desk is for people who would rather have three installers come to them.</p></details>
 </section>
 
 <section class="guide-sources" aria-labelledby="qd-src-h">
@@ -339,7 +339,7 @@ def build_pages(ctx):
 <p class="note">Thank you. ProChuno will pass your request to up to three certified installers that are currently listed in your city. They will contact you on WhatsApp.</p>
 <p>If nobody has contacted you within two working days, message ProChuno on <a href="https://wa.me/{wa_num}" target="_blank" rel="noopener">WhatsApp</a> and we will follow up.</p>
 <p>While you wait: get a rough system size from the <a href="solar-calculator.html">size calculator</a>, check what a payback looks like under net billing with the <a href="tools/solar-payback-calculator.html">payback calculator</a>, and read the <a href="guides/choose-solar-installer.html">guide to choosing a solar installer</a> before you compare quotes.</p>
-<p><a class="btn" href="index.html">Back to ProChuno</a></p>
+<p><a class="btn" href="/">Back to ProChuno</a></p>
 </header>""".format(wa_num=WA_NUM)
 
     return [

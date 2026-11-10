@@ -272,7 +272,7 @@ def _worksheet_page(ctx):
         "quote inputs are not uploaded."
     )
     fieldsets = "".join(_quote_fieldset(n) for n in (1, 2, 3))
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Solar quote comparison</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Solar quote comparison</p>
 <div class="q-print-head"><p><strong>ProChuno &mdash; Solar quote comparison worksheet</strong></p><p>User-entered figures. ProChuno has not verified these quotes.</p></div>
 <header class="phead">
 <h1>Compare solar quotes side by side</h1>
@@ -340,7 +340,7 @@ def _guide_page(ctx):
         "itemized scope, model numbers, written warranties, certificate status, payment milestones "
         "and exclusions."
     )
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Choosing a solar installer</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Choosing a solar installer</p>
 <header class="phead">
 <h1>Choosing a solar installer in Pakistan</h1>
 <p class="note">A practical checklist for comparing written quotes, checking certificate status and agreeing payment stages before you sign.</p>
@@ -441,7 +441,7 @@ def _guide_page(ctx):
 <section aria-labelledby="g-prochuno-h">
 <h2 id="g-prochuno-h">8. What ProChuno is and is not</h2>
 <p>ProChuno is an independent directory built from PPIB&rsquo;s published lists of installers certified under the AEDB (Certification) Regulations, 2021. A listing is a registry record, not a certification by ProChuno, a workmanship rating or an endorsement. ProChuno does not rank installers by quality and does not endorse a quote.</p>
-<p>Directory counts, categories and validity labels come from ProChuno&rsquo;s own import of those lists. The <a href="../methodology.html">methodology page</a> explains the sources, import dates, city and coverage rules, and how to report a correction. The <a href="../index.html#installers">installer directory</a> holds the individual records.</p>
+<p>Directory counts, categories and validity labels come from ProChuno&rsquo;s own import of those lists. The <a href="../methodology.html">methodology page</a> explains the sources, import dates, city and coverage rules, and how to report a correction. The <a href="/#installers">installer directory</a> holds the individual records.</p>
 </section>
 
 <section class="guide-sources" aria-labelledby="g-sources-h">
@@ -450,7 +450,7 @@ def _guide_page(ctx):
 <li><a href="{ppib}" target="_blank" rel="noopener">PPIB certified installer lists</a> for certificate numbers, categories, validity dates and source-list dates.</li>
 <li><a href="{aedb}" target="_blank" rel="noopener">AEDB (Certification) Regulations, 2021</a> for the certification categories and system-size limits.</li>
 <li><a href="../methodology.html">ProChuno methodology and sources</a> for how the directory imports and labels those lists.</li>
-<li><a href="../index.html#installers">ProChuno installer directory</a> for the individual records.</li>
+<li><a href="/#installers">ProChuno installer directory</a> for the individual records.</li>
 </ul>
 <p class="note">These are the references used by the directory. They are not endorsements of any installer or quote.</p>
 </section>

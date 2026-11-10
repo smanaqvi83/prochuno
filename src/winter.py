@@ -499,7 +499,7 @@ def page_water(ctx):
          "desc": "For roof mounting, connectors and wiring, ask for a qualified technician and the manufacturer instructions.",
          "message": "Is a qualified technician available for solar thermal connectors and roof structure?"},
     ]
-    inner = f'''<p class="crumb"><a href="index.html">Home</a> / Solar water heaters</p>
+    inner = f'''<p class="crumb"><a href="/">Home</a> / Solar water heaters</p>
 <header class="phead"><h1>Solar water heaters in Pakistan</h1>
 <p class="note">Evacuated tube, electric and heat-pump water heating compared: what each needs, what it cannot promise, and why an installed quote is dated rather than a headline price.</p></header>
 <section class="panel prose">
@@ -526,7 +526,7 @@ def page_water(ctx):
 <h2>Questions about solar water heating</h2>
 {faq_html(faq)}
 <p><a class="btn" href="winter-solar-calculator.html#water">Open the hot-water and payback calculator</a>
-<a class="btn ghost" href="index.html#installers">Browse general solar installers</a></p>
+<a class="btn ghost" href="/#installers">Browse general solar installers</a></p>
 </section>
 {ctx["scripts"]}'''
     ld = _graph(
@@ -564,7 +564,7 @@ def page_cleaning(ctx):
          "desc": "Whether a sprinkler suits your roof is a site-specific question, not a recommendation from us.",
          "message": "I would like to ask whether a sprinkler is suitable for cleaning my rooftop solar panels."},
     ]
-    inner = f'''<p class="crumb"><a href="index.html">Home</a> / Solar panel cleaning</p>
+    inner = f'''<p class="crumb"><a href="/">Home</a> / Solar panel cleaning</p>
 <header class="phead"><h1>Solar panel cleaning in Pakistan</h1>
 <p class="note">Dust and smog are not the same thing. This page separates what washing can recover from what it cannot, and shows stored PVGIS tilt scenarios rather than a smog percentage we do not measure.</p></header>
 <section class="panel prose">
@@ -594,7 +594,7 @@ def page_cleaning(ctx):
 <h2>Questions about solar cleaning</h2>
 {faq_html(faq)}
 <p><a class="btn" href="winter-solar-calculator.html#generation">Estimate cleaning recovery in the calculator</a>
-<a class="btn ghost" href="index.html#installers">Browse general solar installers</a></p>
+<a class="btn ghost" href="/#installers">Browse general solar installers</a></p>
 </section>
 {ctx["scripts"]}'''
     ld = _graph(
@@ -698,7 +698,7 @@ def page_calculator(ctx):
 <div class="result" id="wc-out-water" aria-live="polite" hidden></div>
 </div>'''
 
-    inner = f'''<p class="crumb"><a href="index.html">Home</a> / Winter solar calculator</p>
+    inner = f'''<p class="crumb"><a href="/">Home</a> / Winter solar calculator</p>
 <header class="phead"><h1>Winter solar calculator for Pakistan</h1>
 <p class="note">Three parts: generation and cleaning recovery, daytime heating and battery, and hot-water sizing with payback. Use your own tariffs, appliance loads and installed quotes to compare scenarios.</p></header>
 {inventory_note(ctx)}

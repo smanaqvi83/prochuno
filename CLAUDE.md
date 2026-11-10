@@ -5,7 +5,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
-  (home, 33 city pages, ~576 installer profiles, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
+  (home, 11 city pages, ~798 installer profiles, guides and tools, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
 - **Cloudflare (Workers static assets) builds and deploys on every push to `main`** (see `wrangler.jsonc` and `worker.js`). Every other branch and PR gets a preview URL on `*.smanaqvi83.workers.dev`. Never commit `prochuno-site/` — it is gitignored.
 - DNS for prochuno.com is on Cloudflare (nameservers harmony/porter.ns.cloudflare.com; registrar is still Spaceship). The apex has a placeholder proxied A record (192.0.2.1) and `www` is a proxied CNAME; the Worker routes serve both, and `worker.js` redirects www to the apex. Email (Spacemail) MX, SPF, DKIM (`spacemail._domainkey`) and the autodiscover SRV live in Cloudflare DNS — never delete them.
 - **Nightly rebuild:** `.github/workflows/daily-rebuild.yml` calls a Cloudflare deploy hook (secret `CF_DEPLOY_HOOK_URL`) at 00:07 Pakistan time, so Valid/Lapsed is recomputed every day even when nothing is pushed.
