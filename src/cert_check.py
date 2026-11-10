@@ -65,7 +65,7 @@ def build_page(ctx):
     desc = (f"Is your solar installer certified? Search {len(recs)} PPIB/AEDB certificate records by company name "
             "or certificate number, and learn how to check a certificate yourself before you sign.")
 
-    inner = f"""<p class="crumb"><a href="../index.html">Home</a> / Certificate check</p>
+    inner = f"""<p class="crumb"><a href="/">Home</a> / Certificate check</p>
 <header class="phead">
 <h1>Is my solar installer certified? Check a PPIB/AEDB certificate</h1>
 <p class="note">Search the certificate records on ProChuno, then confirm them yourself against PPIB's own lists. Takes two minutes and is worth doing before you pay a deposit.</p>
@@ -78,7 +78,7 @@ def build_page(ctx):
 <label for="cc-q"><strong>Company name or certificate number</strong></label>
 <input id="cc-q" type="search" autocomplete="off" placeholder="e.g. Hadron or CR/24/297">
 </div>
-<noscript><p class="hint"><strong>The search needs JavaScript.</strong> Without it, find the company on the <a href="../index.html#installers">home page directory</a> or its city page; every profile shows its certificate number, category, printed validity date and source list.</p></noscript>
+<noscript><p class="hint"><strong>The search needs JavaScript.</strong> Without it, find the company on the <a href="/#installers">home page directory</a> or its city page; every profile shows its certificate number, category, printed validity date and source list.</p></noscript>
 <p class="hint" id="cc-msg" role="status" aria-live="polite"></p>
 <ul class="cc-res" id="cc-out"></ul>
 </section>

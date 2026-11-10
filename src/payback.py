@@ -144,7 +144,7 @@ def build_page(ctx):
         f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in STEPS
     )
 
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Payback calculator</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Payback calculator</p>
 <header class="phead">
 <h1>Will a solar system pay for itself under net billing?</h1>
 <p class="note pb-intro">Enter your own figures to see the monthly saving and the payback period, and how the same system compares with the old net metering rules. Runs in your browser; nothing is uploaded or saved.</p>
