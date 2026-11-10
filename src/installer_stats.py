@@ -77,7 +77,7 @@ def build_page(ctx):
 
     title = "Certified solar installers in Pakistan: numbers by city | ProChuno"
     description = (f"{n} companies are on PPIB's certified solar installer lists; {valid} ({pct(valid, n)}) have a "
-                   f"validity date still ahead as of {asof}. Counts by city, province and category, with sources.")
+                   f"current validity date as of {asof}. By city, province and category.")  # keep to ~155 chars
 
     cat_rows = [(c, CAT_LIMIT[c], a, b, pct(b, a)) for c, (a, b) in s["cat"].items()]
     cat_rows.append(("All categories", "", n, valid, pct(valid, n)))
@@ -94,6 +94,27 @@ def build_page(ctx):
         d, k = s["top_date"]
         top_date = (f" The most common printed date among valid certificates is {fdate(d)}, on {k} of them "
                     f"({pct(k, valid)}), so many will need renewing at the same time.")
+
+    c1, c2, c3 = (s["cat"][c][0] for c in CATS)
+    top = cities[0]
+    # Visible questions with the answer directly under each heading (plan §7); no FAQPage markup.
+    faq = [
+        ("How many certified solar installers are there in Pakistan?",
+         f"{n} companies are on PPIB&rsquo;s certified installer lists. As of {asof}, {valid} of them ({pct(valid, n)}) "
+         f"have a printed validity date that has not passed."),
+        ("Which city has the most certified solar installers?",
+         f"{E(top[0])}, with {top[1]} listed companies, {top[2]} of them with a validity date still ahead. "
+         + " ".join(f"{E(c)} has {a} ({b} valid)." for c, a, b in cities[1:3])),
+        ("How many installers are in each certificate category?",
+         f"{c1} are C-1 (any system size), {c2} are C-2 (up to 500 kW) and {c3} are C-3 (up to 250 kW)."),
+        ("Does a passed validity date mean a company is not certified?",
+         "No. It means the date printed on the list has passed. Companies renew, and a renewal appears here only "
+         "when PPIB publishes a new list, so ask the company for its current certificate."),
+        ("Where do these numbers come from?",
+         f"From PPIB&rsquo;s published lists of installers certified under the AEDB (Certification) Regulations, 2021 "
+         f"({lists_txt}). ProChuno counts the records; it does not certify or inspect companies."),
+    ]
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq)
 
     cite = (f"ProChuno analysis of PPIB certified installer lists (C-1, C-2 and C-3, {lists_txt}), "
             f"as of {asof}. {canonical}")
@@ -148,6 +169,11 @@ def build_page(ctx):
 <li><strong>What is not counted.</strong> Installers that are not on the PPIB lists, and renewals PPIB has not yet published.</li>
 </ul>
 <p>The <a href="../methodology.html">methodology page</a> has the full detail. Look up any single company in the <a href="../tools/installer-certificate-check.html">certificate check</a> or the <a href="/#installers">directory</a>.</p>
+</section>
+
+<section aria-labelledby="st-faq-h">
+<h2 id="st-faq-h">Common questions</h2>
+{faq_html}
 </section>
 
 <section aria-labelledby="st-cite-h">
