@@ -70,6 +70,7 @@ import quote_desk
 import payback
 import cert_check
 import installer_stats
+import dha_lahore
 import indexnow
 WINTER_PVGIS = winter.load_pvgis()
 WSVC_EVIDENCE = winter_services.load()
@@ -657,6 +658,7 @@ def city_guide(c, rs):
     return f'''<section class="block" id="guide" aria-labelledby="guide-h"><div class="head"><h2 id="guide-h">Choosing a solar company in {E(c)}</h2></div>
 <p>{len(rs)} companies on the PPIB lists have their <strong>registered office</strong> in {E(c)}. Companies based elsewhere may also work here, and a company listed here may not have a branch near you, so ask about their {E(c)} team and site visits.{f' {svc} of them have services confirmed from their own website.' if svc else ''}</p>
 <p><strong>Electricity company:</strong> {E(co)}. Net-billing applications for {E(c)} go to {E(co)}; check {where} for the current forms and terms.</p>
+{f'<p><strong>DHA Lahore:</strong> DHA keeps its own list of approved solar companies. See <a href="{dha_lahore.FNAME}">DHA Lahore approved solar companies and their PPIB certificates</a>.</p>' if c == 'Lahore' else ''}
 {out}
 <ol class="checks">
 <li>Use the size calculator to get a rough system size from your bill: <a href="solar-calculator.html">solar size calculator</a>.</li>
@@ -708,6 +710,8 @@ def city_page(c):
           {"@context":"https://schema.org","@type":"ItemList","name":f"Certified solar installers in {c}","numberOfItems":len(rs),"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(rs,key=sortkey))]}]
     return standalone(head(title, desc, url, ld), body)
 
+DHA_META, _dha_rows = dha_lahore.load(recs)
+DHA_SLUGS = {x['slug'] for _, _, x in _dha_rows if x}
 def profile(r, others):
     name, c = r['name'], r['city']
     # Built here, not nested in the page f-string: Netlify runs Python 3.11, which rejects
@@ -774,6 +778,7 @@ def profile(r, others):
 <div><dt>Technology</dt><dd>{E(r['tech'])}</dd></div>
 <div><dt>Listed coverage area</dt><dd>{E(r['area']) or 'Not shown on this list'}</dd></div>
 <div><dt>Source</dt><dd>{E(source_line(r))}</dd></div>
+{f'<div><dt>DHA Lahore</dt><dd>Named on DHA Lahore&rsquo;s approved solar companies list (to {fdate(DHA_META["list_date"])}). <a href="../{dha_lahore.FNAME}">See the DHA Lahore list</a></dd></div>' if r['slug'] in DHA_SLUGS else ''}
 </dl>
 {f'<p class="warnbox">The validity date printed on the PPIB list ({fdate(r["valid"])}) has passed. The company may have renewed. Ask for its current AEDB certificate, or check with PPIB, before you sign.</p>' if hist else ''}{'' if on_latest_list(r) else f'<p class="warnbox">This company is on PPIB’s {fdate(r["listdate"])} list but not on the newest {r["cat"]} list ({fdate(LATEST_LIST[r["cat"]])}). Ask the company for its current AEDB certificate, or check with PPIB, before you sign.</p>'}
 </section>
@@ -997,6 +1002,9 @@ _st = installer_stats.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'd
     'latest_list': LATEST_LIST, 'ppib_folder': PPIB_FOLDER,
     'city_url': lambda c: f'{cslug(c)}.html' if c in page_cities else ''})
 simple_page(_st['fname'], _st['title'], _st['desc'], _st['inner'], _st['ld'], extra=solar_tools.SOLAR_CSS)
+# DHA Lahore's own approved list (src/dha-lahore.json) next to each company's PPIB record.
+_dha = dha_lahore.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'fdate': fdate, 'ppib_folder': PPIB_FOLDER})
+simple_page(_dha['fname'], _dha['title'], _dha['desc'], _dha['inner'], _dha['ld'], extra=solar_tools.SOLAR_CSS)
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -1031,6 +1039,7 @@ Key facts:
 - [Solar payback calculator: net billing compared with net metering, browser-only arithmetic]({SITE}{payback.FNAME})
 - [Installer certificate check: search PPIB/AEDB certificate records by company name or certificate number, and how to verify on PPIB's lists]({SITE}{cert_check.FNAME})
 - [Certified solar installers in Pakistan, in numbers: counts by status, category, province and city from the PPIB lists]({SITE}{installer_stats.FNAME})
+- [DHA Lahore approved solar companies: DHA's own list with each company's PPIB certificate category and validity date]({SITE}{dha_lahore.FNAME})
 
 ## Winter solar
 - [Winter solar calculator: modeled generation, heating, battery and hot-water payback]({SITE}winter-solar-calculator.html)
@@ -1044,7 +1053,7 @@ Key facts:
 Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
-SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME]
+SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME, dha_lahore.FNAME]
 urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))
