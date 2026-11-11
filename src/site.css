@@ -405,9 +405,11 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(84px + env(safe-area-inset-
 
 /* Info icon beside Valid / Lapsed: instant on hover, toggles on click or tap */
 .stwrap{position:relative;display:inline-flex;align-items:center;gap:var(--space-xs);vertical-align:middle}
+.stwrap.open,.stwrap:hover,.stwrap:focus-within,.card .stwrap.open,.card .stwrap:hover,.card .stwrap:focus-within{z-index:var(--z-tooltip)}
+.card:has(.stwrap.open),.card:has(.stwrap:hover),.card:has(.stwrap:focus-within){z-index:2}
 .info{width:22px;height:22px;border-radius:var(--radius-pill);border:var(--rule-hair) solid var(--color-muted);background:transparent;color:var(--color-muted);font:500 var(--text-xs)/1 var(--font-outlier);padding:0;cursor:pointer;display:inline-grid;place-items:center}
 .info:hover,.info:focus-visible{border-color:var(--color-ink);color:var(--color-ink)}
-.tip{position:absolute;left:0;top:calc(100% + 8px);z-index:var(--z-tooltip);width:max-content;max-width:min(280px,calc(100% - 32px));background:var(--color-ink);color:var(--color-sheet);font:400 var(--text-xs)/1.4 var(--font-body);padding:var(--space-sm);display:none;white-space:normal}
+.tip{position:absolute;left:0;top:calc(100% + 8px);z-index:var(--z-tooltip);width:max-content;max-width:min(280px,calc(100% - 32px));background:var(--color-ink);color:var(--color-sheet);border-radius:var(--radius-pill);box-shadow:0 4px 16px rgb(0 0 0 / .35);font:400 var(--text-xs)/1.4 var(--font-body);padding:var(--space-sm);display:none;white-space:normal}
 .tip.r{left:auto;right:0}
 .stwrap.open .tip,.info:focus-visible~.tip{display:block}
 @media (hover:hover){.info:hover~.tip{display:block}}
