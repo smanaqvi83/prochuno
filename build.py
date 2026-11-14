@@ -1014,6 +1014,15 @@ open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'T
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
 # Response headers for Cloudflare (and Netlify, which also reads _headers); same rules as netlify.toml.
 open(f'{OUT}/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=604800\n')
+# Data for the MCP endpoint (worker.js, /mcp): the same PPIB fields the pages show, nothing else.
+# Valid/Lapsed is not stored here; the Worker computes it from `valid` on each request.
+open(f'{OUT}/mcp-data.json', 'w').write(json.dumps({
+    'generated': DATA_DATE.isoformat(),
+    'city_pages': {c: SITE + cslug(c) + '.html' for c in page_cities},
+    'installers': [{'name': r['name'], 'slug': r['slug'], 'city': r['city'], 'province': r['province'], 'cat': r['cat'],
+                    'cert': r['cert'], 'valid': r['valid'], 'area': r['area'], 'nums': r['nums'], 'web': r['web'],
+                    'svc': [LBL.get(s, s) for s in r['svc']], 'latest': on_latest_list(r)} for r in recs],
+}, ensure_ascii=False, separators=(',', ':')))
 open(f'{OUT}/version.txt', 'w').write((os.environ.get('COMMIT_REF') or os.environ.get('WORKERS_CI_COMMIT_SHA') or 'local') + '\n')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /thanks-quote.html\n\n# AI and answer engines are welcome to read and cite this directory\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://prochuno.com/sitemap.xml\n')
 top = '\n'.join(f'- [Solar installers in {c}]({SITE}{cslug(c)}.html): {cities[c]} listings' for c in page_cities)
