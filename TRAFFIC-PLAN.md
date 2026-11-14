@@ -38,7 +38,7 @@ A standalone brief for any agent or person working on getting traffic to prochun
 
 ## 2. Workstream A: installer outreach (D7)
 
-**Status: proposed, waiting for Syed's approval in `SEO-AEO-GEO-PLAN.md` §2 (D7).** Agents may prepare lists and drafts. Only Syed sends messages, from his own accounts.
+**Status: approved by Syed, 14 Nov 2026 (`SEO-AEO-GEO-PLAN.md` §2, D7).** Counts below are from 20 Oct; as of 14 Nov the data has 798 records, 332 with an unexpired validity date. Agents may prepare lists and drafts. Only Syed sends messages, from his own accounts.
 
 **Why:** installers are the people most likely to link to ProChuno, through their own profile. Each link from a real company website or Facebook page builds the trust the site lacks. Replies also bring corrected details and certificate renewals, and later on, conversations about paid placement.
 
