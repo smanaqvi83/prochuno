@@ -1,6 +1,6 @@
 {
- "checked": "2026-11-16",
- "method": "WebSearch + WebFetch of search-returned URLs only. 16 Nov: Firecrawl scrape/map still not exposed (only Alexandria/enrich tools); WebFetch of the Drive folder, nepra.org.pk/news.php and installer sites refused (approval not answered); Google Drive connector has no file-search/list tool. 0 of 38 installer sites read.",
+ "checked": "2026-11-19",
+ "method": "WebSearch + WebFetch of search-returned URLs only. 19 Nov: Firecrawl scrape/map still not exposed (only Alexandria/enrich tools); WebFetch of the Drive folder, nepra.org.pk/news.php and installer sites refused (approval not answered). 0 of 38 installer sites read.",
  "ppib": {
   "in_prochuno_data": {
    "C-1": "2026-10-29",
@@ -41,7 +41,7 @@
    "List of Certified Installer C-2 (29-10-2026).pdf",
    "List of Certified Installer C-3 (29-10-2026).pdf"
   ],
-  "note": "16 Nov 2026: data.json unchanged since 2 Nov (798 records, lists of 29 Oct 2026; main commits 10-14 Nov touched code/pages only). Drive folder not readable (fetch refused). Search found no list newer than 29 Oct 2026. Lapsed 10-16 Nov: AFM Energy (C-3, 15 Nov), S.T. Brothers (C-3, 15 Nov).",
+  "note": "19 Nov 2026: data.json unchanged since 2 Nov (798 records, lists of 29 Oct 2026; no main commits since 15 Nov). Drive folder not readable (fetch refused). Search found no list newer than 29 Oct 2026. No certificates lapsed 17-19 Nov. Next: 21 Nov 3 Ray, Multan Solar Tech, Primax, Wateen (C-1); 30 Nov Lucky Energy, Sogo Solar, Peshawar Construction & Pipes (C-2); 4 Dec OUTDO Trading, Sympl Energy (C-1).",
   "legacy_records_older_list": {
    "C-1": [
     "2024-10-25"
@@ -159,7 +159,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -184,7 +185,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -209,7 +211,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -239,7 +242,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -265,7 +269,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -294,7 +299,8 @@
    "last_read": "2026-11-07",
    "not_checked_on": [
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ]
   },
   "dynamic-renewables": {
@@ -314,7 +320,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -341,7 +348,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -368,7 +376,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -396,7 +405,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -420,7 +430,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -441,7 +452,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -456,7 +468,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": null
   },
@@ -486,7 +499,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -509,7 +523,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -534,7 +549,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -562,7 +578,8 @@
    "last_read": "2026-11-07",
    "not_checked_on": [
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ]
   },
   "mefa-industries": {
@@ -587,7 +604,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -607,7 +625,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -634,7 +653,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
    "last_read": "2026-11-04"
@@ -664,7 +684,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -689,7 +710,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -718,7 +740,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -746,7 +769,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -772,7 +796,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -799,7 +824,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -826,7 +852,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -853,7 +880,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -875,7 +903,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -895,7 +924,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -926,7 +956,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-02"
   },
@@ -952,7 +983,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -978,7 +1010,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -1002,7 +1035,8 @@
    "last_read": "2026-11-07",
    "not_checked_on": [
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ]
   },
   "think-solar": {
@@ -1027,7 +1061,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -1050,7 +1085,8 @@
    "note": "10 Nov: fetched page text showed no phones/emails/address (likely footer not captured; kept previous values) and no blupixel.ca/spam links",
    "last_read": "2026-11-10",
    "not_checked_on": [
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ]
   },
   "zero-carbon": {
@@ -1075,7 +1111,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   },
@@ -1108,7 +1145,8 @@
    "not_checked_on": [
     "2026-11-07",
     "2026-11-10",
-    "2026-11-16"
+    "2026-11-16",
+    "2026-11-19"
    ],
    "last_read": "2026-11-04"
   }
