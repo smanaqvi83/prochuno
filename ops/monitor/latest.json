@@ -1,1154 +1,1192 @@
 {
- "checked": "2026-11-19",
- "method": "WebSearch + WebFetch of search-returned URLs only. 19 Nov: Firecrawl scrape/map still not exposed (only Alexandria/enrich tools); WebFetch of the Drive folder, nepra.org.pk/news.php and installer sites refused (approval not answered). 0 of 38 installer sites read.",
- "ppib": {
-  "in_prochuno_data": {
-   "C-1": "2026-10-29",
-   "C-2": "2026-10-29",
-   "C-3": "2026-10-29"
+  "checked": "2026-11-22",
+  "method": "WebSearch only. 22 Nov: Firecrawl scrape/map still not exposed (only Alexandria/enrich tools); WebFetch of the Drive folder, nepra.org.pk/news.php and ppib.gov.pk failed (permission request not answered in time). 0 of 38 installer sites read.",
+  "ppib": {
+    "in_prochuno_data": {
+      "C-1": "2026-10-29",
+      "C-2": "2026-10-29",
+      "C-3": "2026-10-29"
+    },
+    "newer_lists_seen": [
+      {
+        "cat": "C-1",
+        "date": "2025-01-06",
+        "where": "https://www.scribd.com/document/817176900/List-of-Certified-Installer-C-1-06-01-2025"
+      },
+      {
+        "cat": "C-2",
+        "date": "2025-10-16",
+        "where": "https://www.scribd.com/document/944040221/List-of-Certified-Installer-C-2-16-10-2025"
+      },
+      {
+        "cat": "C-3",
+        "date": "2025-10-16",
+        "where": "https://www.scribd.com/document/944040227/List-of-Certified-Installer-C-3-16-10-2025"
+      }
+    ],
+    "ppib_home_installer_links": [
+      "Category – C-1 (upto and above 500KW)",
+      "Category – C-2 (upto 500KW)",
+      "Category – C-3 (upto 250KW)"
+    ],
+    "ppib_home_latest_news": "13-Jun-2023 Solarization of Public Sector Buildings on Own Cost Model",
+    "drive_folder": "https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO (not readable without Firecrawl/browser)",
+    "newest_on_ppib_drive": {
+      "C-1": "2026-10-29",
+      "C-2": "2026-10-29",
+      "C-3": "2026-10-29"
+    },
+    "drive_files": [
+      "List of Certified Installer C-1 (29-10-2026).pdf",
+      "List of Certified Installer C-2 (29-10-2026).pdf",
+      "List of Certified Installer C-3 (29-10-2026).pdf"
+    ],
+    "note": "22 Nov 2026: data.json unchanged since 2 Nov (798 records, lists of 29 Oct 2026). Drive folder not readable. Search found no list newer than 29 Oct 2026. Lapsed 21 Nov: 3 Ray, Multan Solar Tech, Primax, Wateen (C-1). Next: 30 Nov Lucky Energy, Sogo Solar, Peshawar Construction & Pipes (C-2); 4 Dec OUTDO Trading, Sympl Energy (C-1); 6 Dec Apple Energy (C-1), C Right Energy, Panache Constructions (C-2), Solar Zamana, Usman Engineering Works (C-2); 10 Dec IKFFA, KNK Engineering.",
+    "legacy_records_older_list": {
+      "C-1": [
+        "2024-10-25"
+      ],
+      "C-2": [
+        "2024-10-24"
+      ]
+    },
+    "records_in_data_json": 798,
+    "drive_last_read": "2026-11-02"
   },
-  "newer_lists_seen": [
-   {
-    "cat": "C-1",
-    "date": "2025-01-06",
-    "where": "https://www.scribd.com/document/817176900/List-of-Certified-Installer-C-1-06-01-2025"
-   },
-   {
-    "cat": "C-2",
-    "date": "2025-10-16",
-    "where": "https://www.scribd.com/document/944040221/List-of-Certified-Installer-C-2-16-10-2025"
-   },
-   {
-    "cat": "C-3",
-    "date": "2025-10-16",
-    "where": "https://www.scribd.com/document/944040227/List-of-Certified-Installer-C-3-16-10-2025"
-   }
-  ],
-  "ppib_home_installer_links": [
-   "Category – C-1 (upto and above 500KW)",
-   "Category – C-2 (upto 500KW)",
-   "Category – C-3 (upto 250KW)"
-  ],
-  "ppib_home_latest_news": "13-Jun-2023 Solarization of Public Sector Buildings on Own Cost Model",
-  "drive_folder": "https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO (not readable without Firecrawl/browser)",
-  "newest_on_ppib_drive": {
-   "C-1": "2026-10-29",
-   "C-2": "2026-10-29",
-   "C-3": "2026-10-29"
+  "news": {
+    "nepra": [
+      [
+        "2026-10-30",
+        "Order of the Authority: Show Cause Notice to Saif Power Limited (NEPRA Fine Regulations 2021)"
+      ],
+      [
+        "2026-10-30",
+        "Notice - Licensee proposed Modification (LPM) in the Generation Licence of K-Electric"
+      ],
+      [
+        "2026-10-30",
+        "Application for Licensee proposed Modification (LPM) in the Generation Licence of K-Electric"
+      ],
+      [
+        "2026-10-28",
+        "Careers ad (Balochi)"
+      ],
+      [
+        "2026-10-25",
+        "Job Opportunities"
+      ],
+      [
+        "2026-10-24",
+        "Draft National Electric Power Regulatory Authority Standalone Electric Power System (Pilot Projects) Regulations, 2026"
+      ],
+      [
+        "2026-10-17",
+        "Hearing regarding Fuel Charges Adjustment for the month of September 2026 for Ex-WAPDA Distribution Companies"
+      ],
+      [
+        "2026-10-17",
+        "CPPAG - XWDISCOs Energy Purchase Data for month of September 2026"
+      ],
+      [
+        "2026-10-17",
+        "Notice of Hearing - Projected Power Purchase Price Jan-Dec 2027 (CPPA-G) for XWDISCOs consumer-end tariff CY 2027"
+      ],
+      [
+        "2026-10-11",
+        "Petition filed by CPPA-G for Determination of CPPA-G Fee for FY 2026-27"
+      ],
+      [
+        "2026-10-09",
+        "Notification S.R.O 1780(I)/2026"
+      ],
+      [
+        "2026-10-07",
+        "Decision of the Authority in the matter of Fuel Charges Adjustment for the month of August 2026 for Ex-WAPDA DISCOs"
+      ],
+      [
+        "2026-08-06",
+        "Notification S.R.O No. 1330(I)/2026 - amendments in NEPRA (Prosumer) Regulations, 2026"
+      ]
+    ],
+    "aedb": "www.aedb.org redirects (302) to adventure-rentals.com — the old AEDB domain no longer belongs to AEDB; ProChuno does not link to it",
+    "media": [
+      [
+        "2026-11-03",
+        "Dawn",
+        "https://www.dawn.com/news/2040487",
+        "Business feature: net-billing shift has raised battery demand (no rule change)"
+      ],
+      [
+        "2026-11-07",
+        "Express Tribune",
+        "https://tribune.com.pk/story/2639122/nepra-notifies-rs236-per-unit-hike-in-electricity-price",
+        "NEPRA notifies Rs2.36/unit FCA increase for September (no solar/net-billing change)"
+      ],
+      [
+        "2026-11-08",
+        "Express Tribune",
+        "https://tribune.com.pk/story/2639199/final-tariff-relief-decision-after-review",
+        "NEPRA raises incremental consumption package rate to Rs25.30/kWh provisionally from Nov 2026 billing; review Jun-Nov 2026 (no net-billing change)"
+      ]
+    ]
   },
-  "drive_files": [
-   "List of Certified Installer C-1 (29-10-2026).pdf",
-   "List of Certified Installer C-2 (29-10-2026).pdf",
-   "List of Certified Installer C-3 (29-10-2026).pdf"
-  ],
-  "note": "19 Nov 2026: data.json unchanged since 2 Nov (798 records, lists of 29 Oct 2026; no main commits since 15 Nov). Drive folder not readable (fetch refused). Search found no list newer than 29 Oct 2026. No certificates lapsed 17-19 Nov. Next: 21 Nov 3 Ray, Multan Solar Tech, Primax, Wateen (C-1); 30 Nov Lucky Energy, Sogo Solar, Peshawar Construction & Pipes (C-2); 4 Dec OUTDO Trading, Sympl Energy (C-1).",
-  "legacy_records_older_list": {
-   "C-1": [
-    "2024-10-25"
-   ],
-   "C-2": [
-    "2024-10-24"
-   ]
-  },
-  "records_in_data_json": 798,
-  "drive_last_read": "2026-11-02"
- },
- "news": {
-  "nepra": [
-   [
-    "2026-10-30",
-    "Order of the Authority: Show Cause Notice to Saif Power Limited (NEPRA Fine Regulations 2021)"
-   ],
-   [
-    "2026-10-30",
-    "Notice - Licensee proposed Modification (LPM) in the Generation Licence of K-Electric"
-   ],
-   [
-    "2026-10-30",
-    "Application for Licensee proposed Modification (LPM) in the Generation Licence of K-Electric"
-   ],
-   [
-    "2026-10-28",
-    "Careers ad (Balochi)"
-   ],
-   [
-    "2026-10-25",
-    "Job Opportunities"
-   ],
-   [
-    "2026-10-24",
-    "Draft National Electric Power Regulatory Authority Standalone Electric Power System (Pilot Projects) Regulations, 2026"
-   ],
-   [
-    "2026-10-17",
-    "Hearing regarding Fuel Charges Adjustment for the month of September 2026 for Ex-WAPDA Distribution Companies"
-   ],
-   [
-    "2026-10-17",
-    "CPPAG - XWDISCOs Energy Purchase Data for month of September 2026"
-   ],
-   [
-    "2026-10-17",
-    "Notice of Hearing - Projected Power Purchase Price Jan-Dec 2027 (CPPA-G) for XWDISCOs consumer-end tariff CY 2027"
-   ],
-   [
-    "2026-10-11",
-    "Petition filed by CPPA-G for Determination of CPPA-G Fee for FY 2026-27"
-   ],
-   [
-    "2026-10-09",
-    "Notification S.R.O 1780(I)/2026"
-   ],
-   [
-    "2026-10-07",
-    "Decision of the Authority in the matter of Fuel Charges Adjustment for the month of August 2026 for Ex-WAPDA DISCOs"
-   ],
-   [
-    "2026-08-06",
-    "Notification S.R.O No. 1330(I)/2026 - amendments in NEPRA (Prosumer) Regulations, 2026"
-   ]
-  ],
-  "aedb": "www.aedb.org redirects (302) to adventure-rentals.com — the old AEDB domain no longer belongs to AEDB; ProChuno does not link to it",
-  "media": [
-   [
-    "2026-11-03",
-    "Dawn",
-    "https://www.dawn.com/news/2040487",
-    "Business feature: net-billing shift has raised battery demand (no rule change)"
-   ],
-   [
-    "2026-11-07",
-    "Express Tribune",
-    "https://tribune.com.pk/story/2639122/nepra-notifies-rs236-per-unit-hike-in-electricity-price",
-    "NEPRA notifies Rs2.36/unit FCA increase for September (no solar/net-billing change)"
-   ],
-   [
-    "2026-11-08",
-    "Express Tribune",
-    "https://tribune.com.pk/story/2639199/final-tariff-relief-decision-after-review",
-    "NEPRA raises incremental consumption package rate to Rs25.30/kWh provisionally from Nov 2026 billing; review Jun-Nov 2026 (no net-billing change)"
-   ]
-  ]
- },
- "installer_sites": {
-  "alpha-renewables": {
-   "url": "https://alphasolar.com.pk/",
-   "ok": true,
-   "title": "#1 Solar Company in Pakistan | 1200 Installations nationwide",
-   "phones": [
-    "+92 343-3813810",
-    "042 35227135-36",
-    "+92 344-3813810",
-    "+92 342-3813810"
-   ],
-   "emails": [
-    "sales@alphasolar.com.pk",
-    "info@alphasolar.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "address": "703-Q Block, Phase-2, Johar Town, Lahore Pakistan",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "brisk-international": {
-   "url": "https://briskintl.com/",
-   "ok": true,
-   "title": "BRISK INTERNATIONAL (PVT). LTD – My WordPress Blog",
-   "phones": [
-    "+92 304 1119342",
-    "+92 423 5730150"
-   ],
-   "emails": [
-    "info@briskintl.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri"
-   ],
-   "address": "111-Y, PHASE III, DHA LAHORE",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "bs-engineering-and-construction-works": {
-   "url": "https://bsecw.com/",
-   "ok": true,
-   "title": "BS Solar – #1 Renewable Energy Consultant",
-   "phones": [
-    "+923 111 777 103",
-    "+92 42 35139166"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "maintenance"
-   ],
-   "note": "email Cloudflare-obfuscated; only a map link, no street address",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "cellsol-trade": {
-   "url": "https://cellsolgroup.com/",
-   "ok": true,
-   "title": "Solar Company in Lahore & Solar Panels in Pakistan",
-   "phones": [
-    "+92 304 1110 210",
-    "+92-301-1107520",
-    "+92-301-1107515",
-    "+92-310-4442583",
-    "+92-301-1107518",
-    "+92-304-011-1833"
-   ],
-   "emails": [
-    "info@cellsolgroup.com",
-    "huawei@cellsolgroup.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "batteries",
-    "maintenance"
-   ],
-   "address": "House # 31, St. # 14, Cavalry Ground Lahore, Punjab, Pakistan-54000.",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "drive-2-green": {
-   "url": "https://drive2green.com/",
-   "ok": true,
-   "title": "Drive2Green",
-   "phones": [
-    "0331-0402402"
-   ],
-   "emails": [
-    "sales@drive2green.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "Lahore Office: 359, Block G3, Johar Town, Lahore; Karachi Office: Building 57-C, Main 24th Commercial, Phase-2, DHA, Karachi",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "ds-global": {
-   "url": "https://dsgenergy.com.pk/solutions/industrial/",
-   "ok": true,
-   "title": "Industrial Solar Solutions - DSG Energy",
-   "phones": [
-    "+923-111-374-374",
-    "+92-42-32596000"
-   ],
-   "emails": [
-    "info@dsgenergy.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "address": "20 Tariq Block, Garden Town, Lahore - Pakistan",
-   "note": "Home page not in search results; read /solutions/industrial/ instead. Not parked, no spam, no cross-domain redirect. Maintenance from 'O&M and After Sales Services' label; BESS product link present but batteries not explicitly named so excluded. Footer copyright 2023. Services from site navigation, not verified page-by-page.",
-   "last_read": "2026-11-07",
-   "not_checked_on": [
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ]
-  },
-  "dynamic-renewables": {
-   "url": "https://dyre.com.pk/",
-   "ok": true,
-   "title": "dyre",
-   "phones": [
-    "+92 301 3937 111"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "netmetering"
-   ],
-   "address": "Plot # 8 Sikka Street, 8-Km Raiwinid Road Lahore",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "e-cube-solutions": {
-   "url": "https://ecubeltd.com/services/",
-   "ok": true,
-   "title": "Services - E Cube Solutions Ltd | Solar Company In Lahore",
-   "phones": [
-    "+923164500061",
-    "+924232172111",
-    "+924232173189"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "financing"
-   ],
-   "address": "E Cube Solutions Pvt Ltd CCA, Plot 6, 3rd Floor, Phase 5 D.H.A, Lahore",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "eco-cart": {
-   "url": "https://ecocart.energy/blogs/news/commercial-solar-services-in-pakistan",
-   "ok": true,
-   "title": "Commercial Solar in Pakistan: A Practical Guide for Businesses, Factories & Industrial Facilities",
-   "phones": [
-    "+92-300-0946946"
-   ],
-   "emails": [
-    "info@ecocart.energy"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering"
-   ],
-   "address": "19MB Level 1, Phase 6, DHA, Lahore",
-   "note": "/our-services/ and www.ecocart.energy/about both failed (client_error, retried); data from company blog page",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "elite-engineering": {
-   "url": "https://eliterenewables.com.pk/",
-   "ok": true,
-   "title": "Elite Renewables",
-   "phones": [
-    "+92-42-111-111-932",
-    "+92 213 5878680",
-    "+92 21 37297179"
-   ],
-   "emails": [
-    "info@eliterenewables.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "financing"
-   ],
-   "address": "Head Office: 182-D, Valencia Town, Lahore, Pakistan; Regional Office: Suite# 217, 2nd floor park tower Clifton Karachi",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "expert-solar-engineers": {
-   "url": "https://ese.com.pk/",
-   "ok": true,
-   "title": "Expert Solar Engineers – Solar Energy Company",
-   "phones": [
-    "+92 301-9590906"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "green-industrial-solutions": {
-   "url": "https://greenindsol.com/?page_id=8725",
-   "ok": true,
-   "title": "Solar – Green Industrial Solutions (Pvt) Limited",
-   "phones": [
-    "+92-42-35300015",
-    "(064) 332-1233"
-   ],
-   "services": [
-    "netmetering"
-   ],
-   "address": "104, Block-J, M.A. Johar Town, Lahore.",
-   "note": "net-metering packages 5-20KW with prices, quotes for 100KW-1MW on-grid; (064) number is from a tel link; email obfuscated. Batteries not clearly stated as offered, omitted",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "green-volts-energy": {
-   "url": "https://greenvolts.com.pk/",
-   "ok": false,
-   "error": "SERVER_ERROR: There was an error while fetching (target), failed twice",
-   "phones": [],
-   "emails": [],
-   "services": [],
-   "fail_streak": 2,
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": null
-  },
-  "hadron-solar": {
-   "url": "https://hadronsolar.pk/",
-   "ok": true,
-   "title": "Hadron Solar – Best solar solution company in Pakistan",
-   "phones": [
-    "+92 42 3524 0526",
-    "0300-4695695",
-    "0320-4444260"
-   ],
-   "emails": [
-    "info@hadronsolar.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "address": "326 Johar Avenue, New Campus Road, Lahore, Pakistan",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "hitech-networks": {
-   "url": "https://www.hnl.com.pk/products",
-   "ok": true,
-   "title": "Products | Diesel Generators, Solar & Energy Solutions | HNL | HNL Pakistan",
-   "phones": [
-    "+92-42-111-000-845"
-   ],
-   "emails": [
-    "info@hnl.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial"
-   ],
-   "note": "/products/solar not in search results; fetched /products. Lists Residential/Commercial/Industrial/Hybrid Solar; BESS only in nav. Offices: Lahore, Karachi, Islamabad (no street address)",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "inxol-technologies": {
-   "url": "https://www.inxol.com/energy/",
-   "ok": true,
-   "title": "INXOL ENERGY - Inxol Technologies",
-   "emails": [
-    "sales@inxol.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "Regus Business Center, The Enterprise Building, Multan Road, Lahore-Pakistan",
-   "phones": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "maxell-power": {
-   "url": "https://maxpower.com.pk",
-   "ok": true,
-   "title": "Max Power Solar Blog – Solar Energy Tips & Guides",
-   "phones": [
-    "+971 50 181 4274",
-    "0331 1114414",
-    "042 111 441 441",
-    "0330 8072213",
-    "0330 8072214"
-   ],
-   "emails": [],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "batteries",
-    "netmetering"
-   ],
-   "address": "Maxell Power Private LTD 203 D-II, Gulshan Ravi, Lahore, Punjab 54000 Pakistan",
-   "note": "Exact listed URL fetched. Not parked/hacked/redirected. Emails Cloudflare-obfuscated (2, unreadable). Page also lists a Dubai address: Shop No 4, Mexico City Building, Satellite Market Naif Road, Deira Dubai, UAE (the +971 number). Page title reads as a blog.",
-   "last_read": "2026-11-07",
-   "not_checked_on": [
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ]
-  },
-  "mefa-industries": {
-   "url": "https://mefasolution.com/",
-   "ok": true,
-   "title": "MEFA Industries Pvt. Ltd. — EPC Solutions Since 1985",
-   "phones": [
-    "+92-42-35702290"
-   ],
-   "emails": [
-    "info@mefasolution.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "House No. 6, B-Block, Divine Garden, Main Airport Road, Lahore, Pakistan",
-   "note": "maintenance only mentioned within one project scope",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "multiline-engineering-co": {
-   "url": "https://multiline.com.pk/renewables.php",
-   "ok": true,
-   "title": "Multiline Generators in Pakistan",
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "netmetering"
-   ],
-   "address": "Lahore, Pakistan",
-   "phones": [],
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "nimir-energy-limited": {
-   "url": "https://nimir.com.pk/nimir-energy-ltd/",
-   "ok": true,
-   "title": "NIMIR ENERGY LTD - Nimir Group of Companies",
-   "phones": [
-    "+92 42 35926090",
-    "+92 42 35947700",
-    "+92 42 35926093",
-    "+92 42 35947703",
-    "+92 3044148792"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "netmetering",
-    "financing"
-   ],
-   "address": "122 – B, New Muslim Town Lahore – Pakistan.",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
-   "last_read": "2026-11-04"
-  },
-  "ningbo-green-light-energy": {
-   "url": "https://ngle.pk/",
-   "ok": true,
-   "title": "Best Solar Panel Company and Energy Solutions in Pakistan",
-   "phones": [
-    "+92 320 1111 225"
-   ],
-   "emails": [
-    "info@ngle.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "address": "11C, Block G, Gurmani Rd, Gulberg 2, Lahore",
-   "note": "each service verified with a quoted phrase (e.g. 'Solar material financing', 'solar-powered water pumps')",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "pantera-energy": {
-   "url": "https://panteraenergy.pk/",
-   "ok": true,
-   "title": "Pantera Energy – Solar Solution Company",
-   "phones": [
-    "+92 111 112 886"
-   ],
-   "emails": [
-    "contact@panteraenergy.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "maintenance",
-    "financing"
-   ],
-   "address": "12-A, XX Khayaban-e-Iqbal, DHA Phase 3",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "penta-h": {
-   "url": "https://pentahenergy.com/",
-   "ok": true,
-   "title": "Solar Company in Lahore and Multan | AEDB Certified EPC | PENTA-H",
-   "phones": [
-    "+92 301 8445040",
-    "+92 300 4276947",
-    "+92 300 0414276",
-    "+92 329 8761101"
-   ],
-   "emails": [
-    "info@pentahenergy.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "batteries",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "Plaza no 16, CC Commercial Block D, Bahria Town, Lahore",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "premier-energy": {
-   "url": "https://premierenergy.com.pk/solutions/",
-   "ok": true,
-   "title": "Solutions | Solar Solutions in Lahore and Islamabad",
-   "phones": [
-    "+92-322-4-234-235",
-    "0300-099-8-675",
-    "+92-300-0701669"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "netmetering",
-    "maintenance",
-    "financing"
-   ],
-   "address": "42 E/1, Ghalib Road, Gulberg III, Lahore, Pakistan",
-   "note": "home page not in search results; fetched /solutions/. Financing = SBP solar financing; maintenance from FAQ",
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "primage": {
-   "url": "https://primage.com.pk/",
-   "ok": true,
-   "title": "Primage Energy – Green Clean Energy",
-   "phones": [
-    "+92 311 1464900"
-   ],
-   "emails": [
-    "info@primage.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering"
-   ],
-   "address": "Hussain Complex 18KM Ferozpur Road, Lahore",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "resolv": {
-   "url": "https://resolvltd.com/",
-   "ok": true,
-   "title": "RESOLV | Industrial solar, storage and micro-grid engineering",
-   "phones": [
-    "0300 8705329",
-    "0331 7376583"
-   ],
-   "emails": [
-    "info@resolvltd.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "maintenance"
-   ],
-   "address": "Lake City Meadows Phase 1, Lahore",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "rs-energy": {
-   "url": "https://rsenergy.com.pk/",
-   "ok": true,
-   "title": "RS Energy — Best Solar Company in Pakistan",
-   "phones": [
-    "+92 311 1777 162"
-   ],
-   "emails": [
-    "sales@rsenergy.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "batteries",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "48, Abu Bakar Block, New Garden Town, Lahore",
-   "note": "email domain shown is rsenergy.com (not .com.pk)",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "samber-energy": {
-   "url": "https://www.samberenergy.com/",
-   "ok": true,
-   "title": "Samber Energy - Specialized Skills and Indepth Experience",
-   "phones": [
-    "+92 42 3531 1009",
-    "+92 333 458 1433",
-    "+92 324 469 3497",
-    "+92 321 426 4206"
-   ],
-   "emails": [
-    "info@samberenergy.com",
-    "sales@samberenergy.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "batteries"
-   ],
-   "address": "Office # 09, First Floor, Khalid Business Centre, Block H-3 Johar Town, Lahore, Pakistan",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "schnell-tech": {
-   "url": "https://schnellteck.com/",
-   "ok": true,
-   "title": "Schnell Teck",
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "maintenance",
-    "financing"
-   ],
-   "phones": [],
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "skyline-power-solution": {
-   "url": "https://skylinepower.pk/",
-   "ok": true,
-   "title": "Skyline Power Solution",
-   "services": [
-    "residential",
-    "commercial",
-    "netmetering",
-    "maintenance"
-   ],
-   "note": "no contact details on home page; page contains injected spam keywords (replica watches), possibly compromised site",
-   "phones": [],
-   "emails": [],
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "solace-energy": {
-   "url": "https://solacenergy.com/services/",
-   "ok": true,
-   "title": "Solar Solutions – Solace Energy",
-   "phones": [
-    "(92)42-3202-0468",
-    "(92)33-3455-1115",
-    "(92)33-4456-1115",
-    "(92)32-1434-6044"
-   ],
-   "emails": [
-    "contact@solacenergy.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri"
-   ],
-   "address": "4th Floor, Building 172 Main Boulevard DHA Phase 6, Lahore",
-   "last_check": {
-    "date": "2026-11-04",
-    "result": "not checked: no search result; not fetched"
-   },
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-02"
-  },
-  "solar-tech": {
-   "url": "https://solartech.com.pk/",
-   "ok": true,
-   "title": "Solar Tech Pvt. Ltd. | Established in 2005 – Pioneer Solar Power Generation Company in Pakistan",
-   "phones": [
-    "UAN 111-222-785",
-    "03015837777",
-    "0423-5226063"
-   ],
-   "emails": [
-    "info@solartech.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "batteries"
-   ],
-   "address": "Solar Tech House, Pine Avenue, Al-Hamd Gardens, Lahore",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "sunhance": {
-   "url": "https://www.sunhance.pk/residential-solar-installers-for-home-solar-systems/",
-   "ok": true,
-   "title": "Residential Solar Installation Services for Homes",
-   "phones": [
-    "+92 347 4710969",
-    "03-111-3333-80"
-   ],
-   "emails": [
-    "info@sunhance.pk"
-   ],
-   "services": [
-    "residential",
-    "batteries",
-    "netmetering",
-    "maintenance"
-   ],
-   "address": "H # 235/184, Saadat Colony, Johar Town, Lahore",
-   "note": "/solar-solutions/ not in search results; fetched residential page (site also has commercial.html and industrial.html project pages, not fetched)",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "sympl-energy": {
-   "url": "https://sympl.pk",
-   "ok": true,
-   "title": "Solar Company: #1 Solar System Company in Pakistan",
-   "phones": [
-    "0304 111 7675"
-   ],
-   "emails": [],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "batteries",
-    "maintenance"
-   ],
-   "address": "DHA-based per meta description; no full street address on page",
-   "note": "Listed URL /the-sympl-way/ was not in search results; home page read instead. Email obfuscated by Cloudflare. Footer service links point to '#'. Not parked/hacked/redirected. Net metering and financing not mentioned.",
-   "last_read": "2026-11-07",
-   "not_checked_on": [
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ]
-  },
-  "think-solar": {
-   "url": "https://thinksolar.pk/",
-   "ok": true,
-   "title": "Think solar for a Green Pakistan | renewable energy | solar panels",
-   "phones": [
-    "0300 3377321"
-   ],
-   "emails": [
-    "info@thinksolar.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "financing"
-   ],
-   "address": "73-T CCA, Phase 2 DHA, Lahore",
-   "note": "page also shows template placeholder info@website.com (omitted)",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "wateen-solutions": {
-   "url": "https://wateen.com/energy-solutions/",
-   "ok": true,
-   "title": "Solar Energy Solutions | Residential & Commercial PK",
-   "phones": [
-    "042-111-365-111"
-   ],
-   "emails": [
-    "info@wateen.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial"
-   ],
-   "address": "Main Walton Road, Opp. Bab-e-Pakistan, Walton Cantt, Lahore",
-   "note": "10 Nov: fetched page text showed no phones/emails/address (likely footer not captured; kept previous values) and no blupixel.ca/spam links",
-   "last_read": "2026-11-10",
-   "not_checked_on": [
-    "2026-11-16",
-    "2026-11-19"
-   ]
-  },
-  "zero-carbon": {
-   "url": "https://zerocarbon.com.pk/",
-   "ok": true,
-   "title": "Zero Carbon | Customised Solar Solution Providers in Pakistan",
-   "phones": [
-    "0311 1111926"
-   ],
-   "emails": [
-    "info@zerocarbon.com.pk"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering"
-   ],
-   "address": "Lahore Office: 76 H – Firdous Market Rd, Block H, near D Ground, Gulberg III, Lahore, 54000; Islamabad Office: 1st Floor, Dunya News, Plot 11, Sector G-7/1, Zero Point, Islamabad.",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
-  },
-  "zorays": {
-   "url": "https://zorays.com/",
-   "ok": true,
-   "title": "Zorays Solar Pakistan - Solar Net Metering Pioneer",
-   "phones": [
-    "0423 2030405",
-    "0423 2020320",
-    "0300 8163264",
-    "0324 8163264",
-    "0332 8163264",
-    "03111163264",
-    "0320 8163264"
-   ],
-   "emails": [
-    "sales@zorays.com"
-   ],
-   "services": [
-    "residential",
-    "commercial",
-    "industrial",
-    "agri",
-    "batteries",
-    "netmetering",
-    "financing"
-   ],
-   "address": "44 T, Civic Commercial Area Sector T DHA Phase 2, Lahore",
-   "not_checked_on": [
-    "2026-11-07",
-    "2026-11-10",
-    "2026-11-16",
-    "2026-11-19"
-   ],
-   "last_read": "2026-11-04"
+  "installer_sites": {
+    "alpha-renewables": {
+      "url": "https://alphasolar.com.pk/",
+      "ok": true,
+      "title": "#1 Solar Company in Pakistan | 1200 Installations nationwide",
+      "phones": [
+        "+92 343-3813810",
+        "042 35227135-36",
+        "+92 344-3813810",
+        "+92 342-3813810"
+      ],
+      "emails": [
+        "sales@alphasolar.com.pk",
+        "info@alphasolar.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "address": "703-Q Block, Phase-2, Johar Town, Lahore Pakistan",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "brisk-international": {
+      "url": "https://briskintl.com/",
+      "ok": true,
+      "title": "BRISK INTERNATIONAL (PVT). LTD – My WordPress Blog",
+      "phones": [
+        "+92 304 1119342",
+        "+92 423 5730150"
+      ],
+      "emails": [
+        "info@briskintl.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri"
+      ],
+      "address": "111-Y, PHASE III, DHA LAHORE",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "bs-engineering-and-construction-works": {
+      "url": "https://bsecw.com/",
+      "ok": true,
+      "title": "BS Solar – #1 Renewable Energy Consultant",
+      "phones": [
+        "+923 111 777 103",
+        "+92 42 35139166"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "maintenance"
+      ],
+      "note": "email Cloudflare-obfuscated; only a map link, no street address",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "cellsol-trade": {
+      "url": "https://cellsolgroup.com/",
+      "ok": true,
+      "title": "Solar Company in Lahore & Solar Panels in Pakistan",
+      "phones": [
+        "+92 304 1110 210",
+        "+92-301-1107520",
+        "+92-301-1107515",
+        "+92-310-4442583",
+        "+92-301-1107518",
+        "+92-304-011-1833"
+      ],
+      "emails": [
+        "info@cellsolgroup.com",
+        "huawei@cellsolgroup.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "batteries",
+        "maintenance"
+      ],
+      "address": "House # 31, St. # 14, Cavalry Ground Lahore, Punjab, Pakistan-54000.",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "drive-2-green": {
+      "url": "https://drive2green.com/",
+      "ok": true,
+      "title": "Drive2Green",
+      "phones": [
+        "0331-0402402"
+      ],
+      "emails": [
+        "sales@drive2green.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "Lahore Office: 359, Block G3, Johar Town, Lahore; Karachi Office: Building 57-C, Main 24th Commercial, Phase-2, DHA, Karachi",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "ds-global": {
+      "url": "https://dsgenergy.com.pk/solutions/industrial/",
+      "ok": true,
+      "title": "Industrial Solar Solutions - DSG Energy",
+      "phones": [
+        "+923-111-374-374",
+        "+92-42-32596000"
+      ],
+      "emails": [
+        "info@dsgenergy.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "address": "20 Tariq Block, Garden Town, Lahore - Pakistan",
+      "note": "Home page not in search results; read /solutions/industrial/ instead. Not parked, no spam, no cross-domain redirect. Maintenance from 'O&M and After Sales Services' label; BESS product link present but batteries not explicitly named so excluded. Footer copyright 2023. Services from site navigation, not verified page-by-page.",
+      "last_read": "2026-11-07",
+      "not_checked_on": [
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ]
+    },
+    "dynamic-renewables": {
+      "url": "https://dyre.com.pk/",
+      "ok": true,
+      "title": "dyre",
+      "phones": [
+        "+92 301 3937 111"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "netmetering"
+      ],
+      "address": "Plot # 8 Sikka Street, 8-Km Raiwinid Road Lahore",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "e-cube-solutions": {
+      "url": "https://ecubeltd.com/services/",
+      "ok": true,
+      "title": "Services - E Cube Solutions Ltd | Solar Company In Lahore",
+      "phones": [
+        "+923164500061",
+        "+924232172111",
+        "+924232173189"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "financing"
+      ],
+      "address": "E Cube Solutions Pvt Ltd CCA, Plot 6, 3rd Floor, Phase 5 D.H.A, Lahore",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "eco-cart": {
+      "url": "https://ecocart.energy/blogs/news/commercial-solar-services-in-pakistan",
+      "ok": true,
+      "title": "Commercial Solar in Pakistan: A Practical Guide for Businesses, Factories & Industrial Facilities",
+      "phones": [
+        "+92-300-0946946"
+      ],
+      "emails": [
+        "info@ecocart.energy"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering"
+      ],
+      "address": "19MB Level 1, Phase 6, DHA, Lahore",
+      "note": "/our-services/ and www.ecocart.energy/about both failed (client_error, retried); data from company blog page",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "elite-engineering": {
+      "url": "https://eliterenewables.com.pk/",
+      "ok": true,
+      "title": "Elite Renewables",
+      "phones": [
+        "+92-42-111-111-932",
+        "+92 213 5878680",
+        "+92 21 37297179"
+      ],
+      "emails": [
+        "info@eliterenewables.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "financing"
+      ],
+      "address": "Head Office: 182-D, Valencia Town, Lahore, Pakistan; Regional Office: Suite# 217, 2nd floor park tower Clifton Karachi",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "expert-solar-engineers": {
+      "url": "https://ese.com.pk/",
+      "ok": true,
+      "title": "Expert Solar Engineers – Solar Energy Company",
+      "phones": [
+        "+92 301-9590906"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "green-industrial-solutions": {
+      "url": "https://greenindsol.com/?page_id=8725",
+      "ok": true,
+      "title": "Solar – Green Industrial Solutions (Pvt) Limited",
+      "phones": [
+        "+92-42-35300015",
+        "(064) 332-1233"
+      ],
+      "services": [
+        "netmetering"
+      ],
+      "address": "104, Block-J, M.A. Johar Town, Lahore.",
+      "note": "net-metering packages 5-20KW with prices, quotes for 100KW-1MW on-grid; (064) number is from a tel link; email obfuscated. Batteries not clearly stated as offered, omitted",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "green-volts-energy": {
+      "url": "https://greenvolts.com.pk/",
+      "ok": false,
+      "error": "SERVER_ERROR: There was an error while fetching (target), failed twice",
+      "phones": [],
+      "emails": [],
+      "services": [],
+      "fail_streak": 2,
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": null
+    },
+    "hadron-solar": {
+      "url": "https://hadronsolar.pk/",
+      "ok": true,
+      "title": "Hadron Solar – Best solar solution company in Pakistan",
+      "phones": [
+        "+92 42 3524 0526",
+        "0300-4695695",
+        "0320-4444260"
+      ],
+      "emails": [
+        "info@hadronsolar.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "address": "326 Johar Avenue, New Campus Road, Lahore, Pakistan",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "hitech-networks": {
+      "url": "https://www.hnl.com.pk/products",
+      "ok": true,
+      "title": "Products | Diesel Generators, Solar & Energy Solutions | HNL | HNL Pakistan",
+      "phones": [
+        "+92-42-111-000-845"
+      ],
+      "emails": [
+        "info@hnl.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial"
+      ],
+      "note": "/products/solar not in search results; fetched /products. Lists Residential/Commercial/Industrial/Hybrid Solar; BESS only in nav. Offices: Lahore, Karachi, Islamabad (no street address)",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "inxol-technologies": {
+      "url": "https://www.inxol.com/energy/",
+      "ok": true,
+      "title": "INXOL ENERGY - Inxol Technologies",
+      "emails": [
+        "sales@inxol.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "Regus Business Center, The Enterprise Building, Multan Road, Lahore-Pakistan",
+      "phones": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "maxell-power": {
+      "url": "https://maxpower.com.pk",
+      "ok": true,
+      "title": "Max Power Solar Blog – Solar Energy Tips & Guides",
+      "phones": [
+        "+971 50 181 4274",
+        "0331 1114414",
+        "042 111 441 441",
+        "0330 8072213",
+        "0330 8072214"
+      ],
+      "emails": [],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "batteries",
+        "netmetering"
+      ],
+      "address": "Maxell Power Private LTD 203 D-II, Gulshan Ravi, Lahore, Punjab 54000 Pakistan",
+      "note": "Exact listed URL fetched. Not parked/hacked/redirected. Emails Cloudflare-obfuscated (2, unreadable). Page also lists a Dubai address: Shop No 4, Mexico City Building, Satellite Market Naif Road, Deira Dubai, UAE (the +971 number). Page title reads as a blog.",
+      "last_read": "2026-11-07",
+      "not_checked_on": [
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ]
+    },
+    "mefa-industries": {
+      "url": "https://mefasolution.com/",
+      "ok": true,
+      "title": "MEFA Industries Pvt. Ltd. — EPC Solutions Since 1985",
+      "phones": [
+        "+92-42-35702290"
+      ],
+      "emails": [
+        "info@mefasolution.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "House No. 6, B-Block, Divine Garden, Main Airport Road, Lahore, Pakistan",
+      "note": "maintenance only mentioned within one project scope",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "multiline-engineering-co": {
+      "url": "https://multiline.com.pk/renewables.php",
+      "ok": true,
+      "title": "Multiline Generators in Pakistan",
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "netmetering"
+      ],
+      "address": "Lahore, Pakistan",
+      "phones": [],
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "nimir-energy-limited": {
+      "url": "https://nimir.com.pk/nimir-energy-ltd/",
+      "ok": true,
+      "title": "NIMIR ENERGY LTD - Nimir Group of Companies",
+      "phones": [
+        "+92 42 35926090",
+        "+92 42 35947700",
+        "+92 42 35926093",
+        "+92 42 35947703",
+        "+92 3044148792"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "netmetering",
+        "financing"
+      ],
+      "address": "122 – B, New Muslim Town Lahore – Pakistan.",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
+      "last_read": "2026-11-04"
+    },
+    "ningbo-green-light-energy": {
+      "url": "https://ngle.pk/",
+      "ok": true,
+      "title": "Best Solar Panel Company and Energy Solutions in Pakistan",
+      "phones": [
+        "+92 320 1111 225"
+      ],
+      "emails": [
+        "info@ngle.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "address": "11C, Block G, Gurmani Rd, Gulberg 2, Lahore",
+      "note": "each service verified with a quoted phrase (e.g. 'Solar material financing', 'solar-powered water pumps')",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "pantera-energy": {
+      "url": "https://panteraenergy.pk/",
+      "ok": true,
+      "title": "Pantera Energy – Solar Solution Company",
+      "phones": [
+        "+92 111 112 886"
+      ],
+      "emails": [
+        "contact@panteraenergy.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "maintenance",
+        "financing"
+      ],
+      "address": "12-A, XX Khayaban-e-Iqbal, DHA Phase 3",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "penta-h": {
+      "url": "https://pentahenergy.com/",
+      "ok": true,
+      "title": "Solar Company in Lahore and Multan | AEDB Certified EPC | PENTA-H",
+      "phones": [
+        "+92 301 8445040",
+        "+92 300 4276947",
+        "+92 300 0414276",
+        "+92 329 8761101"
+      ],
+      "emails": [
+        "info@pentahenergy.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "batteries",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "Plaza no 16, CC Commercial Block D, Bahria Town, Lahore",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "premier-energy": {
+      "url": "https://premierenergy.com.pk/solutions/",
+      "ok": true,
+      "title": "Solutions | Solar Solutions in Lahore and Islamabad",
+      "phones": [
+        "+92-322-4-234-235",
+        "0300-099-8-675",
+        "+92-300-0701669"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "netmetering",
+        "maintenance",
+        "financing"
+      ],
+      "address": "42 E/1, Ghalib Road, Gulberg III, Lahore, Pakistan",
+      "note": "home page not in search results; fetched /solutions/. Financing = SBP solar financing; maintenance from FAQ",
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "primage": {
+      "url": "https://primage.com.pk/",
+      "ok": true,
+      "title": "Primage Energy – Green Clean Energy",
+      "phones": [
+        "+92 311 1464900"
+      ],
+      "emails": [
+        "info@primage.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering"
+      ],
+      "address": "Hussain Complex 18KM Ferozpur Road, Lahore",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "resolv": {
+      "url": "https://resolvltd.com/",
+      "ok": true,
+      "title": "RESOLV | Industrial solar, storage and micro-grid engineering",
+      "phones": [
+        "0300 8705329",
+        "0331 7376583"
+      ],
+      "emails": [
+        "info@resolvltd.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "maintenance"
+      ],
+      "address": "Lake City Meadows Phase 1, Lahore",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "rs-energy": {
+      "url": "https://rsenergy.com.pk/",
+      "ok": true,
+      "title": "RS Energy — Best Solar Company in Pakistan",
+      "phones": [
+        "+92 311 1777 162"
+      ],
+      "emails": [
+        "sales@rsenergy.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "batteries",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "48, Abu Bakar Block, New Garden Town, Lahore",
+      "note": "email domain shown is rsenergy.com (not .com.pk)",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "samber-energy": {
+      "url": "https://www.samberenergy.com/",
+      "ok": true,
+      "title": "Samber Energy - Specialized Skills and Indepth Experience",
+      "phones": [
+        "+92 42 3531 1009",
+        "+92 333 458 1433",
+        "+92 324 469 3497",
+        "+92 321 426 4206"
+      ],
+      "emails": [
+        "info@samberenergy.com",
+        "sales@samberenergy.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "batteries"
+      ],
+      "address": "Office # 09, First Floor, Khalid Business Centre, Block H-3 Johar Town, Lahore, Pakistan",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "schnell-tech": {
+      "url": "https://schnellteck.com/",
+      "ok": true,
+      "title": "Schnell Teck",
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "maintenance",
+        "financing"
+      ],
+      "phones": [],
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "skyline-power-solution": {
+      "url": "https://skylinepower.pk/",
+      "ok": true,
+      "title": "Skyline Power Solution",
+      "services": [
+        "residential",
+        "commercial",
+        "netmetering",
+        "maintenance"
+      ],
+      "note": "no contact details on home page; page contains injected spam keywords (replica watches), possibly compromised site",
+      "phones": [],
+      "emails": [],
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "solace-energy": {
+      "url": "https://solacenergy.com/services/",
+      "ok": true,
+      "title": "Solar Solutions – Solace Energy",
+      "phones": [
+        "(92)42-3202-0468",
+        "(92)33-3455-1115",
+        "(92)33-4456-1115",
+        "(92)32-1434-6044"
+      ],
+      "emails": [
+        "contact@solacenergy.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri"
+      ],
+      "address": "4th Floor, Building 172 Main Boulevard DHA Phase 6, Lahore",
+      "last_check": {
+        "date": "2026-11-04",
+        "result": "not checked: no search result; not fetched"
+      },
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-02"
+    },
+    "solar-tech": {
+      "url": "https://solartech.com.pk/",
+      "ok": true,
+      "title": "Solar Tech Pvt. Ltd. | Established in 2005 – Pioneer Solar Power Generation Company in Pakistan",
+      "phones": [
+        "UAN 111-222-785",
+        "03015837777",
+        "0423-5226063"
+      ],
+      "emails": [
+        "info@solartech.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "batteries"
+      ],
+      "address": "Solar Tech House, Pine Avenue, Al-Hamd Gardens, Lahore",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "sunhance": {
+      "url": "https://www.sunhance.pk/residential-solar-installers-for-home-solar-systems/",
+      "ok": true,
+      "title": "Residential Solar Installation Services for Homes",
+      "phones": [
+        "+92 347 4710969",
+        "03-111-3333-80"
+      ],
+      "emails": [
+        "info@sunhance.pk"
+      ],
+      "services": [
+        "residential",
+        "batteries",
+        "netmetering",
+        "maintenance"
+      ],
+      "address": "H # 235/184, Saadat Colony, Johar Town, Lahore",
+      "note": "/solar-solutions/ not in search results; fetched residential page (site also has commercial.html and industrial.html project pages, not fetched)",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "sympl-energy": {
+      "url": "https://sympl.pk",
+      "ok": true,
+      "title": "Solar Company: #1 Solar System Company in Pakistan",
+      "phones": [
+        "0304 111 7675"
+      ],
+      "emails": [],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "batteries",
+        "maintenance"
+      ],
+      "address": "DHA-based per meta description; no full street address on page",
+      "note": "Listed URL /the-sympl-way/ was not in search results; home page read instead. Email obfuscated by Cloudflare. Footer service links point to '#'. Not parked/hacked/redirected. Net metering and financing not mentioned.",
+      "last_read": "2026-11-07",
+      "not_checked_on": [
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ]
+    },
+    "think-solar": {
+      "url": "https://thinksolar.pk/",
+      "ok": true,
+      "title": "Think solar for a Green Pakistan | renewable energy | solar panels",
+      "phones": [
+        "0300 3377321"
+      ],
+      "emails": [
+        "info@thinksolar.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "financing"
+      ],
+      "address": "73-T CCA, Phase 2 DHA, Lahore",
+      "note": "page also shows template placeholder info@website.com (omitted)",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "wateen-solutions": {
+      "url": "https://wateen.com/energy-solutions/",
+      "ok": true,
+      "title": "Solar Energy Solutions | Residential & Commercial PK",
+      "phones": [
+        "042-111-365-111"
+      ],
+      "emails": [
+        "info@wateen.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial"
+      ],
+      "address": "Main Walton Road, Opp. Bab-e-Pakistan, Walton Cantt, Lahore",
+      "note": "10 Nov: fetched page text showed no phones/emails/address (likely footer not captured; kept previous values) and no blupixel.ca/spam links",
+      "last_read": "2026-11-10",
+      "not_checked_on": [
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ]
+    },
+    "zero-carbon": {
+      "url": "https://zerocarbon.com.pk/",
+      "ok": true,
+      "title": "Zero Carbon | Customised Solar Solution Providers in Pakistan",
+      "phones": [
+        "0311 1111926"
+      ],
+      "emails": [
+        "info@zerocarbon.com.pk"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering"
+      ],
+      "address": "Lahore Office: 76 H – Firdous Market Rd, Block H, near D Ground, Gulberg III, Lahore, 54000; Islamabad Office: 1st Floor, Dunya News, Plot 11, Sector G-7/1, Zero Point, Islamabad.",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    },
+    "zorays": {
+      "url": "https://zorays.com/",
+      "ok": true,
+      "title": "Zorays Solar Pakistan - Solar Net Metering Pioneer",
+      "phones": [
+        "0423 2030405",
+        "0423 2020320",
+        "0300 8163264",
+        "0324 8163264",
+        "0332 8163264",
+        "03111163264",
+        "0320 8163264"
+      ],
+      "emails": [
+        "sales@zorays.com"
+      ],
+      "services": [
+        "residential",
+        "commercial",
+        "industrial",
+        "agri",
+        "batteries",
+        "netmetering",
+        "financing"
+      ],
+      "address": "44 T, Civic Commercial Area Sector T DHA Phase 2, Lahore",
+      "not_checked_on": [
+        "2026-11-07",
+        "2026-11-10",
+        "2026-11-16",
+        "2026-11-19",
+        "2026-11-22"
+      ],
+      "last_read": "2026-11-04"
+    }
   }
- }
 }
