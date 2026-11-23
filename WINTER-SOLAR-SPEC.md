@@ -34,4 +34,4 @@ Unit tests cover hand-worked generation/money/battery/heat/payback/schedule case
 
 The shared city and system-size fields use a compact, unboxed row. Keep them legible on mobile and avoid stretching them across the page. This is a reviewable design preference from Syed's follow-up on 15 October 2026.
 
-Netlify runs Python 3.11. When editing `src/winter.py`, avoid backslash escapes inside f-string expressions (for example, use a literal `°` in an argument string instead of `\u00b0`). Run the build with a pre-3.12 Python interpreter if available; local Python 3.14 can accept syntax that Netlify rejects.
+The hosted build may run an older Python than your Mac (Netlify ran 3.11). When editing `src/winter.py`, avoid backslash escapes inside f-string expressions (for example, use a literal `°` in an argument string instead of `\u00b0`). Run the build with a pre-3.12 Python interpreter if available; local Python 3.14 can accept syntax that Netlify rejects.

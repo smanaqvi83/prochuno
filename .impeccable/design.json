@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T06:35:29.963214Z",
+  "title": "Design System: ProChuno",
+  "extensions": {
+    "colorMeta": {
+      "sun-orange": {
+        "role": "primary",
+        "displayName": "Burnt Sun Orange",
+        "canonical": "#C2410C",
+        "tonalRamp": [
+          "oklch(18% 0.091 45)",
+          "oklch(28% 0.113 45)",
+          "oklch(38% 0.134 45)",
+          "oklch(50% 0.159 45)",
+          "oklch(62% 0.155 45)",
+          "oklch(74% 0.13 45)",
+          "oklch(86% 0.104 45)",
+          "oklch(95% 0.085 45)"
+        ]
+      },
+      "call-amber": {
+        "role": "secondary",
+        "displayName": "Call Amber",
+        "canonical": "#F2A007",
+        "tonalRamp": [
+          "oklch(18% 0.086 75)",
+          "oklch(28% 0.106 75)",
+          "oklch(38% 0.126 75)",
+          "oklch(50% 0.15 75)",
+          "oklch(62% 0.146 75)",
+          "oklch(74% 0.122 75)",
+          "oklch(86% 0.098 75)",
+          "oklch(95% 0.08 75)"
+        ]
+      },
+      "whatsapp-green": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green",
+        "canonical": "#13793F",
+        "tonalRamp": [
+          "oklch(18% 0.07 155)",
+          "oklch(28% 0.086 155)",
+          "oklch(38% 0.102 155)",
+          "oklch(50% 0.122 155)",
+          "oklch(62% 0.119 155)",
+          "oklch(74% 0.099 155)",
+          "oklch(86% 0.08 155)",
+          "oklch(95% 0.065 155)"
+        ]
+      },
+      "valid-ink": {
+        "role": "tertiary",
+        "displayName": "Valid Green",
+        "canonical": "#166534",
+        "tonalRamp": [
+          "oklch(18% 0.065 150)",
+          "oklch(28% 0.08 150)",
+          "oklch(38% 0.095 150)",
+          "oklch(50% 0.112 150)",
+          "oklch(62% 0.11 150)",
+          "oklch(74% 0.091 150)",
+          "oklch(86% 0.073 150)",
+          "oklch(95% 0.06 150)"
+        ]
+      },
+      "capacity-ink": {
+        "role": "tertiary",
+        "displayName": "Capacity Teal",
+        "canonical": "#115E59",
+        "tonalRamp": [
+          "oklch(18% 0.043 190)",
+          "oklch(28% 0.053 190)",
+          "oklch(38% 0.063 190)",
+          "oklch(50% 0.075 190)",
+          "oklch(62% 0.073 190)",
+          "oklch(74% 0.061 190)",
+          "oklch(86% 0.049 190)",
+          "oklch(95% 0.04 190)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#14213D",
+        "tonalRamp": [
+          "oklch(18% 0.027 260)",
+          "oklch(28% 0.033 260)",
+          "oklch(38% 0.039 260)",
+          "oklch(50% 0.047 260)",
+          "oklch(62% 0.046 260)",
+          "oklch(74% 0.038 260)",
+          "oklch(86% 0.031 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#F7F9FC",
+        "tonalRamp": [
+          "oklch(18% 0.005 255)",
+          "oklch(28% 0.007 255)",
+          "oklch(38% 0.008 255)",
+          "oklch(50% 0.009 255)",
+          "oklch(62% 0.009 255)",
+          "oklch(74% 0.008 255)",
+          "oklch(86% 0.006 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page-level headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card names and H3."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Counts, dates and capacities in IBM Plex Mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 1px 2px rgb(20 33 61 / .06), 0 4px 14px rgb(20 33 61 / .06)",
+        "purpose": "Installer card on hover."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 4px 16px rgb(0 0 0 / .35)",
+        "purpose": "Status explainer tooltip."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for state transitions."
+      },
+      {
+        "name": "dur-micro",
+        "value": "120ms",
+        "purpose": "Press and hover feedback."
+      },
+      {
+        "name": "dur-short",
+        "value": "220ms",
+        "purpose": "Card shadow and border change."
+      },
+      {
+        "name": "dur-long",
+        "value": "420ms",
+        "purpose": "Larger reveals."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "gutter-24",
+        "value": "60rem"
+      },
+      {
+        "name": "gutter-16",
+        "value": "40rem"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Call Button",
+      "kind": "button",
+      "refersTo": "button-call",
+      "description": "Primary call-to-action; amber with dark ink.",
+      "html": "<button class=\"ds-btn ds-call\">Call now</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 .875rem/1 'Hanken Grotesk',system-ui,sans-serif;padding:12px 16px;border-radius:8px;border:1px solid #C5CEDB;background:transparent;color:#14213D;cursor:pointer}.ds-btn:hover{background:#EEF2F8}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2563EB;outline-offset:2px}.ds-call{background:#F2A007;border-color:#F2A007;color:#1C1403;font-weight:700}.ds-call:hover{background:#E19500;border-color:#E19500}"
+    },
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "WhatsApp contact action.",
+      "html": "<button class=\"ds-btn ds-wa\">WhatsApp</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 .875rem/1 'Hanken Grotesk',system-ui,sans-serif;padding:12px 16px;border-radius:8px;border:1px solid #C5CEDB;background:transparent;color:#14213D;cursor:pointer}.ds-btn:hover{background:#EEF2F8}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2563EB;outline-offset:2px}.ds-wa{background:#13793F;border-color:#13793F;color:#fff;font-weight:700}.ds-wa:hover{background:#0F6634;border-color:#0F6634}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet outlined secondary action.",
+      "html": "<button class=\"ds-btn ds-ghost\">View profile</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 .875rem/1 'Hanken Grotesk',system-ui,sans-serif;padding:12px 16px;border-radius:8px;border:1px solid #C5CEDB;background:transparent;color:#14213D;cursor:pointer}.ds-btn:hover{background:#EEF2F8}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2563EB;outline-offset:2px}.ds-ghost{color:#2B3A55}.ds-ghost:hover{border-color:#14213D;background:#EEF2F8}"
+    },
+    {
+      "name": "Status: Valid",
+      "kind": "chip",
+      "refersTo": "status-valid",
+      "description": "Certificate currently valid; filled pill with dot.",
+      "html": "<span class=\"ds-valid\">Valid</span>",
+      "css": ".ds-valid{display:inline-flex;align-items:center;font:600 .8125rem/1 'Hanken Grotesk',system-ui,sans-serif;padding:5px 10px;border-radius:999px;background:#DCFCE7;color:#166534}.ds-valid::before{content:'\\25CF';margin-right:6px;color:#16A34A;font-size:.75em}"
+    },
+    {
+      "name": "Status: Lapsed",
+      "kind": "chip",
+      "refersTo": "status-lapsed",
+      "description": "Certificate past its printed date; dashed outline.",
+      "html": "<span class=\"ds-lapsed\">Lapsed</span>",
+      "css": ".ds-lapsed{display:inline-flex;align-items:center;font:500 .8125rem/1 'Hanken Grotesk',system-ui,sans-serif;padding:5px 10px;border-radius:999px;border:1px dashed #5B6B82;color:#5B6B82}"
+    },
+    {
+      "name": "Capacity Chip",
+      "kind": "chip",
+      "refersTo": "chip-capacity",
+      "description": "Certified category/capacity tag.",
+      "html": "<span class=\"ds-cap\">Category C2</span>",
+      "css": ".ds-cap{display:inline-block;font:700 .8125rem/1.2 'Hanken Grotesk',system-ui,sans-serif;padding:4px 10px;border-radius:999px;background:#CCFBF1;color:#115E59}"
+    },
+    {
+      "name": "Installer Card",
+      "kind": "card",
+      "refersTo": "card-installer",
+      "description": "Flat white card, hairline border, shadow only on hover.",
+      "html": "<div class=\"ds-card\"><h3>Example Solar Co.</h3><p>Lahore</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:14px 24px;display:grid;gap:10px;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#2B3A55;transition:box-shadow .22s,border-color .22s}.ds-card:hover{box-shadow:0 1px 2px rgb(20 33 61/.06),0 4px 14px rgb(20 33 61/.06);border-color:#C5CEDB}.ds-card h3{margin:0;font-size:1.25rem;font-weight:600;color:#14213D}.ds-card p{margin:0}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text field with hairline border.",
+      "html": "<input class=\"ds-in\" placeholder=\"Search installers\">",
+      "css": ".ds-in{width:100%;padding:12px;border:1px solid #C5CEDB;border-radius:8px;background:#fff;color:#14213D;font:inherit}.ds-in:focus-visible{outline:2px solid #2563EB;outline-offset:2px}"
+    },
+    {
+      "name": "Top Nav",
+      "kind": "nav",
+      "description": "Sticky white bar with hairline underline; links underline in accent on hover.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Installers</a><a href=\"#\">Guides</a><a href=\"#\">Tools</a></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;padding:12px 0;border-bottom:1px solid #E3E8F0;background:#fff;font:500 .875rem/1 'Hanken Grotesk',system-ui,sans-serif}.ds-nav a{color:#2B3A55;text-decoration:none;padding-block:8px}.ds-nav a:hover{text-decoration:underline;text-decoration-color:#C2410C;text-underline-offset:.4em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Trusted Notice Board",
+    "overview": "A neighbourhood notice board for certified solar names: civic, approachable, and plain. The page is a cool grey sheet; each installer is a flat white card pinned to it with a hairline edge. Nothing is dressed up, because the product's claim is that it shows the official PPIB/AEDB record and nothing more.",
+    "keyCharacteristics": [
+      "Cool grey paper, navy ink, one burnt-orange accent; amber and green appear only on action buttons.",
+      "Flat by default; hairline rules (1px) do the structural work.",
+      "Status is a shape and a word, never colour alone.",
+      "Figures in IBM Plex Mono with tabular numerals.",
+      "Every text pair passes WCAG AA in both themes."
+    ],
+    "rules": [
+      {
+        "name": "The Status-Is-Not-Colour Rule",
+        "body": "\"Valid\" and \"Lapsed\" differ by shape and word (filled pill with dot vs dashed outline), never by colour alone. Do not restyle them so that colour is the only difference.",
+        "section": "colors"
+      },
+      {
+        "name": "The Action-Colours-Are-Actions Rule",
+        "body": "Amber means \"call\", green means \"WhatsApp\". Neither is used for decoration, status, or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Pen-Mark Rule",
+        "body": "Burnt Sun Orange is a thin accent (underlines, small badges). It never becomes a large fill or a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures-In-Mono Rule",
+        "body": "Numbers that are data (counts, kW, dates) use IBM Plex Mono with tabular numerals; prose numbers stay in the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sixty-Five Rule",
+        "body": "Unclassed paragraphs cap at 65ch; news items at 72ch.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Until-Touched Rule",
+        "body": "No resting shadows on cards or panels. A shadow means \"you are interacting with this\".",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let hairlines and the paper tints carry structure; keep resting surfaces flat.",
+      "Do keep text pairs at WCAG AA in both light and night themes; verify new colours before adding them.",
+      "Do show Valid vs Lapsed with both shape and wording (filled dot pill vs dashed outline).",
+      "Do use amber only for call actions and green only for WhatsApp.",
+      "Do use IBM Plex Mono with tabular numerals for counts, dates, and capacities.",
+      "Do keep touch targets comfortable on phones and design for slow connections (one font family plus a mono, no heavy imagery)."
+    ],
+    "donts": [
+      "Don't invent ratings, stars, review counts, \"verified\" badges, or testimonials; the design has no component for them on purpose.",
+      "Don't restyle certificate status into a different meaning or hand-set it; it comes from cert_status() at build time.",
+      "Don't use burnt orange as a large fill or a background.",
+      "Don't add resting shadows, gradients, or glass effects.",
+      "Don't rely on colour alone for any state.",
+      "Don't put Google ratings or Google-sourced content into the UI; link out instead."
+    ]
+  }
+}

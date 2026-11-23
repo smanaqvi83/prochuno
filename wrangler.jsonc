@@ -1,15 +1,23 @@
-// Cloudflare hosting: a Worker that only serves the static site in prochuno-site/.
-// Workers Builds runs `python3 build.py` (build command) and `npx wrangler deploy` (main)
-// or `npx wrangler versions upload` (other branches, which get a preview URL on the PR).
+// Cloudflare Workers static-assets hosting for prochuno.com.
+// Build: python3 build.py   Deploy: npx wrangler deploy
+// html_handling "none" keeps the exact .html URLs used by canonical tags and the sitemap;
+// worker.js maps "/" to index.html and redirects www to the apex.
 {
   "name": "prochuno",
-  "compatibility_date": "2026-10-01",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    { "pattern": "prochuno.com/*", "zone_name": "prochuno.com" },
+    { "pattern": "www.prochuno.com/*", "zone_name": "prochuno.com" }
+  ],
   "assets": {
     "directory": "./prochuno-site",
-    // Serve /page.html exactly as built: canonical tags, sitemap and links all use .html.
+    "binding": "ASSETS",
     "html_handling": "none",
-    "not_found_handling": "404-page"
-  },
-  "workers_dev": true,
-  "preview_urls": true
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
 }

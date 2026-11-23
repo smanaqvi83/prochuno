@@ -2,7 +2,7 @@
 
 A homeowner sends their requirement once; ProChuno passes it to up to three
 certified installers who are currently listed, and the homeowner compares three
-written quotes. The form posts to Netlify Forms (no backend, no database); the
+written quotes. The form posts to Web3Forms when a key is set in src/forms.json, otherwise Netlify Forms (see formcfg.py); the
 WhatsApp button carries the same answers so the desk still works if the form is
 not yet wired up.
 
@@ -16,7 +16,7 @@ Call build_pages(ctx) from build.py; ctx carries 'site', 'today' and 'cities'.
 import datetime
 import html
 
-import forms
+import formcfg
 
 FNAME = "get-quotes.html"
 THANKS_FNAME = "thanks-quote.html"
@@ -167,13 +167,14 @@ QUOTE_CSS = """<style>
 .quote-lead{max-width:78ch}
 .qd-steps{display:grid;gap:14px;grid-template-columns:1fr;margin:6px 0 0}
 @media (min-width:720px){.qd-steps{grid-template-columns:repeat(3,1fr)}}
-.qd-step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.qd-step{border:1px solid var(--line);border-radius:var(--radius-card,14px);padding:16px;background:var(--surface)}
 .qd-step b{display:block;font:800 .78rem/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .qd-step p{margin:0;font-size:.95rem}
 .quote-form{display:grid;gap:16px;min-width:0}
-.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.quote-form .field{display:grid;align-content:start;gap:6px}
+.quote-form .field>input,.quote-form .field>select,.quote-form .field>textarea{box-sizing:border-box;width:100%;min-height:46px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
 .quote-form .field>textarea{min-height:88px;resize:vertical}
-.quote-form fieldset{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0;display:grid;gap:14px;min-width:0}
+.quote-form fieldset{border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:16px;margin:0;display:grid;gap:14px;min-width:0}
 .quote-form legend{font:800 1.02rem/1.2 var(--font);padding:0 6px;color:var(--ink)}
 .q-row2{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:720px){.q-row2{grid-template-columns:1fr 1fr}}
@@ -181,7 +182,7 @@ QUOTE_CSS = """<style>
 .q-consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.95rem;line-height:1.5}
 .q-consent input{margin-top:.3em;width:20px;height:20px}
 .q-alt{margin-top:6px}
-.q-assure{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
+.q-assure{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-card,12px);background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
 </style>"""
 
 
@@ -200,6 +201,7 @@ def build_pages(ctx):
     ) + '<option value="Other city">Other city</option>'
 
     form = """{form_open}
+<p class="hidden-field"><label for="q-bot">Leave this field empty: <input id="q-bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <fieldset>
 <legend>What do you need?</legend>
 <div class="q-row2">
@@ -232,7 +234,7 @@ def build_pages(ctx):
 <p class="hint">One request, three installers. If the form does not work, use the WhatsApp button: it carries the same answers.</p>
 <p class="hint" id="q-form-note">Nothing is charged to you. ProChuno does not take a commission on your system and does not act as your agent.</p>
 </form>""".format(
-        form_open=forms.form_open("quote-request", "/" + THANKS_FNAME, 'id="quote-form" class="quote-form"'),
+        form_open=formcfg.form_open('quote-request', 'id="quote-form" class="quote-form"', '/' + THANKS_FNAME, site + THANKS_FNAME, 'New solar quote request'),
         wa_num=WA_NUM,
         need_field=_field(
             "need", "What do you need solar for?", '<select id="q-need" name="need"%REQ%>' + _options(NEEDS) + "</select>", required=True
@@ -266,7 +268,7 @@ def build_pages(ctx):
         ),
     )
 
-    inner = """<p class="crumb"><a href="index.html">Home</a> / Get 3 written quotes</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Get 3 written quotes</p>
 <header class="phead">
 <h1>Get three written quotes from certified installers</h1>
 <p class="note quote-lead">Send your details once. ProChuno passes your request to up to three solar installers that are currently listed in our directory for your city, so you can compare three written quotes for the same size and backup. Free for homeowners.</p>
@@ -318,7 +320,7 @@ def build_pages(ctx):
 <details class="faq"><summary>How many installers will contact me?</summary><p>Up to three. Keeping it to three means each one has a reason to quote properly, and you can actually compare what you get.</p></details>
 <details class="faq"><summary>How quickly will they call?</summary><p>Usually within a working day, but ProChuno does not control an installer's response time. If nobody has contacted you after two working days, message ProChuno on <a href="https://wa.me/{wa_num}" target="_blank" rel="noopener">WhatsApp</a> and we will follow up.</p></details>
 <details class="faq"><summary>Will I be added to a marketing list?</summary><p>Not by ProChuno. The installers who receive your request may follow up about your enquiry. Tell them to stop if you are not interested.</p></details>
-<details class="faq"><summary>Can I choose which installers see my request?</summary><p>Shortlist them yourself from the <a href="index.html#installers">directory</a> and contact them directly using the call and WhatsApp buttons on their profile. The quote desk is for people who would rather have three installers come to them.</p></details>
+<details class="faq"><summary>Can I choose which installers see my request?</summary><p>Shortlist them yourself from the <a href="/#installers">directory</a> and contact them directly using the call and WhatsApp buttons on their profile. The quote desk is for people who would rather have three installers come to them.</p></details>
 </section>
 
 <section class="guide-sources" aria-labelledby="qd-src-h">
@@ -337,7 +339,7 @@ def build_pages(ctx):
 <p class="note">Thank you. ProChuno will pass your request to up to three certified installers that are currently listed in your city. They will contact you on WhatsApp.</p>
 <p>If nobody has contacted you within two working days, message ProChuno on <a href="https://wa.me/{wa_num}" target="_blank" rel="noopener">WhatsApp</a> and we will follow up.</p>
 <p>While you wait: get a rough system size from the <a href="solar-calculator.html">size calculator</a>, check what a payback looks like under net billing with the <a href="tools/solar-payback-calculator.html">payback calculator</a>, and read the <a href="guides/choose-solar-installer.html">guide to choosing a solar installer</a> before you compare quotes.</p>
-<p><a class="btn" href="index.html">Back to ProChuno</a></p>
+<p><a class="btn" href="/">Back to ProChuno</a></p>
 </header>""".format(wa_num=WA_NUM)
 
     return [

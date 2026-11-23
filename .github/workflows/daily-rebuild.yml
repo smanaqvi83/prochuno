@@ -1,0 +1,26 @@
+# Rebuild the live site every night so Valid/Lapsed stays correct even when nothing is pushed.
+# build.py decides certificate status from the build date (Pakistan time); without a rebuild a
+# certificate whose date has passed would keep showing "Valid" until the next push.
+# Setup (once): Cloudflare dashboard > Workers & Pages > prochuno > Settings > Builds >
+# Deploy Hooks > create a hook for branch main, then add its URL as the repository secret
+# CF_DEPLOY_HOOK_URL (GitHub > Settings > Secrets and variables > Actions).
+name: Daily rebuild
+on:
+  schedule:
+    - cron: '7 19 * * *'   # 19:07 UTC = 00:07 Pakistan time
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Cloudflare build of main
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::CF_DEPLOY_HOOK_URL is not set, so the site was not rebuilt. See the setup note at the top of this file."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Cloudflare build triggered."

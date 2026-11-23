@@ -5,10 +5,13 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
-  (home, 33 city pages, ~576 installer profiles, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
-- **Netlify builds on every push to `main`** (see `netlify.toml`). Never commit `prochuno-site/` — it is gitignored.
-- Hosting is moving to Cloudflare (Workers static assets, `wrangler.jsonc`); see `docs/hosting-cloudflare.md`. Both hosts build with `python3 build.py`; keep `build.py` valid on Python 3.11 (Netlify) and 3.12 (Cloudflare, `.python-version`).
-- Domain DNS is on Spaceship's default nameservers (moved back from Netlify DNS so Spacemail works); the site is still hosted on Netlify. Email (Spacemail) MX/TXT records live in Spaceship DNS — never delete them.
+  (home, 11 city pages, ~798 installer profiles, guides and tools, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
+- **Cloudflare (Workers static assets) builds and deploys on every push to `main`** (see `wrangler.jsonc` and `worker.js`). Every other branch and PR gets a preview URL on `*.smanaqvi83.workers.dev`. Never commit `prochuno-site/` — it is gitignored.
+- DNS for prochuno.com is on Cloudflare (nameservers harmony/porter.ns.cloudflare.com; registrar is still Spaceship). The apex has a placeholder proxied A record (192.0.2.1) and `www` is a proxied CNAME; the Worker routes serve both, and `worker.js` redirects www to the apex. Email (Spacemail) MX, SPF, DKIM (`spacemail._domainkey`) and the autodiscover SRV live in Cloudflare DNS — never delete them.
+- **Nightly rebuild:** `.github/workflows/daily-rebuild.yml` calls a Cloudflare deploy hook (secret `CF_DEPLOY_HOOK_URL`) at 00:07 Pakistan time, so Valid/Lapsed is recomputed every day even when nothing is pushed.
+- **Certificate status lives in one place:** `cert_status()` and `STATUS_LABEL` at the top of `build.py` ('current' = Valid, 'historical' = Lapsed, from the printed validity date and the build date in Pakistan time). City pages reuse it with the `PAGE_GRACE_DAYS` cutoff. `on_latest_list()` flags records from an older PPIB list than the newest one for their category. Change the rule there, not in templates.
+- **MCP endpoint:** `https://prochuno.com/mcp` is served by `worker.js` (tools `search_installers`, `estimate_solar_size`). It reads `mcp-data.json`, which `build.py` writes from `src/data.json`. The data honesty rules apply to it: PPIB fields only, no ratings. Check: `python3 build.py && node src/mcp.check.mjs`.
+- Forms (review, quote-request) post to Web3Forms using the public key in `src/forms.json`; submissions are emailed to info@prochuno.com.
 
 ## Files you may edit
 | File | What it is | Rules |
@@ -46,7 +49,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - This requirement applies only to SEO/AEO/GEO work. Existing source-data, review, design and publishing rules continue to apply; routine news and unrelated work retain their existing workflows.
 
 ## IndexNow (Bing, Yandex)
-- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Netlify's `COMMIT_REF`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
+- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Cloudflare's `WORKERS_CI_COMMIT_SHA`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
 - Never delete or rename the `<KEY>.txt` key file the build writes, or change `KEY` without keeping the old file live.
 
 ## Agents in this repo

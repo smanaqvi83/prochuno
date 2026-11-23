@@ -52,10 +52,16 @@ def build_page(ctx):
         f'<li><time datetime="{d}">{_fdate(datetime.date.fromisoformat(d))}</time> &middot; {text} '
         f'<a href="{url}" target="_blank" rel="noopener">{pub}</a></li>'
         for d, text, pub, url in TIMELINE)
-    inner = f"""<p class="crumb"><a href="../index.html">Home</a> / Net metering and net billing</p>
+    last_d, last_text, last_pub, last_url = TIMELINE[-1]
+    latest = (f'<p class="note"><strong>Latest change we have recorded</strong> '
+              f'(<time datetime="{last_d}">{_fdate(datetime.date.fromisoformat(last_d))}</time>): {last_text} '
+              f'<a href="{last_url}" target="_blank" rel="noopener">{last_pub}</a>. '
+              f'<a href="#n-time-h">See all 2026 changes</a>.</p>')
+    inner = f"""<p class="crumb"><a href="/">Home</a> / Net metering and net billing</p>
 <header class="phead">
 <h1>Net metering and net billing in Pakistan</h1>
-<p class="note">How selling rooftop solar power to the grid works since NEPRA&rsquo;s 2026 rules, what it means for the size of your system, and how to apply. Rules last checked {_fdate(REVIEWED)}.</p>
+<p class="note">How selling rooftop solar power to the grid works since NEPRA&rsquo;s 2026 rules, what it means for the size of your system, and how to apply. Rules last checked <time datetime="{REVIEWED.isoformat()}">{_fdate(REVIEWED)}</time>.</p>
+{latest}
 </header>
 <div class="guide">
 <section class="guide-answer" aria-labelledby="n-answer-h">
@@ -99,7 +105,7 @@ def build_page(ctx):
 <h2 id="n-apply-h">How to apply</h2>
 <p>Your installer usually prepares and submits the application for you. The steps below are the usual sequence; your DISCO&rsquo;s own page and forms are the final word.</p>
 <ol class="checks">
-<li><strong>Choose an AEDB-certified installer.</strong> Grid-connected rooftop systems must be installed by an installer certified under the AEDB (Certification) Regulations, 2021. Check the certificate on their <a href="../index.html#installers">ProChuno profile</a> and confirm it with PPIB.</li>
+<li><strong>Choose an AEDB-certified installer.</strong> Grid-connected rooftop systems must be installed by an installer certified under the AEDB (Certification) Regulations, 2021. Check the certificate on their <a href="/#installers">ProChuno profile</a> and confirm it with PPIB.</li>
 <li><strong>Check your sanctioned load and transformer.</strong> Ask the DISCO whether your sanctioned load allows the system size you want and whether your transformer is still open to new solar connections.</li>
 <li><strong>Submit the application to your DISCO.</strong> It is commonly asked to include the application form, a copy of your CNIC, a recent paid electricity bill, the installer&rsquo;s certificate, equipment datasheets and a wiring diagram.</li>
 <li><strong>Pay the fees.</strong> A processing fee per kW was reported in April 2026 (see the timeline below), and the consumer pays for the meter and any connection work. Ask the installer which fees are already in the quote.</li>
@@ -147,6 +153,12 @@ def build_page(ctx):
 </section>
 </div>"""
     ld = [{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Net metering and net billing in Pakistan",
+        "url": canonical,
+        "dateModified": REVIEWED.isoformat(),
+    }, {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [

@@ -16,15 +16,14 @@ name, WhatsApp, notes, and consent to share with up to three installers.
 
 Two submission paths, deliberately both:
 
-1. **The form** posts to **Netlify Forms** as `quote-request`. Submissions appear under
-   *Site → Forms* in the Netlify dashboard and can be downloaded as CSV.
+1. **The form** posts to **Web3Forms** (key in `src/forms.json`). Each submission arrives as an
+   email to info@prochuno.com with the subject "New solar quote request".
 2. **The WhatsApp button** builds the same brief and opens a chat with ProChuno
    (+92 325 4967648). It works even if form detection is off.
 
-Verify form detection once after the first deploy: submit a test request and confirm it
-appears under *Forms*. If it does not, the WhatsApp path still works — but fix detection
-before spending on traffic (`data-netlify="true"` must survive the build; it does, because
-the page is written by `build.py`, not injected client-side).
+Verify once after any form change: submit a test request and confirm the email reaches
+info@prochuno.com. If it does not, the WhatsApp path still works — but fix the form
+before spending on traffic.
 
 ---
 
@@ -32,7 +31,7 @@ the page is written by `build.py`, not injected client-side).
 
 Do this once a day, in the morning. It takes about 20 minutes for the first ten leads.
 
-1. **Export.** Netlify → Forms → `quote-request` → *Download CSV*. Also check WhatsApp for
+1. **Export.** Collect the "New solar quote request" emails in info@prochuno.com (Web3Forms dashboard also lists them). Also check WhatsApp for
    requests that came through the button.
 2. **Shortlist.** For each request:
 

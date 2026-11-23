@@ -188,15 +188,15 @@ SOLAR_CSS = """<style>
 .worksheet-intro p,.worksheet-intro li{max-width:78ch}
 .q-print-head{display:none}
 .q-print-only{display:none}
-.worksheet-caveat{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
+.worksheet-caveat{margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-card,12px);background:var(--sun-soft);color:var(--ink);font-size:.9rem;line-height:1.5;max-width:78ch}
 .quote-form{display:grid;gap:16px;min-width:0}
 .q-quotes{display:grid;gap:14px;grid-template-columns:1fr;min-width:0}
-.q-quote{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}
+.q-quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:16px;display:grid;gap:12px;min-width:0}
 .q-quote>legend{font:800 1.05rem/1.2 var(--font);font-stretch:var(--wide);padding:0 6px;color:var(--ink)}
 .q-quote h3{font:700 .95rem/1.3 var(--font);color:var(--ink);margin:2px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .q-grid{display:grid;gap:12px;grid-template-columns:1fr;min-width:0}
 .q-quote .field{min-width:0}
-.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.q-quote .field>input,.q-quote .field>select,.q-quote .field>textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-card,10px);background:var(--surface);color:var(--ink)}
 .q-quote .field>textarea{min-height:82px;resize:vertical}
 .q-check{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;line-height:1.4;color:var(--ink)}
 .q-check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--link)}
@@ -214,7 +214,7 @@ SOLAR_CSS = """<style>
 .q-table ul{margin:0;padding-left:1.1em;display:grid;gap:3px}
 .q-col-label{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
 .guide{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:78ch;min-width:0}
-.guide-answer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.guide-answer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:18px;display:grid;gap:10px}
 .guide h2{font-size:1.35rem;margin-top:6px}
 .guide h3{font-size:1.05rem;margin-top:4px}
 .guide p{margin:0;max-width:72ch}
@@ -225,7 +225,7 @@ SOLAR_CSS = """<style>
 .guide-table thead th{background:var(--paper);font-weight:700}
 .guide-table tbody th{white-space:nowrap;font-weight:600}
 .guide-table tr:last-child th,.guide-table tr:last-child td{border-bottom:0}
-.guide-sources{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.guide-sources{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card,16px);padding:18px;display:grid;gap:10px}
 .guide-sources .srclist{margin:0}
 @media (min-width:720px){
   .q-quotes{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
@@ -272,7 +272,7 @@ def _worksheet_page(ctx):
         "quote inputs are not uploaded."
     )
     fieldsets = "".join(_quote_fieldset(n) for n in (1, 2, 3))
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Solar quote comparison</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Solar quote comparison</p>
 <div class="q-print-head"><p><strong>ProChuno &mdash; Solar quote comparison worksheet</strong></p><p>User-entered figures. ProChuno has not verified these quotes.</p></div>
 <header class="phead">
 <h1>Compare solar quotes side by side</h1>
@@ -340,7 +340,7 @@ def _guide_page(ctx):
         "itemized scope, model numbers, written warranties, certificate status, payment milestones "
         "and exclusions."
     )
-    inner = """<p class="crumb"><a href="../index.html">Home</a> / Choosing a solar installer</p>
+    inner = """<p class="crumb"><a href="/">Home</a> / Choosing a solar installer</p>
 <header class="phead">
 <h1>Choosing a solar installer in Pakistan</h1>
 <p class="note">A practical checklist for comparing written quotes, checking certificate status and agreeing payment stages before you sign.</p>
@@ -414,6 +414,7 @@ def _guide_page(ctx):
 <h2 id="g-cert-h">5. Check certificate status with the company and PPIB</h2>
 <p>Installers who connect rooftop systems to the grid must be certified under the AEDB (Certification) Regulations, 2021. The category limits the system size: C-1 covers any size, C-2 up to 500 kW and C-3 up to 250 kW. Ask for a copy of the current certificate and match the company name, category and certificate number.</p>
 <p>ProChuno&rsquo;s directory records the certificate number, category, the validity date printed on the PPIB list and the source list. The methodology page records the import date for those lists. That record is a snapshot, not live verification. The list ProChuno holds may be out of date, and a printed validity date can pass. Confirm the current certificate with the company and PPIB before you pay.</p>
+<p><a href="../tools/installer-certificate-check.html">Search the certificate records and see how to check one on PPIB&rsquo;s list</a>.</p>
 <p><a href="{ppib}" target="_blank" rel="noopener">PPIB certified installer lists</a> &middot; <a href="{aedb}" target="_blank" rel="noopener">AEDB (Certification) Regulations, 2021</a> &middot; <a href="../methodology.html">ProChuno methodology and source dates</a></p>
 </section>
 
@@ -440,7 +441,7 @@ def _guide_page(ctx):
 <section aria-labelledby="g-prochuno-h">
 <h2 id="g-prochuno-h">8. What ProChuno is and is not</h2>
 <p>ProChuno is an independent directory built from PPIB&rsquo;s published lists of installers certified under the AEDB (Certification) Regulations, 2021. A listing is a registry record, not a certification by ProChuno, a workmanship rating or an endorsement. ProChuno does not rank installers by quality and does not endorse a quote.</p>
-<p>Directory counts, categories and validity labels come from ProChuno&rsquo;s own import of those lists. The <a href="../methodology.html">methodology page</a> explains the sources, import dates, city and coverage rules, and how to report a correction. The <a href="../index.html#installers">installer directory</a> holds the individual records.</p>
+<p>Directory counts, categories and validity labels come from ProChuno&rsquo;s own import of those lists. The <a href="../methodology.html">methodology page</a> explains the sources, import dates, city and coverage rules, and how to report a correction. The <a href="/#installers">installer directory</a> holds the individual records.</p>
 </section>
 
 <section class="guide-sources" aria-labelledby="g-sources-h">
@@ -449,7 +450,7 @@ def _guide_page(ctx):
 <li><a href="{ppib}" target="_blank" rel="noopener">PPIB certified installer lists</a> for certificate numbers, categories, validity dates and source-list dates.</li>
 <li><a href="{aedb}" target="_blank" rel="noopener">AEDB (Certification) Regulations, 2021</a> for the certification categories and system-size limits.</li>
 <li><a href="../methodology.html">ProChuno methodology and sources</a> for how the directory imports and labels those lists.</li>
-<li><a href="../index.html#installers">ProChuno installer directory</a> for the individual records.</li>
+<li><a href="/#installers">ProChuno installer directory</a> for the individual records.</li>
 </ul>
 <p class="note">These are the references used by the directory. They are not endorsements of any installer or quote.</p>
 </section>
