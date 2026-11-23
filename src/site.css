@@ -526,3 +526,22 @@ button.btn{cursor:pointer}
 #splash{display:none}
 .splash-on #splash{display:grid;place-content:center;justify-items:center;gap:var(--space-sm);position:fixed;inset:0;z-index:700;background:var(--color-paper)}
 .splash-t{font:800 1.25rem/1 var(--font-display);color:var(--color-ink);letter-spacing:.01em}
+
+/* Dropdowns: where the browser supports customizable selects (Chromium 135+), the open list is drawn in the site's own
+   paper, ink and rule colours instead of the OS menu. Other browsers keep their native menu, which follows color-scheme. */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select, .winter .field > select { background-image: none; }
+  select::picker-icon { color: var(--color-muted); transition: rotate var(--dur-short) var(--ease-out); }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) {
+    background: var(--color-sheet); color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill);
+    padding: var(--space-2xs); margin-block: var(--space-2xs);
+    box-shadow: var(--card-shadow); max-block-size: min(320px, 50vh);
+  }
+  select option { padding: 10px var(--space-sm); border-radius: 4px; font: inherit; color: var(--color-ink); cursor: pointer; }
+  select option:hover, select option:focus-visible { background: var(--color-paper-2); outline: none; }
+  select option:checked { font-weight: 600; background: var(--color-paper-2); }
+  select option::checkmark { color: var(--color-accent); }
+}
