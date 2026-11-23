@@ -1,8 +1,4 @@
-/* Hallmark · shape: Register · genre: editorial · theme: Almanac (deal 2/3, seed directory-certified-solar-installers-4f45·24ea7362·2026-10-30·r0) · redesign: full
- * hero: Stage (head and finder left, the register's first rows on a sheet right) · nav: edge-aligned bar, wordmark, five links, one action · footer: ink panel, sources over links · imagery: the product (real register rows) · signature: the register itself, set as a printed sheet with mono figures
- * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P pass H pass E pass S pass R pass V pass · weakest: card rows on pages with many results stay dense, kept because the rows are the product */
-/* Hallmark · waive 37 · the fourth family is only the Urdu tagline's installed-font fallback and no webfont loads for it · the ProChuno wordmark carries an Urdu line that needs a Nastaliq face */
+/* ProChuno · Bazaar Signboard · cobalt enamel boards, chalk-white lettering, vermilion ruled borders; amber = call, green = WhatsApp. One family: Archivo (width axis). */
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -19,29 +15,31 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   /* Cool grey paper, navy ink, and a sun-orange accent (the brand's sun, darkened for contrast).
      All text pairs pass WCAG AA in both themes. */
-  --color-paper: #F7F9FC; --color-paper-2: #EEF2F8; --color-paper-3: #E2E8F2;
-  --color-ink: #14213D; --color-ink-2: #2B3A55; --color-muted: #5B6B82;
-  --color-rule: #E3E8F0; --color-rule-2: #C5CEDB;
-  --color-accent: #C2410C; --color-accent-2: #9A3412; --color-accent-ink: #FFFFFF; --color-focus: #2563EB;
+  --color-paper: #EEF1F6; --color-paper-2: #E3E8F1; --color-paper-3: #D5DCE8;
+  --color-ink: #0C1A33; --color-ink-2: #26344F; --color-muted: #55647C;
+  --color-rule: #D5DCE8; --color-rule-2: #B3BECF;
+  --color-accent: #B8281A; --color-accent-2: #8F1D12; --color-accent-ink: #FFFFFF; --color-focus: #12358A;
+  --board: #12358A; --board-2: #0C2766; --board-ink: #FFFFFF; --board-soft: #C9D6F5; --board-rule: #E5472F;
   --color-sheet: #FFFFFF;
   /* Conversion colours: calls amber, WhatsApp green, validity green, capacity teal.
      Shades picked so text on them passes WCAG AA (white on #16A34A and #D97706 does not). */
   --cta-call: #F2A007; --cta-call-2: #E19500; --cta-call-ink: #1C1403;
   --cta-wa: #13793F; --cta-wa-2: #0F6634; --cta-wa-ink: #FFFFFF;
-  --ok-bg: #DCFCE7; --ok-ink: #166534; --ok-dot: #16A34A;
+  --ok-bg: #D8F5E3; --ok-ink: #14532D; --ok-dot: #16A34A;
   --cap-bg: #CCFBF1; --cap-ink: #115E59;
   --card-shadow: 0 1px 2px rgb(20 33 61 / .06), 0 4px 14px rgb(20 33 61 / .06);
-  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", system-ui, sans-serif;
-  --radius-card: 12px; --radius-pill: 8px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
-  --tracking-display: -0.02em; --display-weight: 700;
+  --radius-card: 6px; --radius-pill: 4px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
+  --tracking-display: 0; --display-weight: 800;
 }
 /* Dark navy theme: applies only when the visitor picks it with the toggle (src/theme.js sets data-theme). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #0B1120; --color-paper-2: #111827; --color-paper-3: #1F2937;
+  --color-paper: #0A0F1C; --color-paper-2: #111827; --color-paper-3: #1F2937;
+  --board: #1B3C96; --board-2: #12306F; --board-soft: #B9C9F2; --board-rule: #F2A007;
   --color-ink: #F9FAFB; --color-ink-2: #E5E7EB; --color-muted: #9CA3AF;
   --color-rule: #1F2937; --color-rule-2: #374151;
   --color-accent: #F2A007; --color-accent-2: #F5B83A; --color-accent-ink: #1C1403; --color-focus: #F2A007;
@@ -506,3 +504,101 @@ button.btn{cursor:pointer}
 .navmenu-panel .navmenu-cta{grid-column:1/-1;display:grid;gap:2px;margin-top:8px;padding:12px 14px;border-radius:var(--radius-card);background:var(--color-paper-2)}
 .navmenu-cta strong{color:var(--color-accent)}
 .navmenu-cta span{font-size:var(--text-sm);font-weight:400;color:var(--color-muted)}
+
+/* ===== Bazaar Signboard layer =====
+   Boards are flat fields with a ruled inner border; lettering is Archivo narrowed with its width axis.
+   Calls stay amber, WhatsApp stays green, Valid/Lapsed keep filled-vs-dashed shape. */
+h1,h2,.brand,.nav a,.btn,.head h2,.card h3{font-stretch:78%}
+h1,h2,h3{font-weight:800;line-height:1.08}
+body{font-stretch:100%}
+.board{background:var(--board);color:var(--board-ink)}
+:focus-visible{outline-width:3px}
+.topbar :focus-visible,.hero :focus-visible,footer :focus-visible,.cmpbar :focus-visible{outline-color:#fff}
+
+/* Top bar: a cobalt board with the vermilion rule under it */
+.topbar{background:var(--board);color:var(--board-ink);border-bottom:4px solid var(--board-rule);margin-inline:calc(50% - 50vw);padding-inline:max(var(--gutter),calc(50vw - 600px))}
+.brand,.nav a,.navmenu>summary,.topcall{color:var(--board-ink)}
+.navmenu>summary{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-stretch:78%}
+.navmenu>summary:hover,.navmenu[open]>summary{text-decoration-color:var(--cta-call)}
+.navmenu-panel,.navmenu-panel a{color:var(--color-ink)}
+.navmenu-panel{border:2px solid var(--board);border-radius:var(--radius-card)}
+.brand{font-weight:800;font-size:1.5rem;letter-spacing:.01em;text-transform:uppercase}
+.brand b{color:var(--cta-call);font-weight:800}
+.brand-sub{color:var(--board-soft)}
+.lg-bg{fill:#fff} .lg-sun{fill:var(--board)} .lg-ray{stroke:var(--board)}
+.nav{font-size:var(--text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.nav a:hover{text-decoration-color:var(--cta-call)}
+.themetoggle{border:2px solid var(--board-soft);color:var(--board-ink);border-radius:var(--radius-pill)}
+.themetoggle:hover{background:var(--board-2)}
+.topbar .btn:not(.primary):not(.wa):not(.call){border-color:#fff;color:#fff}
+.topbar .btn:not(.primary):not(.wa):not(.call):hover{background:var(--board-2)}
+
+/* Controls: chunky painted tabs, 44px floor */
+.btn{min-height:44px;border:2px solid var(--color-ink);border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--color-ink)}
+.btn.primary,.btn.call,button.btn[type=submit]{border-color:var(--color-ink)}
+.btn.wa{border-color:var(--cta-wa-2)}
+.btn.ghost{border-color:var(--color-ink-2)}
+.qchip,.seg button,.info,.themetoggle,.reset,.sort select,.finder select,.search input{border-radius:var(--radius-pill)}
+.qchip{border:2px solid var(--color-ink-2);font-weight:700;padding:9px var(--space-sm);min-height:40px}
+.qchip[aria-pressed=true]{background:var(--board);border-color:var(--board);color:#fff}
+.seg button{min-height:40px;border-width:2px}
+
+/* Hero: the first board */
+.hero{background:var(--board);color:var(--board-ink);padding:var(--space-lg) var(--space-lg) var(--space-md);margin-top:var(--space-md);border-radius:var(--radius-card);outline:2px solid var(--board-rule);outline-offset:-10px;gap:var(--space-sm);position:relative}
+.hero{padding:calc(var(--space-lg) + 10px)}
+.hero h1{color:var(--board-ink);font-size:clamp(2rem,4.2vw + .8rem,3.75rem);text-transform:uppercase;font-stretch:72%;line-height:1;letter-spacing:.005em;text-wrap:balance}
+.hero .lede{color:var(--board-soft);font-size:1rem;max-width:68ch}
+.hero .lede a{color:#fff}
+.hero .factline,.hero .factline b{color:var(--board-soft)}
+.hero .factline b{color:#fff}
+.hero .quick-l{color:var(--board-soft)}
+.hero .qchip{background:transparent;border-color:var(--board-soft);color:#fff}
+.hero .qchip .n{color:var(--board-soft)}
+.hero .qchip:hover{border-color:#fff;background:var(--board-2)}
+.hero .qchip[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--board)}
+.finder .search input,.finder select{border:2px solid #fff;background:#fff;color:var(--color-ink);height:52px}
+.finder .btn{height:52px}
+.hero .finder .btn{background:var(--cta-call);border-color:var(--color-ink);color:var(--cta-call-ink)}
+.hero .ok-ic{stroke:var(--board)}
+@media (max-width:600px){.hero{padding:var(--space-lg) var(--space-md);outline-offset:-6px}}
+
+/* Section heads: painted lettering over a double rule */
+.head{border-top:0;border-bottom:4px double var(--board);padding:0 0 var(--space-xs);margin-bottom:var(--space-md)}
+.head h2,#installers .head h2{font-size:clamp(1.5rem,2vw + 1rem,2.25rem);text-transform:uppercase;font-stretch:72%;color:var(--board);letter-spacing:.01em}
+.head a{font-weight:700}
+#cities{background:var(--color-paper-2);border-radius:var(--radius-card)}
+.method{border-top:4px double var(--board)}
+.method h2,.panel h2{font-stretch:78%}
+
+/* Cards: each listing is a board with a ruled border */
+.card,.panel{border:2px solid var(--color-ink-2);border-radius:var(--radius-card);box-shadow:none;background:var(--color-sheet)}
+.card:hover{border-color:var(--board);box-shadow:var(--card-shadow)}
+.card h3{font-size:clamp(1.25rem,1vw + 1rem,1.5rem);font-weight:800;text-transform:uppercase;font-stretch:78%;color:var(--board);letter-spacing:.01em}
+.card h3 a:hover{text-decoration-color:var(--board-rule)}
+.card-foot{border-top:2px solid var(--color-rule-2)}
+.actions .btn{min-height:48px;font-size:var(--text-md)}
+.chip{border-radius:2px;border:1px solid var(--color-rule-2)}
+.chip b,.qchip .n,.num,.latest time,.news-item time,.factline b{font-family:var(--font-body);font-variant-numeric:tabular-nums;font-weight:700}
+.chip[class*="cat-"]{border-radius:2px}
+.status{border-radius:2px;text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.status.current,.status.historical{border-radius:2px;padding:5px 9px}
+.citytiles a{border-top:2px solid var(--color-ink-2)}
+.citytiles b{font-weight:800;text-transform:uppercase;font-stretch:78%;font-size:var(--text-lg);color:var(--board)}
+.news-item,details.faq,.latest li,.facts div{border-top-width:1px}
+.phead h1{text-transform:uppercase;font-stretch:72%;color:var(--board);line-height:.95}
+.cmpbar{background:var(--board)}
+dialog.cmpdlg{border-color:var(--board)}
+.hlp-top,.pv-toast{background:var(--board)}
+.hlp-launch svg{color:var(--board)}
+
+/* Footer: the last board */
+footer{background:var(--board);color:var(--board-soft);border-radius:var(--radius-card);outline:2px solid var(--board-rule);outline-offset:-10px;padding:calc(var(--space-xl) + 6px)}
+footer a,footer strong{color:#fff}
+footer a{text-decoration-color:var(--board-rule)}
+@media (max-width:640px){footer{padding:var(--space-xl) var(--space-md)}}
+:root[data-theme="dark"] .hero .finder .btn{border-color:#fff}
+:root[data-theme="dark"] .head,:root[data-theme="dark"] .method{border-bottom-color:var(--board-rule);border-top-color:var(--board-rule)}
+:root[data-theme="dark"] .head h2,:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .citytiles b,:root[data-theme="dark"] .phead h1{color:var(--board-soft)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .panel{border-color:var(--color-rule-2)}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+@media (max-width:560px){.brand{font-size:1.25rem}.topbar{gap:var(--space-xs)}.topbar .btn{padding-inline:10px;letter-spacing:.02em;font-size:.8125rem}}
