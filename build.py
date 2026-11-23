@@ -379,7 +379,7 @@ JS = r'''
 })();
 </script>'''
 
-def quick_chips(home, rs):
+def quick_chips(home, rs, city=None):
     """One-tap filters under the search bar. Each sets an existing rail control, so the
     list filters through the same code as the sidebar."""
     btn = lambda attrs, label: f'<button type="button" class="qchip" {attrs} aria-pressed="false">{label}</button>'
@@ -387,6 +387,7 @@ def quick_chips(home, rs):
     chips = [btn(f'data-city="{E(c)}"', f'{E(c)} <span class="n">({cities[c]})</span>') for c in top]
     nv = sum(1 for r in rs if r['status'] == 'current')
     if nv: chips.append(btn('data-status="current"', f'Valid certificates only <span class="n">({nv})</span>'))
+    if city == 'Lahore': chips.append(f'<a class="qchip" href="{dha_lahore.FNAME}">DHA list</a>')
     if not chips: return ''
     return f'<div class="quick" role="group" aria-label="Quick filters"><span class="quick-l">Popular:</span>{"".join(chips)}</div>'
 
@@ -691,7 +692,7 @@ def city_page(c):
   <p class="lede"><a href="#installers">{len(rs)} solar installer{'s' if len(rs)>1 else ''} in {E(c)}</a> from PPIB’s certified installer lists. Compare certificates and validity dates, then call or WhatsApp them directly.</p>
   {finder(city=c)}
   <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></span></p>
-  {quick_chips(False, rs)}
+  {quick_chips(False, rs, c)}
 </header>
 <main>
 {quote_cta(c)}
@@ -747,8 +748,9 @@ def profile(r, others):
            **({"aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":cnt,"bestRating":5,"worstRating":1}} if cnt else {})},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},*([{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"}] if c in page_cities else []),{"@type":"ListItem","position":3 if c in page_cities else 2,"name":name,"item":url}]},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
-    title = f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno'
-    desc = f'{name}: solar installer in {c} on PPIB/AEDB certified list {r["cat"]} ({CATTXT[r["cat"]]}), ' + ('certificate validity date passed; ask for renewal. ' if r['status'] != 'current' else 'certificate valid. ') + f'Certificate {r["cert"]}, address, phone and WhatsApp.'
+    title = next(t for t in (f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno', f'{name}, {c} | Solar installer | ProChuno', f'{name}, {c} | ProChuno', f'{name} | ProChuno') if len(t) <= 60 or t.endswith(f'{name} | ProChuno'))
+    _st = 'certificate valid' if r['status'] == 'current' else 'validity date passed'
+    desc = next(d for d in (f'{name}, {c}: PPIB/AEDB certified solar installer ({r["cat"]}), {_st}. Certificate {r["cert"]}, address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer ({r["cat"]}), {_st}. Address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer, {_st}. Phone and WhatsApp.') if len(d) <= 158 or d.endswith('Phone and WhatsApp.'))
     sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {STATUS_LABEL[o["status"]].lower()}</span></a></li>' for o in others)
     acts = (f'<a class="btn call" href="{tel(r["nums"][0])}">{PHONE_IC}Call</a>' if r['nums'] else '') + (f'<a class="btn wa" href="{wa(r)}" target="_blank" rel="noopener">{WAICON}WhatsApp</a>' if r['wa'] else '') + f'<a class="btn ghost" href="{maps(r)}" target="_blank" rel="noopener">{PIN_IC}Reviews and map on Google</a>'
     body = f'''<div class="wrap">
