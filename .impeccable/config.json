@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "prochuno-site/guides/dha-lahore-approved-solar-companies.html"
+        ],
+        "createdAt": "2026-11-23T06:52:53.859Z",
+        "reason": "Assistant: false positive. site.css heading tracking is -0.02em (min -0.04em); headings render normally in screenshot"
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "prochuno-site/guides/choose-solar-installer.html"
+        ],
+        "createdAt": "2026-11-23T06:52:53.886Z",
+        "reason": "Assistant: false positive. site.css heading tracking is -0.02em (min -0.04em); headings render normally in screenshot"
+      }
+    ]
+  }
+}

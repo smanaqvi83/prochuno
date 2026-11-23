@@ -148,8 +148,7 @@ h3{font-size:var(--text-lg)}
 .finder select{flex:0 1 240px;height:48px;min-width:0;padding:var(--space-sm);border:var(--rule-hair) solid var(--color-muted);border-radius:var(--radius-pill);background:var(--color-sheet);color:var(--color-ink)}
 .finder .btn{flex:0 0 auto;height:48px;padding:0 var(--space-lg);font-weight:600}
 .factline{display:flex;gap:var(--space-xs);align-items:flex-start;font-size:var(--text-xs);color:var(--color-muted);max-width:none}
-.ok-ic{flex:none;width:16px;height:16px;margin-top:1px;fill:var(--ok-dot);stroke:#fff;border-radius:50%;animation:okpulse 2.4s var(--ease-out) infinite}
-@keyframes okpulse{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--ok-dot) 45%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ok-ic{flex:none;width:16px;height:16px;margin-top:1px;fill:var(--ok-dot);stroke:#fff;border-radius:50%}
 /* Quick filter chips */
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs)}
 .quick-l{font:500 var(--text-xs)/1 var(--font-display);color:var(--color-muted);margin-right:var(--space-2xs)}
