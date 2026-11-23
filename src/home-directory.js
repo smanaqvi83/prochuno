@@ -343,6 +343,8 @@
       if (!dataSrc) { renderError(); return; }
       loading = true;
       setStatus('Loading all ' + total + ' installers\u2026');
+      var tpl = document.getElementById('sunload-tpl');
+      if (tpl && statusEl) statusEl.insertBefore(tpl.content.cloneNode(true), statusEl.firstChild);
       setBusy(true);
       // Cache the promise; clear it on failure so "Try again" refetches.
       dataPromise = dataPromise || fetch(dataSrc).then(function (res) {

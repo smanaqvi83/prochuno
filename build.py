@@ -558,10 +558,22 @@ def methodology_html(p, full=False):
 </div>
 </div>'''
 
+SUNLOAD_SVG = '''<svg class="sunload" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+<g class="sl-sun"><g class="sl-rays" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round"><path d="M100 14v8M100 78v8M64 50h-8M144 50h-8M74.5 24.5l-5.7-5.7M131.2 81.2l-5.7-5.7M125.5 24.5l5.7-5.7M68.8 81.2l5.7-5.7"/></g><circle cx="100" cy="50" r="15" fill="var(--color-accent)"/></g>
+<g class="sl-beams" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M88 70l-8 18M100 72v16M112 70l8 18"/></g>
+<path d="M62 90h76l14 27H48z" fill="var(--color-ink)"/>
+<path d="M85 90l-6 27M113 90l6 27M55 103.5h90" stroke="var(--color-paper)" stroke-width="1.5" fill="none"/>
+<rect x="50" y="127" width="100" height="14" rx="3" fill="none" stroke="var(--color-ink)" stroke-width="2.5"/>
+<rect class="sl-fill" x="54" y="131" width="92" height="6" rx="1.5" fill="var(--cap-ink)"/>
+</svg>'''
+SPLASH = ('<div id="splash" role="status" aria-label="Loading ProChuno">' + SUNLOAD_SVG + '<p class="splash-t">ProChuno</p></div>'
+  '<script>(function(){try{if(sessionStorage.getItem("pc-splash")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;sessionStorage.setItem("pc-splash","1")}catch(e){return}var d=document.documentElement,t=Date.now();d.classList.add("splash-on");function off(){d.classList.remove("splash-on")}function done(){setTimeout(off,Math.max(0,900-(Date.now()-t)))}if(document.readyState==="complete")done();else addEventListener("load",done);setTimeout(off,1600)})();</script>'
+  '<template id="sunload-tpl">' + SUNLOAD_SVG.replace('class="sunload"','class="sunload sm"') + '</template>')
+
 def home_body(p='', home_json=''):
     latest, news = latest_and_news()
     faq = '\n'.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
-    return f'''<div class="wrap">
+    return f'''{SPLASH}<div class="wrap">
 {nav(p)}
 <header class="hero">
   <h1>Find solar companies and installers in Pakistan</h1>
