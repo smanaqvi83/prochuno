@@ -52,10 +52,16 @@ def build_page(ctx):
         f'<li><time datetime="{d}">{_fdate(datetime.date.fromisoformat(d))}</time> &middot; {text} '
         f'<a href="{url}" target="_blank" rel="noopener">{pub}</a></li>'
         for d, text, pub, url in TIMELINE)
+    last_d, last_text, last_pub, last_url = TIMELINE[-1]
+    latest = (f'<p class="note"><strong>Latest change we have recorded</strong> '
+              f'(<time datetime="{last_d}">{_fdate(datetime.date.fromisoformat(last_d))}</time>): {last_text} '
+              f'<a href="{last_url}" target="_blank" rel="noopener">{last_pub}</a>. '
+              f'<a href="#n-time-h">See all 2026 changes</a>.</p>')
     inner = f"""<p class="crumb"><a href="/">Home</a> / Net metering and net billing</p>
 <header class="phead">
 <h1>Net metering and net billing in Pakistan</h1>
-<p class="note">How selling rooftop solar power to the grid works since NEPRA&rsquo;s 2026 rules, what it means for the size of your system, and how to apply. Rules last checked {_fdate(REVIEWED)}.</p>
+<p class="note">How selling rooftop solar power to the grid works since NEPRA&rsquo;s 2026 rules, what it means for the size of your system, and how to apply. Rules last checked <time datetime="{REVIEWED.isoformat()}">{_fdate(REVIEWED)}</time>.</p>
+{latest}
 </header>
 <div class="guide">
 <section class="guide-answer" aria-labelledby="n-answer-h">
@@ -147,6 +153,12 @@ def build_page(ctx):
 </section>
 </div>"""
     ld = [{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Net metering and net billing in Pakistan",
+        "url": canonical,
+        "dateModified": REVIEWED.isoformat(),
+    }, {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
