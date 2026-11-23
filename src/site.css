@@ -506,3 +506,37 @@ button.btn{cursor:pointer}
 .navmenu-panel .navmenu-cta{grid-column:1/-1;display:grid;gap:2px;margin-top:8px;padding:12px 14px;border-radius:var(--radius-card);background:var(--color-paper-2)}
 .navmenu-cta strong{color:var(--color-accent)}
 .navmenu-cta span{font-size:var(--text-sm);font-weight:400;color:var(--color-muted)}
+
+/* ===== Option B · Split-Flap Concourse: dark departure board, condensed caps, amber lamps. Barlow Semi Condensed. ===== */
+:root,:root[data-theme="dark"]{color-scheme:dark;--font-display:"Barlow Semi Condensed",ui-sans-serif,system-ui,sans-serif;--font-body:"Barlow Semi Condensed",ui-sans-serif,system-ui,sans-serif;--font-outlier:"Barlow Semi Condensed",ui-sans-serif,system-ui,sans-serif;
+  --color-paper:#0D1015;--color-paper-2:#161A21;--color-paper-3:#202631;--color-sheet:#151920;--color-ink:#F4F5F7;--color-ink-2:#DCE0E6;--color-muted:#A3ABB8;--color-rule:#2A313C;--color-rule-2:#4A5463;
+  --color-accent:#F2A007;--color-accent-2:#F5B83A;--color-accent-ink:#1C1403;--color-focus:#F2A007;--ok-bg:#12331F;--ok-ink:#6EE7A0;--ok-dot:#6EE7A0;--cap-bg:#1B2530;--cap-ink:#CFE3F5;
+  --radius-card:3px;--radius-pill:3px;--tracking-display:.01em;--display-weight:700;--card-shadow:none}
+body{font-size:1.0625rem}
+h1,h2,h3,.brand,.btn,.nav a,.navmenu>summary,.status,.qchip{text-transform:uppercase;letter-spacing:.04em}
+.topbar{background:#000;border-bottom:3px solid var(--color-accent);margin-inline:calc(50% - 50vw);padding-inline:max(var(--gutter),calc(50vw - 600px))}
+.brand{color:#fff;font-weight:800}.brand b{color:var(--color-accent)}
+.hero{background:var(--color-sheet);border:2px solid var(--color-rule-2);border-radius:3px;padding:var(--space-lg)}
+.hero h1{font-size:clamp(1.875rem,3.4vw + 1rem,3.25rem);font-weight:800;color:#fff}
+.finder .search input,.finder select{background:#0D1015;border:2px solid var(--color-rule-2);color:#fff;border-radius:3px;height:50px}
+.head{border-top:0;border-bottom:2px solid var(--color-rule-2)}
+.head h2,#installers .head h2{color:var(--color-accent);font-size:1.125rem;font-weight:700}
+.card,.panel{background:var(--color-sheet);border:1px solid var(--color-rule-2);border-radius:3px;box-shadow:none}
+.card:hover{border-color:var(--color-accent);box-shadow:none}
+.card h3{color:#fff;font-size:1.25rem;font-weight:700}
+.status{border-radius:3px;font-weight:700}
+.status.current{background:var(--ok-bg);border:1px solid var(--ok-dot)}
+.status.historical{border:1px dashed #F87171;color:#F87171}
+.chip,.chip[class*="cat-"],.qchip,.seg button{border-radius:3px}
+.chip b,.qchip .n,.num,.factline b,.latest time,.news-item time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--color-accent)}
+.btn{border-radius:3px;min-height:44px;font-weight:700;border:2px solid var(--color-rule-2);color:#fff}
+.btn.primary,.btn.call,button.btn[type=submit]{border-color:var(--color-accent);color:var(--cta-call-ink)}
+.btn.wa{color:#fff;border-color:var(--cta-wa)}
+.qchip[aria-pressed=true],.seg button[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.citytiles a{border-top:1px solid var(--color-rule-2)}
+.citytiles b{color:#fff;text-transform:uppercase;font-weight:700}
+.themetoggle{display:none}
+footer{background:#000;border:2px solid var(--color-rule-2);color:var(--color-muted)}
+.cmpbar{background:#000;border-top:2px solid var(--color-accent)}
+.hlp-top,.pv-toast{background:#000}
+.search input,.rail select,.calc input,.calc select{background:#0D1015;color:#fff;border-color:var(--color-rule-2)}
