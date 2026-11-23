@@ -545,3 +545,16 @@ button.btn{cursor:pointer}
   select option:checked { font-weight: 600; background: var(--color-paper-2); }
   select option::checkmark { color: var(--color-accent); }
 }
+
+/* Page transition: opening an installer, city or guide slides the new page in over the old one.
+   Cross-document View Transitions (Chromium 126+, Safari 18.2+); other browsers navigate as before.
+   Short on purpose (about 0.25s): it never delays the page, and reduced-motion visitors get none. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: pt-out 160ms var(--ease-in) both; }
+  ::view-transition-new(root) { animation: pt-in 260ms var(--ease-out) both; }
+  @keyframes pt-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes pt-in { from { opacity: 0; transform: translateY(14px); } }
+  .card { transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .card:active { transform: scale(.992); }
+}
