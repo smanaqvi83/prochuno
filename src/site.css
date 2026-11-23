@@ -506,3 +506,31 @@ button.btn{cursor:pointer}
 .navmenu-panel .navmenu-cta{grid-column:1/-1;display:grid;gap:2px;margin-top:8px;padding:12px 14px;border-radius:var(--radius-card);background:var(--color-paper-2)}
 .navmenu-cta strong{color:var(--color-accent)}
 .navmenu-cta span{font-size:var(--text-sm);font-weight:400;color:var(--color-muted)}
+
+/* ===== Option A · Meter-Bill Sheet: ruled boxes, table-header bars, stamped status. Public Sans. ===== */
+:root{--font-display:"Public Sans",ui-sans-serif,system-ui,sans-serif;--font-body:"Public Sans",ui-sans-serif,system-ui,sans-serif;--font-outlier:"Public Sans",ui-sans-serif,system-ui,sans-serif;
+  --color-paper:#EEF1F5;--color-paper-2:#E2E7EF;--color-ink:#0F1F2E;--color-ink-2:#27394B;--color-muted:#4F5F72;--color-rule:#C3CCD8;--color-rule-2:#8D9BAE;
+  --color-accent:#B42318;--color-accent-2:#8E1B12;--board:#0B3C5D;--radius-card:0;--radius-pill:2px;--tracking-display:0;--display-weight:800}
+.topbar{background:#fff;border-bottom:3px solid var(--board);border-top:8px solid var(--board);margin-inline:calc(50% - 50vw);padding-inline:max(var(--gutter),calc(50vw - 600px))}
+.brand{text-transform:uppercase;letter-spacing:.02em;font-weight:800}
+.nav a,.navmenu>summary{font-weight:700;text-transform:uppercase;font-size:.8125rem;letter-spacing:.04em}
+.hero{background:#fff;border:2px solid var(--color-ink);padding:var(--space-lg);position:relative}
+.hero::before{content:"OFFICIAL PPIB / AEDB RECORD · CHECKED EVERY BUILD";display:block;margin:calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) var(--space-md);padding:7px var(--space-lg);background:var(--board);color:#fff;font:700 .75rem/1.2 var(--font-body);letter-spacing:.1em}
+.hero h1{font-size:clamp(1.75rem,2.6vw + 1rem,2.75rem);font-weight:800;text-transform:none}
+.finder .search input,.finder select{border:2px solid var(--color-ink);border-radius:0;height:50px}
+.head{border-top:0;background:var(--board);color:#fff;padding:8px var(--space-md);margin-bottom:var(--space-md)}
+.head h2,#installers .head h2{color:#fff;font-size:.9375rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.head a{color:#fff}
+.card,.panel{border:2px solid var(--color-ink);border-radius:0;box-shadow:none}
+.card:hover{background:#F8FAFC;border-color:var(--board);box-shadow:none}
+.card h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.0625rem}
+.card-foot{border-top:1px dashed var(--color-rule-2)}
+.status{border-radius:0;text-transform:uppercase;letter-spacing:.06em;font-weight:800;border:2px solid currentColor;transform:rotate(-1.5deg)}
+.status.current{background:transparent;color:var(--ok-ink)}
+.status.historical{border-style:dashed}
+.chip,.chip[class*="cat-"],.qchip,.seg button{border-radius:0}
+.btn{border-radius:0;min-height:44px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border:2px solid var(--color-ink)}
+.citytiles a{border-top:2px solid var(--color-ink)}
+.citytiles b{text-transform:uppercase;font-weight:800}
+footer{background:var(--board);border-radius:0}
+.cmpbar,.hlp-top,.pv-toast{background:var(--board)}
