@@ -26,7 +26,7 @@ const TOOLS = [
         limit: { type: 'integer', minimum: 1, maximum: 10, default: 5 },
       },
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { title: 'Search certified solar installers in Pakistan', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'estimate_solar_size',
@@ -37,7 +37,7 @@ const TOOLS = [
       properties: { monthly_units: { type: 'number', minimum: 50, maximum: 20000, description: 'Electricity units (kWh) used per month, from the bill' } },
       required: ['monthly_units'],
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { title: 'Estimate rooftop solar size', readOnlyHint: true, openWorldHint: false },
   },
 ];
 
