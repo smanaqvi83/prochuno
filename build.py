@@ -197,6 +197,7 @@ def footer(p):
     <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a>
     <a href="{p}guides/net-metering-pakistan.html">Net metering</a>
     <a href="{p}{dha_lahore.FNAME}">DHA Lahore installers</a>
+    <a href="{p}claude-connector.html">Use in Claude</a>
     <a href="{p}privacy.html">Privacy</a>
     <a href="mailto:info@prochuno.com">info@prochuno.com</a>
     Call or WhatsApp <a href="{PHONE_TEL}">{PHONE_DISP}</a></p>
@@ -891,7 +892,7 @@ simple_page('methodology.html','How ProChuno works | Methodology and sources','H
   f'<p class="crumb"><a href="/">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
 simple_page('privacy.html','Privacy | ProChuno','How ProChuno handles visitor data, analytics and reviews.',
-  '<p class="crumb"><a href="/">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
+  '<p class="crumb"><a href="/">Home</a> / Privacy</p><header class="phead"><h1>Privacy</h1></header><div class="panel prose"><p>ProChuno is a free directory. You can search and contact installers without creating an account.</p><p><strong>Analytics.</strong> We use Google Analytics and Microsoft Clarity to understand which pages and filters people use, so we can improve the site. They collect information such as pages visited, device type, approximate location and how the page is used. Clarity masks text you type into forms. We don’t sell this data.</p><p><strong>Claude connector.</strong> Questions sent to the <a href="claude-connector.html">ProChuno connector</a> at prochuno.com/mcp are answered from the public directory data and are not stored by ProChuno. Cloudflare, which hosts the site, processes these requests like any other page request.</p><p><strong>Reviews.</strong> If you submit a review, we store your name, rating, comment and optional phone number. Only your name, rating and comment are published, after we check the review. Your phone number is used only to verify the review.</p><p><strong>Contacting installers.</strong> Call and WhatsApp buttons open your phone or WhatsApp directly. ProChuno doesn’t see those conversations.</p><p><strong>Quote requests.</strong> If you use the quote desk, we store the details you submit (city, system size, monthly units, roof type, timeline, your name, your WhatsApp number and any notes) and share them with up to three installers listed for your city so they can contact you. We do not sell your details and we do not add you to a marketing list. Ask us to delete a request by emailing <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p><p><strong>Questions or removal requests.</strong> Email <a href="mailto:info@prochuno.com">info@prochuno.com</a> or call or WhatsApp +92 325 4967648.</p></div>')
 ABOUT_BODY = f"""<p class="crumb"><a href="/">Home</a> / About</p>
 <header class="phead"><h1>About ProChuno</h1><p class="note">Who runs this directory, why it exists and how it stays independent.</p></header>
 <div class="panel prose">
@@ -989,6 +990,33 @@ simple_page('solar-calculator.html', 'Solar system size calculator for Pakistan 
   'Enter your monthly electricity units to get a rough solar system size in kW, see the valid installers in your city, and check what to ask before you sign. An estimate only.',
   CALC_BODY,
   [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"Solar size calculator","item":SITE+"solar-calculator.html"}]}])
+# Public docs for the MCP endpoint in worker.js (the Claude directory needs a public docs page).
+# Tool names and behaviour must match TOOLS in worker.js; src/mcp.check.mjs checks the endpoint itself.
+CONNECTOR_BODY = f"""<p class="crumb"><a href="/">Home</a> / Use ProChuno in Claude</p>
+<header class="phead"><h1>Use ProChuno in Claude</h1><p class="note">Ask Claude about certified solar installers in Pakistan and get answers from the same PPIB lists this site shows.</p></header>
+<div class="panel prose">
+<h2>Connect</h2>
+<p>In Claude, open Settings, then Connectors, choose <em>Add custom connector</em> and paste this URL:</p>
+<p><code>https://prochuno.com/mcp</code></p>
+<p>No account or sign-in is needed. The connector is read-only: it cannot change anything, send messages or contact installers for you.</p>
+<h2>What it can do</h2>
+<p><strong>search_installers</strong> finds installers on the PPIB/AEDB certified lists by city, company name or certificate number, optionally by category (C-1, C-2, C-3). Each result has the certificate number, category, validity date, Valid or Lapsed status, phone numbers and a link to the installer’s ProChuno profile. Lapsed certificates are left out unless you ask for them.</p>
+<p><strong>estimate_solar_size</strong> gives a rough system size in kW and the clear roof area needed, from the electricity units (kWh) on your monthly bill. It uses the same formula as the <a href="solar-calculator.html">solar size calculator</a> and gives no prices.</p>
+<h2>Example questions</h2>
+<ul>
+<li>Which certified solar installers in Lahore have a valid certificate?</li>
+<li>Is certificate CR/25/173/C-2 still valid?</li>
+<li>My bill shows 600 units a month. What size system do I need, and who can install it in Multan?</li>
+</ul>
+<h2>What it won’t do</h2>
+<p>ProChuno does not rate, rank or recommend installers, and the connector returns no ratings or prices. Being listed is not an endorsement: always confirm certification with the company or PPIB and compare at least three written quotes. See <a href="methodology.html">how this directory works</a>.</p>
+<h2>Privacy and support</h2>
+<p>Questions sent to the connector are answered from the public directory data. ProChuno does not store them. See the <a href="privacy.html">privacy page</a>. For problems or corrections, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
+</div>"""
+simple_page('claude-connector.html', 'Use ProChuno in Claude | Solar installer connector',
+  'Connect ProChuno to Claude to search PPIB/AEDB certified solar installers in Pakistan and estimate system size. Free, read-only, no sign-in.',
+  CONNECTOR_BODY,
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"Use ProChuno in Claude","item":SITE+"claude-connector.html"}]}])
 # Winter solar pages (dedicated calculator plus the two guides). Static tables,
 # forms and FAQs; JS only enhances the calculations.
 for _wp in winter.build_pages(WINTER_PAGE_CTX):
@@ -1056,6 +1084,7 @@ Key facts:
 - [How this directory works: methodology and sources]({SITE}methodology.html)
 - [About ProChuno: who runs it and how it stays independent]({SITE}about.html)
 - [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
+- [Use ProChuno in Claude: read-only MCP connector at https://prochuno.com/mcp, no sign-in]({SITE}claude-connector.html)
 - [Solar quote comparison worksheet: browser-only side-by-side comparison]({SITE}tools/solar-quote-comparison.html)
 - [Choosing a solar installer in Pakistan: quote, warranty, certificate and payment checklist]({SITE}guides/choose-solar-installer.html)
 - [Solar prices in Pakistan: dated per-watt panel and per-kWh battery ranges from linked reports]({SITE}{prices.FNAME})
@@ -1079,6 +1108,6 @@ Each installer has a profile at {SITE}installers/<company-name>.html, listed in 
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
 SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME, dha_lahore.FNAME]
-urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html', SITE+'claude-connector.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))
