@@ -9,7 +9,7 @@ from data_consts import *
 SITE = 'https://prochuno.com/'
 PKT = datetime.timezone(datetime.timedelta(hours=5))  # Pakistan time, no daylight saving
 TODAY = datetime.datetime.now(PKT).date()  # build date in Pakistan: decides Valid / Lapsed
-DATA_DATE = datetime.date(2026, 11, 2)  # when the registry data was last imported
+DATA_DATE = datetime.date(2026, 12, 1)  # when the registry data was last imported
 OUT = 'prochuno-site'
 recs = json.load(open('src/data.json'))
 
@@ -185,7 +185,7 @@ def nav(p):
 </nav>'''
 def footer(p):
     return f'''<footer>
-  <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: categories C-1, C-2 and C-3 (all dated 29 October 2026). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
+  <p><strong>Where this data comes from.</strong> Company names, addresses, phone numbers, certificate numbers, validity dates and coverage areas come from the Private Power and Infrastructure Board (PPIB) lists of installers certified under the AEDB (Certification) Regulations, 2021: categories C-1, C-2 and C-3 (all dated 25 November 2026). Each listing shows its own source. “Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}; “Lapsed” means that date has passed. Always confirm certification with the company or PPIB before you sign.</p>
   <p>Service tags come from each company’s own website, checked in October 2026. News items are short summaries written for this site, with a link to the original report.</p>
   <p>Inclusion is not an endorsement. Always compare at least three written quotes. To correct a listing or ask about being listed, email <a href="mailto:info@prochuno.com">info@prochuno.com</a>.</p>
   <p class="flinks"><a href="{p}get-quotes.html">Get 3 quotes</a>
@@ -545,13 +545,13 @@ def methodology_html(p, full=False):
 <p>The city comes from the registered address only, so a company with branches appears under its head office city. The coverage area is the region the certificate is valid for, not an office address.</p>
 <p>“Valid” means the validity date printed on the list is on or after {fdate(TODAY.isoformat())}. “Lapsed” means it has passed; many companies renew, so a lapsed listing is not proof that a company is uncertified. Always ask for the current certificate before you sign.</p>
 <p>Service tags are added only when a company’s own website lists the service, and the website is linked. ProChuno doesn’t rate installers itself or approve workmanship. Customer reviews are checked before they appear, and the Google button opens the company’s own Google listing.</p>
-<p>Lists checked: C-1, C-2 and C-3 lists dated 29 Oct 2026, imported on {fdate(DATA_DATE.isoformat())}. A few companies that are not on the current lists keep the earlier list they came from as their source. Company websites checked in October 2026.</p>
+<p>Lists checked: C-1, C-2 and C-3 lists dated 25 Nov 2026, imported on {fdate(DATA_DATE.isoformat())}. A few companies that are not on the current lists keep the earlier list they came from as their source. Company websites checked in October 2026.</p>
 </div>
 <div><{hn}>Sources</{hn}>
 <ul class="srclist">
-<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-3 list dated 29 Oct 2026 ({sum(1 for r in recs if r['cat']=='C-3')} listings)</li>
-<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-1 list dated 29 Oct 2026 ({sum(1 for r in recs if r['cat']=='C-1')} listings)</li>
-<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-2 list dated 29 Oct 2026 ({sum(1 for r in recs if r['cat']=='C-2')} listings)</li>
+<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-3 list dated 25 Nov 2026 ({sum(1 for r in recs if r['cat']=='C-3')} listings)</li>
+<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-1 list dated 25 Nov 2026 ({sum(1 for r in recs if r['cat']=='C-1')} listings)</li>
+<li><a href="{PPIB_FOLDER}" target="_blank" rel="noopener">PPIB certified installer lists</a>, C-2 list dated 25 Nov 2026 ({sum(1 for r in recs if r['cat']=='C-2')} listings)</li>
 <li><a href="https://www.ppib.gov.pk/Netmetering/AEDB_Certification_Regulations_2021.pdf" target="_blank" rel="noopener">AEDB (Certification) Regulations, 2021</a>, for what C-1, C-2 and C-3 allow</li>
 <li>Company websites, for service tags ({NSVC} companies so far)</li>
 </ul>
@@ -628,6 +628,8 @@ UTILITY = {
     'Gujranwala': ('GEPCO', 'https://www.gepco.com.pk/NetMetering.aspx', 'page'),
     'Hyderabad': ('HESCO', 'https://www.hesco.gov.pk/net_metering.asp', 'page'),
     'Quetta': ('QESCO', 'http://qesco.com.pk/Netmeating.aspx', 'page'),
+    'Bahawalpur': ('MEPCO', 'https://mepco.com.pk/sop-disco-net-metering/', 'page'),
+    'Nowshera': ('PESCO', None, None),
 }
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
