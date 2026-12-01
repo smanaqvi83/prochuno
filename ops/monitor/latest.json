@@ -1,11 +1,11 @@
 {
-  "checked": "2026-11-28",
-  "method": "WebSearch only. 28 Nov: Firecrawl scrape/map still not exposed (only Alexandria/enrich tools); WebFetch of nepra.org.pk/news.php and ppib.gov.pk failed (PROVENANCE_REQUIRED: permission request not answered in time), so Drive folder and installer sites not attempted. 0 of 38 installer sites read. No ProChuno news commit since 24 Nov.",
+  "checked": "2026-12-01",
+  "method": "WebSearch + git diff of src/data.json. 1 Dec: Firecrawl scrape/map still not exposed; WebFetch of nepra.org.pk/news.php failed (PROVENANCE_REQUIRED), so ppib.gov.pk, Drive folder and installer sites not attempted. 0 of 38 installer sites read. PPIB lists of 25 Nov 2026 read via data.json commit 12bd229 (source PDFs in repo).",
   "ppib": {
     "in_prochuno_data": {
-      "C-1": "2026-10-29",
-      "C-2": "2026-10-29",
-      "C-3": "2026-10-29"
+      "C-1": "2026-11-25",
+      "C-2": "2026-11-25",
+      "C-3": "2026-11-25"
     },
     "newer_lists_seen": [
       {
@@ -32,16 +32,16 @@
     "ppib_home_latest_news": "13-Jun-2023 Solarization of Public Sector Buildings on Own Cost Model",
     "drive_folder": "https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO (not readable without Firecrawl/browser)",
     "newest_on_ppib_drive": {
-      "C-1": "2026-10-29",
-      "C-2": "2026-10-29",
-      "C-3": "2026-10-29"
+      "C-1": "2026-11-25",
+      "C-2": "2026-11-25",
+      "C-3": "2026-11-25"
     },
     "drive_files": [
-      "List of Certified Installer C-1 (29-10-2026).pdf",
-      "List of Certified Installer C-2 (29-10-2026).pdf",
-      "List of Certified Installer C-3 (29-10-2026).pdf"
+      "List of Certified Installer C-1 (25-11-2026).pdf",
+      "List of Certified Installer C-2 (25-11-2026).pdf",
+      "List of Certified Installer C-3 (25-11-2026).pdf"
     ],
-    "note": "28 Nov 2026: data.json unchanged since 2 Nov (798 records, lists of 29 Oct 2026; main commits 91d1f81..8896aeb touched build.py/site.css/worker.js only). Drive folder not readable. Search found no list newer than 29 Oct 2026. No lapses 26-28 Nov. Next: 30 Nov Lucky Energy, Sogo Solar, Peshawar Construction & Pipes (C-2); 4 Dec OUTDO Trading, Sympl Energy (C-1); 6 Dec Apple Energy (C-1), C Right Energy, Panache Constructions (C-2), Solar Zamana, Usman Engineering Works (C-2); 10 Dec IKFFA, KNK Engineering; 12 Dec Delta Energy (C-1), Sahibzada Younas Construction (C-2); 17 Dec Sarwar Engineering Works (C-1).",
+    "note": "1 Dec 2026: data.json moved to PPIB lists of 25 Nov 2026 (commit 12bd229): 798->807 records, 9 new slugs (+MaxGreen moved C-3->C-2), 24 updated, 0 deleted. Lapsed 30 Nov: Lucky Energy Solutions, Sogo Solar Solutions (C-3), Peshawar Construction & Pipes (C-2). Maxell Power (C-1) new cert CR/26/159/C-1(Rev-1) shows validity 2026-11-21 (already past) - check PDF. Next: 4 Dec OUTDO Trading, Sympl Energy (C-1); 6 Dec Apple Energy (C-1), C Right Energy, Panache Constructions, Solar Zamana, Usman Engineering Works; 10 Dec IKFFA, KNK Engineering; 12 Dec Delta Energy (C-1), Sahibzada Younas Construction; 17 Dec Sarwar Engineering Works (C-1).",
     "legacy_records_older_list": {
       "C-1": [
         "2024-10-25"
@@ -50,8 +50,9 @@
         "2024-10-24"
       ]
     },
-    "records_in_data_json": 798,
-    "drive_last_read": "2026-11-02"
+    "records_in_data_json": 807,
+    "drive_last_read": "2026-11-02",
+    "drive_note": "25 Nov 2026 lists known from main commit 12bd229 (1 Dec), not read in the Drive folder by this task"
   },
   "news": {
     "nepra": [
@@ -151,6 +152,12 @@
         "Business Recorder",
         "https://www.brecorder.com/news/40450303/kp-offers-vast-opportunities-for-solar-energy-investment-kundi",
         "KP governor invites solar investment (no rule change)"
+      ],
+      [
+        "2026-11-27",
+        "Business Recorder",
+        "https://www.brecorder.com/news/40451028/ismail-industries-expands-solar-capacity-to-18-mw-with-hub-project",
+        "Ismail Industries adds 5.6 MW solar + 10 MWh battery at Hub (corporate project, no rule change; already on ProChuno news 30 Nov)"
       ]
     ]
   },
@@ -187,7 +194,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -216,7 +224,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -245,7 +254,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -279,7 +289,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -309,7 +320,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -342,7 +354,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ]
     },
     "dynamic-renewables": {
@@ -366,7 +379,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -397,7 +411,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -428,7 +443,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -460,7 +476,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -488,7 +505,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -513,7 +531,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -532,7 +551,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": null
     },
@@ -566,7 +586,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -593,7 +614,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -622,7 +644,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -654,7 +677,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ]
     },
     "mefa-industries": {
@@ -683,7 +707,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -707,7 +732,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -738,7 +764,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
       "last_read": "2026-11-04"
@@ -772,7 +799,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -801,7 +829,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -834,7 +863,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -866,7 +896,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -896,7 +927,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -927,7 +959,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -958,7 +991,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -989,7 +1023,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1015,7 +1050,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1039,7 +1075,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1074,7 +1111,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-02"
     },
@@ -1104,7 +1142,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1134,7 +1173,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1162,7 +1202,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ]
     },
     "think-solar": {
@@ -1191,7 +1232,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1218,7 +1260,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ]
     },
     "zero-carbon": {
@@ -1247,7 +1290,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     },
@@ -1284,7 +1328,8 @@
         "2026-11-19",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-01"
       ],
       "last_read": "2026-11-04"
     }
