@@ -273,7 +273,7 @@ def _worksheet_page(ctx):
     )
     fieldsets = "".join(_quote_fieldset(n) for n in (1, 2, 3))
     inner = """<p class="crumb"><a href="/">Home</a> / Solar quote comparison</p>
-<div class="q-print-head"><p><strong>ProChuno &mdash; Solar quote comparison worksheet</strong></p><p>User-entered figures. ProChuno has not verified these quotes.</p></div>
+<div class="q-print-head"><p><strong>ProChuno: solar quote comparison worksheet</strong></p><p>User-entered figures. ProChuno has not verified these quotes.</p></div>
 <header class="phead">
 <h1>Compare solar quotes side by side</h1>
 <p class="note">A browser-only worksheet for two or three written quotes. Compare the same size and backup, then check the arithmetic, scope, paperwork, taxes and exclusions. Your figures are not uploaded or saved by this page.</p>

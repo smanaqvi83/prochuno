@@ -128,22 +128,75 @@ components:
     padding: "12px"
 ---
 
-# Design System: ProChuno
+# Design like ProChuno
 
-## Overview
+This file is the design authority for prochuno.com. Read it, and [PRODUCT.md](PRODUCT.md), before any change to `src/site.css`, page templates in `build.py`, the tools' UI scripts in `src/`, page copy, or images. The frontmatter above holds the tokens; `src/site.css` exposes them as CSS custom properties. Its layout follows Vercel's published agent design file (vercel.com/design.md); the identity is ProChuno's own. Do not borrow Vercel's look, type or marks.
 
-**Creative North Star: "The Trusted Notice Board"**
+## Brand context
 
-A neighbourhood notice board for certified solar names: civic, approachable, and plain. The page is a cool grey sheet; each installer is a flat white card pinned to it with a hairline edge. Nothing is dressed up, because the product's whole claim is that it shows the official PPIB/AEDB record and nothing more. Warmth comes from a single burnt-orange accent used the way a pen mark is used on a notice, and from two honest action colours (amber to call, green for WhatsApp) that look like what they do.
+**Creative North Star: "The Trusted Notice Board".** A neighbourhood notice board for certified solar names: civic, plain and approachable. The page is a cool grey sheet; each installer is a flat white card pinned to it with a hairline edge. Nothing is dressed up, because the product's whole claim is that it shows the official PPIB/AEDB record and nothing more. Warmth comes from one burnt-orange accent, used like a pen mark on a notice, and two honest action colours (amber to call, green for WhatsApp).
 
-Density is moderate and phone-first. Content sits in a 1200px column with a 32px gutter that tightens to 16px on phones; cards stack and read at a glance. Type is one humanist grotesque with a mono face reserved for figures (counts, dates, capacities). A full dark theme (`data-theme="dark"`) re-maps the same roles rather than inventing a second look.
+**Hold:** plain, factual, calm, useful, fair to installers. Confidence comes from the official record, dated sources and working tools, not from adjectives.
 
-**Key Characteristics:**
-- Cool grey paper, navy ink, one burnt-orange accent; amber and green appear only on action buttons.
-- Flat by default; hairline rules (1px) do the structural work.
-- Status is a shape and a word, never colour alone (filled dot pill = Valid, dashed outline = Lapsed).
-- Figures in IBM Plex Mono with tabular numerals.
-- Every text pair passes WCAG AA in both themes.
+**Avoid:** hype, superlatives as claims, urgency tricks, false certainty, anything that implies ProChuno certifies, verifies, ranks or endorses an installer, and any look that reads as a generic SaaS template, a lead-gen landing page or a marketplace with stars.
+
+**Voice for copy:**
+- Short sentences, everyday English for a homeowner on a phone. Name the unit with every figure (kW, kWp, PKR, units/kWh).
+- Keep every qualifier the source has ("as printed on the PPIB list", "reported price", "estimate"). Never round a range into one number.
+- "Best", "top", "trusted" and "leading" may appear only as the words people search for (for example a FAQ question "Which solar company in Lahore is the best?") and the answer must explain that ProChuno does not rank. Never as ProChuno's claim about an installer.
+- No em dashes in prose; use a comma, colon, full stop or brackets. A lone "—" is allowed only as the empty-value placeholder in a table or result cell.
+- No rhetorical questions in headings except real FAQ questions, and no "not X, but Y" rebuttal rhythm.
+
+## Choose the surface and its canvas
+
+| Surface | Where it is seen | What leads | Notes |
+|---|---|---|---|
+| Home / directory (`index.html`) | Phone from Google or WhatsApp share | Search and the installer list | Search reachable in the first screen at 360px |
+| City pages (`solar-installers-<city>.html`) | Phone from "solar companies in <city>" searches | H1 with city, count, then the list | Count and dates in mono figures |
+| Installer profile | Phone, often from a city page | Name, status pill, PPIB fields, call/WhatsApp | PPIB fields only; no ratings |
+| Guides (`guides/`, prices, net metering) | Phone and desktop reading | The answer in the first paragraph, then evidence | 65ch measure; every figure dated and linked |
+| Tools (size calculator, payback, quote comparison, winter solar) | Phone, used with a bill in hand | Inputs, then one clear result | Result figures in mono; show the assumption used |
+| Print worksheet (quote comparison) | Paper, A4 | The table | Print styles only; no theme toggle, no nav |
+| Social / OG image (`static/og.png`) | WhatsApp and Facebook previews, small | Wordmark and one line | Must read at thumbnail size |
+| MCP output (`/mcp`) | AI assistants | Data only | No styling; the data honesty rules apply |
+
+## Logo and wordmark
+
+Use the real files only: `static/logo.png` (navy tile with the sun mark), `static/apple-touch-icon.png` and `static/og.png`, plus the wordmark the top bar already renders. Do not redraw the mark, set "ProChuno" in another font beside it, recolour it, or invent a sub-brand or product mark.
+
+## Use this priority order
+
+When requirements compete, earlier items win:
+
+1. **Data honesty and the record.** PPIB/AEDB fields, dates, units, qualifiers, sources and computed Valid/Lapsed status stay exactly as they are (see CLAUDE.md's data honesty rules).
+2. **The existing stack.** Static pages from `build.py`, one stylesheet, the Cloudflare Worker, no framework, no new font, no third-party UI library.
+3. **Access and speed.** WCAG AA in both themes, low-end Android on slow mobile data as the baseline.
+4. **The visitor's job.** Finding a certified installer, sizing a system, understanding price and what to ask must be clear on the first screen.
+5. **ProChuno's identity.** Tokens, type, hairlines and restraint from this file.
+6. **Fit to the surface.** Density and chrome per the canvas table above.
+7. **Composition and polish.** Layout, motion and interaction refinements, without weakening the above.
+
+## Integrate with the codebase
+
+- Change design only in `src/site.css` and the templates in `build.py` (plus the tools' own UI scripts in `src/`). `prochuno-site/` is generated and never committed.
+- Use the existing custom properties (`--color-*`, `--space-*`, `--radius-*`, `--text-*`, `--font-*`, `--card-shadow`). Do not add a raw hex, a new font or a one-off size in a rule. If a new token is truly needed, add it to the frontmatter here and to both themes in `site.css`, and check its contrast.
+- Every colour change must work in light, night (`data-theme="dark"`) and print.
+- The only network resources are the site's own files, the Web3Forms endpoint and the analytics already in `static/analytics.js`. No CDNs, icon fonts or embeds.
+- `.impeccable/design.json` is generated from this file; regenerate it with impeccable after token changes rather than editing it by hand.
+
+## Work in four passes
+
+### 1. Frame the visitor's job
+Name who lands on the page (homeowner, small business or installer), from where (usually a phone search), and what they must decide or do next. Find the strongest answer the record supports, its source, and any caveat that changes it (a lapsed certificate, an old price report). Keep what the record says separate from what ProChuno infers.
+
+### 2. Choose the composition
+Lead with the answer or the list, not with marketing. Reject the stock template for the category (hero, three feature cards, testimonial strip, CTA band). Sketch two different structures before picking one. Squint at the result: one dominant element per screen.
+
+### 3. Apply the visual system
+Apply the Colors, Typography, Layout, Elevation, Shapes and Components sections below, then the row of the canvas table that matches the surface.
+
+### 4. Inspect and revise
+Build and look at the page before calling it done. Fix the worst defect, then look again. See the review checklist at the end of this file.
 
 ## Colors
 
@@ -203,14 +256,14 @@ A single centred column (`.wrap`, 1200px max) inside a page gutter of 32px, tigh
 
 ## Elevation & Depth
 
-Flat by default, shadow on response. Structure comes from 1px hairline rules and the step between paper, sheet, and the paper tints. Shadows appear only as feedback: an installer card gains a faint two-layer shadow on hover, and tooltips lift above content. The sticky top bar uses only a hairline underline.
+Flat by default, shadow on response. Structure comes from 1px hairline rules and the step between paper, sheet, and the paper tints. Shadows appear only as feedback or on floating overlays: an installer card gains a faint two-layer shadow on hover, and things that float above the page while open (tooltips, the Guides & tools menu, the open select list) use the card-hover shadow. Static panels and cards at rest have none. The sticky top bar uses only a hairline underline.
 
 ### Shadow Vocabulary
 - **Card hover** (`0 1px 2px rgb(20 33 61 / .06), 0 4px 14px rgb(20 33 61 / .06)`): cards on hover. In dark mode the same role uses `0 1px 2px rgb(0 0 0 / .5), 0 8px 24px rgb(0 0 0 / .45)`.
 - **Tooltip** (`0 4px 16px rgb(0 0 0 / .35)`): the status explainer tooltip, on a navy ink surface.
 
 ### Named Rules
-**The Flat-Until-Touched Rule.** No resting shadows on cards or panels. A shadow means "you are interacting with this".
+**The Flat-Until-Touched Rule.** No resting shadows on cards, panels or bars. A shadow means "you are interacting with this" or "this is floating over the page". The sticky top bar uses only its 1px bottom border, not a border plus a shadow.
 
 ## Shapes
 
@@ -227,6 +280,7 @@ Plain and dependable: every control looks like what it does, with no decoration 
 - **WhatsApp:** WhatsApp Green fill, white text, bold; hover to deeper green.
 - **Ghost:** hairline border and Slate Ink text; hover darkens the border to ink.
 - **Disabled:** muted text and hairline border, `not-allowed` cursor, no motion.
+- **On the navy compare bar:** the main action is a Sheet White fill with navy ink; the others are white-outlined. Never orange or amber there (amber would read as "call" in the night theme).
 
 ### Chips and Status
 - **Status Valid:** pale green fill, dark green text, leading dot, fully rounded, 600 weight.
@@ -252,20 +306,47 @@ Sticky white top bar with a hairline underline: wordmark (navy tile with a sun m
 ### News item
 Hairline-topped row: mono date, 1.25rem title link (no underline until hover), summary, small muted source line; max 72ch.
 
-## Do's and Don'ts
+## Reject generated-design reflexes
 
-### Do:
-- **Do** let hairlines and the paper tints carry structure; keep resting surfaces flat.
-- **Do** keep text pairs at WCAG AA in both light and night themes; verify new colours before adding them.
-- **Do** show Valid vs Lapsed with both shape and wording (filled dot pill vs dashed outline).
-- **Do** use amber only for call actions and green only for WhatsApp.
-- **Do** use IBM Plex Mono with tabular numerals for counts, dates, and capacities.
-- **Do** keep touch targets comfortable on phones and design for slow connections (one font family plus a mono, no heavy imagery).
+Remove these when you see them; do not restyle them into something similar:
 
-### Don't:
-- **Don't** invent ratings, stars, review counts, "verified" badges, or testimonials; the design has no component for them on purpose.
-- **Don't** restyle certificate status into a different meaning or hand-set it; it comes from `cert_status()` at build time.
-- **Don't** use burnt orange as a large fill or a background.
-- **Don't** add resting shadows, gradients, or glass effects.
-- **Don't** rely on colour alone for any state.
-- **Don't** put Google ratings or Google-sourced content into the UI; link out instead.
+- Uppercase, letter-spaced eyebrows or kickers, and numbered section labels (01 / 02 / 03).
+- Em dashes in prose.
+- Decorative gradients, glows, blobs, textures, glass or blur effects, and shadows on resting surfaces.
+- A centred hero with two buttons followed by a grid of icon cards.
+- Stat-counter bands ("800+ installers, 50+ cities") repeated as decoration, metric boxes, and cards nested in cards.
+- Pills for ordinary metadata. Only the Valid/Lapsed status and C1/C2/C3 capacity are pills; everything else is a square chip or plain text.
+- Icon tiles, emoji as icons, stock photos of panels or smiling families, AI-generated imagery, and fake screenshots.
+- Star ratings, review counts, "verified", "top rated" or "trusted" badges, testimonial carousels and customer-logo strips (see PRODUCT.md: none of these exist).
+- Cream or off-white backgrounds, italic accent words in headlines, pill-shaped buttons, monospace used for labels rather than figures, burnt orange as a fill.
+- Tiny muted text below 0.75rem, one-off font sizes, and borders added to prop up weak hierarchy.
+- Tables squeezed until words break, or charts that decorate rather than answer; label values directly.
+- The same section layout repeated for different questions, and a summary of the page at the end of the page.
+- Invented figures, dates, savings, installer counts, interface states or quotes.
+- Hype words, urgency ("limited time", "act now") and rhetorical questions.
+
+When a new unwanted pattern turns up, add it to this list by name.
+
+## Foundation values
+
+The frontmatter is the source of truth. In `src/site.css` the same values appear as `--color-*` (light block, then night block, then print), `--space-*` (2px to 96px), `--radius-pill` (8px, controls) and `--radius-card` (12px), the `--text-*` scale and the three `--font-*` families. Status pills and capacity chips set `999px` directly.
+
+## Accessibility and responsive behaviour
+
+These are requirements, not polish.
+
+- One descriptive H1 per page, headings in order, landmarks (`header`, `main`, `footer`, `nav`), and source order that matches reading order.
+- Native controls (`button`, `a`, `select`, `input`, `details`) with visible labels or accessible names. Visible focus: 2px Focus Blue, offset 2px (amber in the night theme).
+- WCAG AA for every text pair in both themes. Meaning is never carried by colour alone (Valid vs Lapsed is shape plus word).
+- Tables are real `<table>` elements with header cells; on narrow screens they scroll inside their own wrapper. Nothing else may need a sideways scroll, and the page clips horizontal overflow.
+- Reflow before shrinking: at 360px nothing is cut off. Keep touch targets comfortable (aim for 44px on new controls) and never shrink existing ones.
+- Motion respects `prefers-reduced-motion`. Listings, profiles and guides are server-rendered HTML that read without JavaScript; only filters, the compare bar and the tools need it.
+
+### Review checklist before a design change ships
+
+1. `python3 build.py` runs clean, and the `src/*.check.*` checks still pass.
+2. First screen at 360px answers the page's question (search, list, result or answer).
+3. Light and night themes both checked; print checked for the worksheet.
+4. No new raw hex, font, resting shadow, gradient, em dash in prose, or pattern from the reject list.
+5. Copy keeps every qualifier and unit, and makes no claim beyond the record.
+6. Contrast AA for any new colour pair; focus visible on every new control.
