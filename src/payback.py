@@ -154,7 +154,7 @@ def build_page(ctx):
 <section class="guide-answer pb-intro" aria-labelledby="pb-answer-h">
 <h2 id="pb-answer-h">How long does rooftop solar take to pay back in Pakistan now?</h2>
 __STALE__
-<p><strong>In most cases, yes, it still pays for itself &mdash; but more slowly than the three-to-four-year paybacks people quote from the net-metering years.</strong> The reason is simple: <strong>a unit you use yourself is worth your full per-unit rate, while a unit you export is worth only the buy-back rate.</strong> So the number that now decides your payback is how much of your own generation you use during the day, not how much you export.</p>
+<p><strong>In most cases, yes, it still pays for itself, but more slowly than the three-to-four-year paybacks people quote from the net-metering years.</strong> The reason is simple: <strong>a unit you use yourself is worth your full per-unit rate, while a unit you export is worth only the buy-back rate.</strong> So the number that now decides your payback is how much of your own generation you use during the day, not how much you export.</p>
 <p>The case that got worse in 2026 is the biggest one: a system sized to cover your whole monthly bill and export the surplus. The case that still works is a system sized to your daytime load.</p>
 </section>
 
@@ -196,7 +196,7 @@ __STALE__
 </ul>
 <p class="pb-assume" id="r-cap" role="note" hidden></p>
 <div class="pb-assume" id="r-compare" hidden>
-<p class="pb-cmp-h"><strong>Compared with the old net metering rules.</strong> Under net metering, every generated unit cancelled an imported one and any monthly surplus was bought back at the old rate, so the same system would have paid back in <span id="r-nm">&mdash;</span>. Under net billing it takes <span id="r-payback2">&mdash;</span> &mdash; <span id="r-gap">&mdash;</span>.</p>
+<p class="pb-cmp-h"><strong>Compared with the old net metering rules.</strong> Under net metering, every generated unit cancelled an imported one and any monthly surplus was bought back at the old rate, so the same system would have paid back in <span id="r-nm">&mdash;</span>. Under net billing it takes <span id="r-payback2">&mdash;</span> (<span id="r-gap">&mdash;</span>).</p>
 <p class="hint pb-cmp-n">Net metering is no longer available for new connections from 9 February 2026. Consumers with a valid net-metering agreement were told they keep their terms until it expires. <a href="../guides/net-metering-pakistan.html">Read the rules</a>.</p>
 </div>
 <p class="hint">Arithmetic on the numbers you entered. It is not a quote, a design, an approval or financial advice, and it does not rank any installer.</p>

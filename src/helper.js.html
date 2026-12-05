@@ -26,6 +26,6 @@
   box.addEventListener('keydown',e=>{ if(e.key==='Escape') open(false); });
   document.getElementById('hlp-wa').addEventListener('click',()=>{ if(window.gtag) gtag('event','helper_whatsapp',{city:ans.city}); });
   const bar=document.getElementById('cmpbar');
-  if(bar) new MutationObserver(()=>document.body.classList.toggle('cmp-on',!bar.hidden)).observe(bar,{attributes:true});
+  if(bar){const sync=()=>{document.body.classList.toggle('cmp-on',!bar.hidden);document.body.style.setProperty('--cmpbar-h',bar.offsetHeight+'px')};new MutationObserver(sync).observe(bar,{attributes:true});new ResizeObserver(sync).observe(bar)}
 })();
 </script>

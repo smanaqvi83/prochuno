@@ -20,7 +20,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 | `src/reviews.json` | Approved customer reviews `{slug: [{rating, name, text, date}]}` | Only add reviews Syed has approved |
 | `src/prices.json` | Dated, linked solar price reports for the prices guide | One row per public report, figures copied as published, `seller: true` for sellers. Rows over 60 days old drop out automatically; `python3 src/prices.check.py` must pass |
 | `src/data.json` | Installer records from PPIB lists | Only change when Syed provides a new PPIB list; never invent fields |
-| `src/site.css`, `build.py` | Design and templates | Only when Syed asks for a design or page change |
+| `src/site.css`, `build.py` | Design and templates | Only when Syed asks for a design or page change; follow [DESIGN.md](DESIGN.md) |
 | `static/analytics.js` | GA4 and Clarity IDs | Only paste IDs Syed gives you |
 
 ## News item markup (exact)
@@ -41,6 +41,13 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - Build and check: `python3 build.py` → must print `records … cities … urls …` with no traceback.
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist.
 - Commit style: short imperative subject, e.g. `News: 13 Oct 2026 (2 new)`. Push to `main`.
+
+## Design and copy
+- [DESIGN.md](DESIGN.md) is the design authority (tokens, voice, priority order, four working passes, rejected patterns, accessibility, review checklist). [PRODUCT.md](PRODUCT.md) says who the site is for and what it must never claim.
+- Read both before any change to `src/site.css`, page templates or UI in `build.py` and `src/`, page copy, or images, and run DESIGN.md's review checklist before pushing.
+- Its layout follows vercel.com/design.md; ProChuno's identity stays its own. Never copy Vercel's look, fonts or marks.
+- When a new unwanted visual pattern shows up, add it by name to DESIGN.md's "Reject generated-design reflexes" list rather than only fixing it once.
+- If DESIGN.md and the data honesty rules below ever disagree, the data honesty rules win.
 
 ## SEO, AEO and GEO work
 - For traffic work (outreach, Facebook/forum posts, indexing, what to do next), start with [TRAFFIC-PLAN.md](TRAFFIC-PLAN.md).

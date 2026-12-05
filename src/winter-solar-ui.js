@@ -307,7 +307,7 @@
         clear(wOut);
         addLine(wOut, 'Daily hot-water demand: ' + fmt(demand, 0) + ' litres/day', 'winter-result-title');
         addLine(wOut, 'Tank: ' + (cap.custom
-          ? 'above 300 litres \u2014 ask for a custom design rather than a larger standard tank.'
+          ? 'above 300 litres. Ask for a custom design rather than a larger standard tank.'
           : 'the ' + cap.liters + ' litre standard model fits this demand.'));
         addLine(wOut, 'Heat needed: ' + fmt(heat, 2) + ' kWh/day at a ' + fmt(rise, 0) + '\u00b0C temperature rise.');
         var bath = numVal('wc-w-baths', root);
