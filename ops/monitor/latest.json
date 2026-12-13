@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-10",
-  "method": "WebSearch + web-fetch subagents (WebFetch). 10 Dec: all 41 WebFetch requests (38 installer sites, nepra.org.pk/news.php, ppib.gov.pk, PPIB Drive folder) refused by fetch permission (PROVENANCE_REQUIRED, permission prompt unanswered) - no page read. Firecrawl scrape/map not exposed. data.json unchanged on main since 12bd229.",
+  "checked": "2026-12-13",
+  "method": "WebSearch + web-fetch subagent (WebFetch). 13 Dec: Firecrawl job scrape denied by the auto-mode permission check; WebFetch for nepra.org.pk/news.php, ppib.gov.pk and the PPIB Drive folder refused (PROVENANCE_REQUIRED, permission prompt unanswered) - no page read; installer sites not attempted after that. Firecrawl scrape/map tools not exposed. data.json unchanged on main since 12bd229.",
   "ppib": {
     "in_prochuno_data": {
       "C-1": "2026-11-25",
@@ -41,7 +41,7 @@
       "List of Certified Installer C-2 (25-11-2026).pdf",
       "List of Certified Installer C-3 (25-11-2026).pdf"
     ],
-    "note": "10 Dec 2026: no list newer than 25 Nov 2026 seen (web search only; ppib.gov.pk and Drive not readable this run). data.json unchanged. Validity ends 10 Dec (Lapsed from 11 Dec): IKFFA (Private) Limited, KNK Engineering (C-3). Next: 12 Dec Delta Energy Limited (C-1), Sahibzada Younas Construction Company (C-2); 17 Dec Sarwar Engineering Works (C-1). Maxell Power (C-1) validity 2026-11-21 still unconfirmed against PDF.",
+    "note": "13 Dec 2026: no list newer than 25 Nov 2026 seen (web search only; ppib.gov.pk and Drive not readable this run). data.json unchanged (807). Validity ended 12 Dec (Lapsed from 13 Dec): Delta Energy Limited (C-1), Sahibzada Younas Construction Company (SMC-Private) Limited (C-2). Next: 17 Dec Sarwar Engineering Works (C-1). Maxell Power (C-1) validity 2026-11-21 still unconfirmed against PDF.",
     "legacy_records_older_list": {
       "C-1": [
         "2024-10-25"
@@ -52,10 +52,14 @@
     },
     "records_in_data_json": 807,
     "drive_last_read": "2026-11-02",
-    "drive_note": "10 Dec: Drive folder fetch refused (PROVENANCE_REQUIRED); file list not seen"
+    "drive_note": "13 Dec: Drive folder fetch refused (PROVENANCE_REQUIRED); file list not seen"
   },
   "news": {
     "nepra": [
+      [
+        "2026-12-08",
+        "Notification S.R.O 2353(I)/2026: Forward-Looking Fuel Charges Adjustment (FFCA) XWDISCOs Oct-Dec 2026 (seen via search result for the PDF; news page not read)"
+      ],
       [
         "2026-12-05",
         "Decision of the Authority: XWDISCOs periodic adjustment in tariff for 3rd quarter CY 2026"
@@ -214,9 +218,21 @@
         "Business Recorder",
         "https://www.brecorder.com/news/40452735/proposed-link-with-ksa-should-be-designed-for-2-way-power-trade-ismo",
         "ISMO: proposed Saudi interconnection should allow two-way power trade (no solar rule change)"
+      ],
+      [
+        "2026-12",
+        "Dawn",
+        "https://www.dawn.com/news/2050457/nepra-notifies-fresh-rs119-per-unit-hike",
+        "NEPRA notifies Rs1.19/unit additional charge (FFCA) for consumers nationwide (tariff, no solar/net-billing change; exact publication date not seen)"
+      ],
+      [
+        "2026-12",
+        "Dawn",
+        "https://www.dawn.com/news/2050328/nepra-notifies-additional-cost-of-rs1195-per-unit-to-nationwide-electricity-consumers",
+        "Same FFCA notification, Rs1.195/unit (online story; exact date not seen)"
       ]
     ],
-    "nepra_note": "10 Dec: nepra.org.pk/news.php not readable (fetch permission refused); list above is as of 7 Dec read"
+    "nepra_note": "13 Dec: news page not read (fetch refused). New notice known only from search: SRO 2353(I)/2026 FFCA dated 8 Dec 2026. Latest prosumer amendment known: S.R.O 1330(I)/2026 of 6 Aug 2026."
   },
   "installer_sites": {
     "alpha-renewables": {
@@ -246,7 +262,8 @@
       ],
       "address": "703-Q Block, Phase-2, Johar Town, Lahore, Pakistan (head office); Daska Road Bus Stop Ghuinke, Opposite Citi Housing Sialkot, Pakistan (Sialkot office)",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -269,7 +286,8 @@
       ],
       "address": "111-Y, PHASE III, DHA LAHORE",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -292,7 +310,8 @@
       "note": "email Cloudflare-obfuscated; only a map link, no street address",
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07",
       "address": null
@@ -321,7 +340,8 @@
       ],
       "address": "House # 31, St. # 14, Cavalry Ground Lahore, Punjab, Pakistan-54000.",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -345,7 +365,8 @@
       ],
       "address": "Lahore Office: 359, Block G3, Johar Town, Lahore; Karachi Office: Building 57-C, Main 24th Commercial, Phase-2, DHA, Karachi",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -373,7 +394,8 @@
       "note": "Home page not in search results; read /solutions/industrial/ instead. Not parked, no spam, no cross-domain redirect. Maintenance from 'O&M and After Sales Services' label; BESS product link present but batteries not explicitly named so excluded. Footer copyright 2023. Services from site navigation, not verified page-by-page.",
       "last_read": "2026-12-07",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "dynamic-renewables": {
@@ -391,7 +413,8 @@
       "address": "Plot # 8 Sikka Street, 8-Km Raiwinid Road Lahore",
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -415,7 +438,8 @@
       "address": "E Cube Solutions Pvt Ltd CCA, Plot 6, 3rd Floor, Phase 5 D.H.A, Lahore",
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -442,7 +466,8 @@
       "address": "19MB Level 1, Phase 6, DHA, Lahore",
       "note": "/our-services/ and www.ecocart.energy/about both failed (client_error, retried); data from company blog page",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -468,7 +493,8 @@
       ],
       "address": "182-D, Valencia Town, Lahore, Pakistan (head office); Office # 97/III, Khayaban-e-Rahat, Phase-VI, DHA, Karachi (regional)",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -499,7 +525,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -527,7 +554,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -549,7 +577,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": null
     },
@@ -586,7 +615,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -616,7 +646,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -638,7 +669,8 @@
       "address": "Regus Business Center, The Enterprise Building, Multan Road, Lahore-Pakistan",
       "phones": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -673,7 +705,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "mefa-industries": {
@@ -696,7 +729,8 @@
       "address": "House No. 6, B-Block, Divine Garden, Main Airport Road, Lahore, Pakistan",
       "note": "maintenance only mentioned within one project scope",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -715,7 +749,8 @@
       "phones": [],
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -736,7 +771,8 @@
       "address": "122 – B, New Muslim Town Lahore – Pakistan.",
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
       "last_read": "2026-12-07"
@@ -773,7 +809,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -796,7 +833,8 @@
       ],
       "address": "12-A, XX Khayaban-e-Iqbal, DHA Phase 3",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -832,7 +870,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -857,7 +896,8 @@
       "note": "home page not in search results; fetched /solutions/. Financing = SBP solar financing; maintenance from FAQ",
       "emails": [],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -890,7 +930,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -915,7 +956,8 @@
       ],
       "address": "Head office: Lake City Meadows Phase 1, Lahore; Branch office: 124 Sector 4, Askari 6, Malir Cantt., Karachi",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -940,7 +982,8 @@
       "address": "48, Abu Bakar Block, New Garden Town, Lahore",
       "note": "email domain shown is rsenergy.com (not .com.pk)",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -965,7 +1008,8 @@
       ],
       "address": "Office # 09, First Floor, Khalid Business Centre, Block H-3 Johar Town, Lahore, Pakistan",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -994,7 +1038,8 @@
         "2026-11-28",
         "2026-12-01",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-11-04"
     },
@@ -1017,7 +1062,8 @@
         "info@skylinepower.pk"
       ],
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07",
       "address": "127 Ahmed Block New Garden Town Lahore Pakistan"
@@ -1048,7 +1094,8 @@
         "result": "not checked: no search result; not fetched"
       },
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -1073,7 +1120,8 @@
       ],
       "address": "Solar Tech House, Pine Avenue, Al-Hamd Gardens, Lahore",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -1097,7 +1145,8 @@
       "address": "H # 235/184, Saadat Colony, Johar Town, Lahore",
       "note": "/solar-solutions/ not in search results; fetched residential page (site also has commercial.html and industrial.html project pages, not fetched)",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -1120,7 +1169,8 @@
       "note": "Listed URL /the-sympl-way/ was not in search results; home page read instead. Email obfuscated by Cloudflare. Footer service links point to '#'. Not parked/hacked/redirected. Net metering and financing not mentioned.",
       "last_read": "2026-12-07",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "think-solar": {
@@ -1143,7 +1193,8 @@
       "address": "73-T CCA, Phase 2 DHA, Lahore",
       "note": "page also shows template placeholder info@website.com (omitted)",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -1172,7 +1223,8 @@
         "2026-11-25",
         "2026-11-28",
         "2026-12-01",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "uncertain_on": [
         "2026-12-07"
@@ -1198,7 +1250,8 @@
       ],
       "address": "Lahore Office: 76 H – Firdous Market Rd, Block H, near D Ground, Gulberg III, Lahore, 54000; Islamabad Office: 1st Floor, Dunya News, Plot 11, Sector G-7/1, Zero Point, Islamabad.",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     },
@@ -1229,7 +1282,8 @@
       ],
       "address": "44 – Commercial Area, Phase 2, DHA, Lahore.",
       "not_checked_on": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ],
       "last_read": "2026-12-07"
     }
