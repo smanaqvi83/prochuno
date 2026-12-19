@@ -1058,7 +1058,7 @@ open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'T
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
 # Response headers for Cloudflare (and Netlify, which also reads _headers); same rules as netlify.toml.
-open(f'{OUT}/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=604800\n')
+open(f'{OUT}/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/*\n  Cache-Control: public, max-age=604800\n')
 # Data for the MCP endpoint (worker.js, /mcp): the same PPIB fields the pages show, nothing else.
 # Valid/Lapsed is not stored here; the Worker computes it from `valid` on each request.
 open(f'{OUT}/mcp-data.json', 'w').write(json.dumps({
