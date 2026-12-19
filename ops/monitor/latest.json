@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-16",
-  "method": "WebSearch + web-fetch subagent (WebFetch). 16 Dec: Firecrawl job scrape denied by the auto-mode permission check; WebFetch read ppib.gov.pk, the Drive folder (title only, JS listing not visible) and a stale stored copy of nepra.org.pk/news.php (newest 20 Jul 2026); all 38 installer sites refused (PROVENANCE_REQUIRED, permission prompt unanswered). data.json unchanged on main since 12bd229.",
+  "checked": "2026-12-19",
+  "method": "WebSearch only. 19 Dec: Firecrawl job scrape denied by the auto-mode permission check ([Undermining Oversight]); web-fetch subagent refused ppib.gov.pk, the Drive folder and nepra.org.pk/news.php (PROVENANCE_REQUIRED, permission prompt unanswered), so installer sites were not attempted. data.json unchanged on main since 12bd229.",
   "ppib": {
     "in_prochuno_data": {
       "C-1": "2026-11-25",
@@ -41,7 +41,7 @@
       "List of Certified Installer C-2 (25-11-2026).pdf",
       "List of Certified Installer C-3 (25-11-2026).pdf"
     ],
-    "note": "16 Dec 2026: no list newer than 25 Nov 2026 seen (ppib.gov.pk read: installer lists only via Drive folder; Drive file list not visible). data.json unchanged (807). No validity date between 14 and 16 Dec. Next: 17 Dec Sarwar Engineering Works (C-1), Lapsed from 18 Dec. Maxell Power (C-1) validity 2026-11-21 still unconfirmed against PDF.",
+    "note": "19 Dec 2026: no list newer than 25 Nov 2026 seen (no PPIB page could be read; search only). data.json unchanged (807). Validity ended 17 Dec: Sarwar Engineering Works (C-1). Next: 8 Jan 2027 Smart Energy Engineering and Electronic Technologies (C-3), 10 Jan QuWatt (C-3), 16 Jan JNS International (C-3), 25 Jan seven certificates. Maxell Power (C-1) validity 2026-11-21 still unconfirmed against PDF.",
     "legacy_records_older_list": {
       "C-1": [
         "2024-10-25"
@@ -52,7 +52,7 @@
     },
     "records_in_data_json": 807,
     "drive_last_read": "2026-11-02",
-    "drive_note": "16 Dec: Drive folder fetched (HTTP 200) but only the page title came back; file list not seen",
+    "drive_note": "19 Dec: Drive folder not read (fetch refused, PROVENANCE_REQUIRED)",
     "ppib_home_last_read": "2026-12-16",
     "ppib_home_installer_links_2026_12_16": [
       "Certified Installers -> Drive folder",
@@ -240,7 +240,7 @@
         "Same FFCA notification, Rs1.195/unit (online story; exact date not seen)"
       ]
     ],
-    "nepra_note": "13 Dec: news page not read (fetch refused). New notice known only from search: SRO 2353(I)/2026 FFCA dated 8 Dec 2026. Latest prosumer amendment known: S.R.O 1330(I)/2026 of 6 Aug 2026."
+    "nepra_note": "19 Dec: news page not read (fetch refused). Search showed no NEPRA notification newer than S.R.O 2353(I)/2026 of 8 Dec; latest prosumer amendment known: S.R.O 1330(I)/2026 of 6 Aug 2026."
   },
   "installer_sites": {
     "alpha-renewables": {
@@ -272,7 +272,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -297,7 +298,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -322,7 +324,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07",
       "address": null
@@ -353,7 +356,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -379,7 +383,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -409,7 +414,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ]
     },
     "dynamic-renewables": {
@@ -429,7 +435,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -455,7 +462,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -484,7 +492,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -512,7 +521,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -545,7 +555,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -575,7 +586,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -599,7 +611,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": null
     },
@@ -638,7 +651,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -670,7 +684,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -694,7 +709,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -731,7 +747,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ]
     },
     "mefa-industries": {
@@ -756,7 +773,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -777,7 +795,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -800,7 +819,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "note_2026_11_07": "listed energy page not reachable via search; domain live (Nimir Chemicals page read)",
       "last_read": "2026-12-07"
@@ -839,7 +859,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -864,7 +885,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -902,7 +924,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -929,7 +952,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -964,7 +988,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -991,7 +1016,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1018,7 +1044,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1045,7 +1072,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1076,7 +1104,8 @@
         "2026-12-07",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-11-04"
     },
@@ -1101,7 +1130,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07",
       "address": "127 Ahmed Block New Garden Town Lahore Pakistan"
@@ -1134,7 +1164,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1161,7 +1192,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1187,7 +1219,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1212,7 +1245,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ]
     },
     "think-solar": {
@@ -1237,7 +1271,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1268,7 +1303,8 @@
         "2026-12-01",
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "uncertain_on": [
         "2026-12-07"
@@ -1296,7 +1332,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     },
@@ -1329,7 +1366,8 @@
       "not_checked_on": [
         "2026-12-10",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ],
       "last_read": "2026-12-07"
     }
