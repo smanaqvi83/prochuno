@@ -5,13 +5,17 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
-  (home, 11 city pages, ~798 installer profiles, guides and tools, methodology, privacy, 404, sitemap.xml, robots.txt, llms.txt).
+  (home, a page per city with enough listings, a profile per installer, the quote desk, guides and tools, methodology, about,
+  privacy, Claude connector, 404, sitemap.xml, robots.txt, llms.txt, mcp-data.json). Counts change with every PPIB import:
+  read them from the build's summary line, don't hard-code them in docs. [README.md](README.md) has the full flow and page map.
 - **Cloudflare (Workers static assets) builds and deploys on every push to `main`** (see `wrangler.jsonc` and `worker.js`). Every other branch and PR gets a preview URL on `*.smanaqvi83.workers.dev`. Never commit `prochuno-site/` — it is gitignored.
 - DNS for prochuno.com is on Cloudflare (nameservers harmony/porter.ns.cloudflare.com; registrar is still Spaceship). The apex has a placeholder proxied A record (192.0.2.1) and `www` is a proxied CNAME; the Worker routes serve both, and `worker.js` redirects www to the apex. Email (Spacemail) MX, SPF, DKIM (`spacemail._domainkey`) and the autodiscover SRV live in Cloudflare DNS — never delete them.
 - **Nightly rebuild:** `.github/workflows/daily-rebuild.yml` calls a Cloudflare deploy hook (secret `CF_DEPLOY_HOOK_URL`) at 00:07 Pakistan time, so Valid/Lapsed is recomputed every day even when nothing is pushed.
+- **Weekly report:** `.github/workflows/weekly-report.yml` posts an SEO report as a GitHub issue every Monday 09:00 PKT (secret `GOOGLE_SA_JSON`, script `.github/scripts/weekly_report.py`).
 - **Certificate status lives in one place:** `cert_status()` and `STATUS_LABEL` at the top of `build.py` ('current' = Valid, 'historical' = Lapsed, from the printed validity date and the build date in Pakistan time). City pages reuse it with the `PAGE_GRACE_DAYS` cutoff. `on_latest_list()` flags records from an older PPIB list than the newest one for their category. Change the rule there, not in templates.
 - **MCP endpoint:** `https://prochuno.com/mcp` is served by `worker.js` (tools `search_installers`, `estimate_solar_size`). It reads `mcp-data.json`, which `build.py` writes from `src/data.json`. The data honesty rules apply to it: PPIB fields only, no ratings. Check: `python3 build.py && node src/mcp.check.mjs`.
 - Forms (review, quote-request) post to Web3Forms using the public key in `src/forms.json`; submissions are emailed to info@prochuno.com.
+- **Quote desk** (`get-quotes.html`, built by `src/quote_desk.py`) is run by hand: see [docs/lead-desk.md](docs/lead-desk.md). `src/match_lead.py --log` writes `ops/leads.csv`, which holds customer phone numbers: it is gitignored, never commit it or paste its contents anywhere public.
 
 ## Files you may edit
 | File | What it is | Rules |
@@ -38,7 +42,8 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - Google ratings must not be copied into the site (Google terms). Link to Google instead.
 
 ## Commands
-- Build and check: `python3 build.py` → must print `records … cities … urls …` with no traceback.
+- Build and check: `python3 build.py` → must print `records … current … cities … city pages … urls …` with no traceback.
+- Module checks: every `src/*.check.py` (python3) and `src/*.check.js` / `src/mcp.check.mjs` (node) must pass after a change to the module it covers; run them all before a design or template push.
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist.
 - Commit style: short imperative subject, e.g. `News: 13 Oct 2026 (2 new)`. Push to `main`.
 
@@ -56,8 +61,11 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - This requirement applies only to SEO/AEO/GEO work. Existing source-data, review, design and publishing rules continue to apply; routine news and unrelated work retain their existing workflows.
 
 ## IndexNow (Bing, Yandex)
-- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Cloudflare's `WORKERS_CI_COMMIT_SHA`), then `src/indexnow.py` submits the ~44 main pages, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
+- `.github/workflows/indexnow.yml` runs on every push to `main`: it waits until `https://prochuno.com/version.txt` shows the pushed commit (written by `build.py` from Cloudflare's `WORKERS_CI_COMMIT_SHA`), then `src/indexnow.py` submits every sitemap URL except installer profiles, or all sitemap URLs when `src/data.json` or `src/reviews.json` changed. Google does not use IndexNow.
 - Never delete or rename the `<KEY>.txt` key file the build writes, or change `KEY` without keeping the old file live.
+
+## Docs to keep in sync
+- When a change adds or removes a page, module, workflow, secret or check, update [README.md](README.md) (flow, page map, layout) and this file in the same commit.
 
 ## Agents in this repo
 - `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
