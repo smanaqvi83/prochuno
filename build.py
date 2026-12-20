@@ -649,11 +649,6 @@ def profile(r, others):
     avg, cnt = rstats(r['slug'])
     hist = r['status'] == 'historical'
     nums = ', '.join(f'<a href="{tel(n)}">{E(n)}</a>' for n in r['nums']) or E(r['phone']) or 'Not provided'
-    faq = [(f"Is {name} a certified solar installer?", f"{name} is on the {r['list']} published by PPIB ({fdate(r['listdate'])}), with certificate {r['cert']} in category {r['cat']}. " + (f"The validity date printed on the list is {fdate(r['valid'])}, which has passed, so ask the company for its renewed certificate before you sign." if hist else f"The validity date printed on the list is {fdate(r['valid'])}.")),
-           (f"What size of solar system can {name} install?", f"Category {r['cat']}: {CATLONG[r['cat']]}."),
-           (f"Where is {name} located?", r['addr'] + (f" The list shows its coverage area as {r['area']}." if r['area'] else '')),
-           (f"How do I contact {name}?", f"Phone: {r['phone'] or 'not provided'}." + (f" Email: {r['email']}." if r['email'] else ''))]
-    if r['svc']: faq.append((f"What services does {name} offer?", "According to its own website: " + ', '.join(LBL[x] for x in r['svc']) + "."))
     svc = (f'<section class="panel"><h2>Services</h2><div class="svc" style="grid-column:auto">' + ''.join(f'<span>{E(LBL[x])}</span>' for x in r['svc']) + f'</div><p class="note">Listed on the company’s own website, <a href="{E(r["web"])}" target="_blank" rel="noopener nofollow">{E(host(r["web"]))}</a>, checked October 2026.</p></section>') if r['svc'] else \
           f'<section class="panel"><h2>Services</h2><p class="note">We haven’t confirmed this company’s services yet. Ask them directly, or, if this is your company, <a href="mailto:info@prochuno.com?subject={urllib.parse.quote("Update listing: "+name)}">send us your services</a>.</p></section>'
     winter_evidence = WSVC_EVIDENCE.get(r['slug'], [])
@@ -668,11 +663,13 @@ def profile(r, others):
         revs = f'<p class="rated" style="grid-column:auto"><b>★ {avg} out of 5</b> <span>{cnt} review{"s" if cnt>1 else ""}</span></p>' + ''.join(f'<div class="rv"><p class="rv-h"><b>{"★"*int(x["rating"])}{"☆"*(5-int(x["rating"]))}</b> {E(x["name"])} · <span class="note">{E(x.get("date",""))}</span></p><p>{E(x["text"])}</p></div>' for x in REV[r['slug']])
     else:
         revs = f'<p class="note">No reviews on ProChuno yet. Used {E(name)}? Your review helps others choose.</p>'
+    crumb_mid = ({"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"}
+                 if c in page_cities
+                 else {"@type":"ListItem","position":2,"name":"All installers by city","item":f"{SITE}installers/index.html"})
     ld = [{"@context":"https://schema.org","@type":"LocalBusiness","name":name,"url":url,"telephone":r['phone'],**({"email":r['email']} if r['email'] else {}),
            "address":{"@type":"PostalAddress","streetAddress":r['addr'],"addressLocality":c,"addressCountry":"PK"},"areaServed":r['area'] or c,"knowsAbout":"Solar PV installation",
            **({"aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":cnt,"bestRating":5,"worstRating":1}} if cnt else {})},
-          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},*([{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":f"{SITE}{cslug(c)}.html"}] if c in page_cities else []),{"@type":"ListItem","position":3 if c in page_cities else 2,"name":name,"item":url}]},
-          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},crumb_mid,{"@type":"ListItem","position":3,"name":name,"item":url}]}]
     title = next(t for t in (f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno', f'{name}, {c} | Solar installer | ProChuno', f'{name}, {c} | ProChuno', f'{name} | ProChuno') if len(t) <= 60 or t.endswith(f'{name} | ProChuno'))
     _st = 'certificate valid' if r['status'] == 'current' else 'validity date passed'
     desc = next(d for d in (f'{name}, {c}: PPIB/AEDB certified solar installer ({r["cat"]}), {_st}. Certificate {r["cert"]}, address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer ({r["cat"]}), {_st}. Address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer, {_st}. Phone and WhatsApp.') if len(d) <= 158 or d.endswith('Phone and WhatsApp.'))
@@ -712,10 +709,6 @@ def profile(r, others):
 </section>
 {svc}
 {winter_svc}
-<section class="panel"><h2>Is this your company?</h2><p class="note">Add this link to your website so customers can see your certificate details. It says you are listed on ProChuno; it is not a certification or endorsement.</p><textarea class="badgecode" readonly rows="2" aria-label="Link code for your website" onfocus="this.select()">&lt;a href="{url}"&gt;{E(name)} on ProChuno: certificate and contact details&lt;/a&gt;</textarea><p class="note">To update your details, email <a href="mailto:info@prochuno.com?subject={urllib.parse.quote("Update listing: "+name)}">info@prochuno.com</a>.</p></section>
-<section class="panel"><h2>Questions about {E(name)}</h2>
-{''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}
-</section>
 </div>
 <aside class="stack">
 <section class="panel"><h2>Reviews</h2>
@@ -733,8 +726,10 @@ def profile(r, others):
 </form>
 </section>
 <section class="panel"><h2>Is this your company?</h2>
-<p class="note">Add your services, photos, hours and a description, or correct a detail.</p>
-<a class="btn ghost" href="mailto:info@prochuno.com?subject={urllib.parse.quote('Claim listing: '+name)}">Claim this listing</a>
+<p class="note">Update a renewed certificate, add your website and services, or correct a detail.</p>
+<a class="btn ghost" href="mailto:info@prochuno.com?subject={urllib.parse.quote('Update listing: '+name)}">Claim or update listing</a>
+<p class="note">Optional link for your website (says you are listed on ProChuno, not certified or endorsed by it):</p>
+<textarea class="badgecode" readonly rows="2" aria-label="Link code for your website" onfocus="this.select()">&lt;a href="{url}"&gt;{E(name)} on ProChuno: certificate and contact details&lt;/a&gt;</textarea>
 <p class="note"><a href="mailto:info@prochuno.com?subject={urllib.parse.quote('Report a problem: '+name)}">Report a problem with this listing</a></p>
 </section>
 </aside>
