@@ -53,6 +53,7 @@ news, reviews, prices, guides ──────┤
 | Home with searchable directory, latest news | `build.py` (`src/home-directory.js`) |
 | City pages (`solar-installers-<city>.html`) for cities with enough listings; others redirect home | `build.py` |
 | One profile per installer (`installers/<slug>.html`) with call/WhatsApp buttons and a review form | `build.py` |
+| All installers A to Z by city (`installers/index.html`): plain links to every profile, so each is reachable without JavaScript | `build.py` (`az_page()`) |
 | Get 3 quotes (`get-quotes.html`, `thanks-quote.html`) | `src/quote_desk.py` |
 | Solar size calculator, winter solar calculator | `build.py`, `src/winter.py` |
 | Payback calculator, quote comparison, certificate check (`tools/`) | `src/payback.py`, `src/solar_tools.py`, `src/cert_check.py` |
@@ -86,7 +87,7 @@ news, reviews, prices, guides ──────┤
 | `src/reviews.json` | Approved reviews: `{"slug": [{"rating", "name", "text", "date"}]}` |
 | `src/prices.json` | Dated, linked price reports for the prices guide (rows older than 60 days drop out) |
 | `src/*.py`, `src/*.js` | Page modules and browser scripts used by the build |
-| `src/*.check.py`, `src/*.check.js`, `src/mcp.check.mjs` | Small runnable checks, one per module |
+| `src/*.check.py`, `src/*.check.js`, `src/mcp.check.mjs` | Small runnable checks, one per module; `src/reach.check.py` fails if any sitemap URL can't be reached from `/` by plain links |
 | `src/site.css`, `static/` | Styles; logo, icons, `analytics.js` (GA4 and Clarity IDs) |
 | `docs/lead-desk.md`, `ops/` | Quote desk runbook and lead-sheet template |
 | `.github/workflows/` | Nightly rebuild, IndexNow, weekly report |

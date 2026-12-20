@@ -192,6 +192,7 @@ def footer(p):
     <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a>
     <a href="{p}tools/installer-certificate-check.html">Certificate check</a>
     <a href="{p}methodology.html">How this directory works</a>
+    <a href="{p}installers/index.html">All installers A to Z</a>
     <a href="{p}{installer_stats.FNAME}">Installer numbers</a>
     <a href="{p}about.html">About</a>
     <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a>
@@ -483,7 +484,7 @@ def cities_section(p, exclude=None):
         have = [c for c in cs if c in page_cities and c != exclude]
         if not have: continue
         out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{", " + str(cur_c[c]) + " valid" if cur_c.get(c) else ""}</span></a></li>' for c in have) + '</ul></div>')
-    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
+    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div><p><a href="{p}installers/index.html">All installers in every city, A to Z</a></p></section>'
 
 def latest_and_news():
     return ('<section class="block" id="latest" aria-labelledby="latest-h" hidden><div class="head"><h2 id="latest-h">Latest solar news</h2><a href="#news">All news</a></div><ol class="latest" id="latest-list"></ol></section>',
@@ -1051,6 +1052,30 @@ simple_page(_st['fname'], _st['title'], _st['desc'], _st['inner'], _st['ld'], ex
 # DHA Lahore's own approved list (src/dha-lahore.json) next to each company's PPIB record.
 _dha = dha_lahore.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'fdate': fdate, 'ppib_folder': PPIB_FOLDER})
 simple_page(_dha['fname'], _dha['title'], _dha['desc'], _dha['inner'], _dha['ld'], extra=solar_tools.SOLAR_CSS)
+# All installers, A to Z by city: plain links to every profile, so each one is two clicks from the
+# home page without JavaScript (home and city pages lazy-load most cards).
+AZ_FNAME = 'installers/index.html'
+def az_page():
+    groups = []
+    for prov, cs in list(PROV.items()) + [('Other', sorted(c for c in cities if c not in CITY2PROV))]:
+        have = sorted(c for c in cs if c in byc)
+        if have: groups.append((prov, have))
+    jump = ''.join(f'<p><strong>{E(prov)}:</strong> ' + ', '.join(f'<a href="#{cslug(c)}">{E(c)}</a>' for c in have) + '</p>' for prov, have in groups)
+    secs = []
+    for prov, have in groups:
+        for c in have:
+            lst = sorted(byc[c], key=lambda r: r['name'].lower())
+            city_link = f' <a href="../{cslug(c)}.html">Compare installers in {E(c)}</a>' if c in page_cities else ''
+            items = ''.join(f'<li><a href="{r["slug"]}.html">{E(r["name"])}</a>, <span class="az-meta">{r["cat"]}, {STATUS_LABEL[r["status"]]}</span></li>' for r in lst)
+            secs.append(f'<section aria-labelledby="{cslug(c)}"><h2 id="{cslug(c)}">{E(c)}</h2><p class="note">{len(lst)} listed, {cur_c.get(c, 0)} valid.{city_link}</p><ul>{items}</ul></section>')
+    inner = (f'<p class="crumb"><a href="/">Home</a> / All installers</p><header class="phead"><h1>All certified solar installers in Pakistan, A to Z by city</h1>'
+             f'<p class="note">Every company on ProChuno, grouped by the city of its registered office: {N} listings from PPIB&rsquo;s C-1, C-2 and C-3 certified installer lists. '
+             f'&ldquo;Valid&rdquo; means the validity date printed on the list is {fdate(TODAY.isoformat())} or later; for a lapsed listing, ask the company for its current certificate. '
+             f'Being listed is not an endorsement.</p></header><div class="panel prose">{jump}</div><div class="panel prose">{"".join(secs)}</div>')
+    ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"All installers","item":SITE+AZ_FNAME}]}]
+    simple_page(AZ_FNAME, 'All Solar Installers in Pakistan, A to Z by City | ProChuno',
+                f'All {N} solar installers on PPIB certified lists, grouped by city, with certificate category and Valid or Lapsed status. Free directory.', inner, ld)
+az_page()
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
 thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
@@ -1106,10 +1131,10 @@ Key facts:
 {top}
 
 ## Installer profiles
-Each installer has a profile at {SITE}installers/<company-name>.html, listed in {SITE}sitemap.xml
+Each installer has a profile at {SITE}installers/<company-name>.html, listed by city at {SITE}installers/index.html and in {SITE}sitemap.xml
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
 SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME, dha_lahore.FNAME]
-urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html', SITE+'claude-connector.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html', SITE+'claude-connector.html', SITE+AZ_FNAME] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))

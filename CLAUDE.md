@@ -5,7 +5,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 
 ## How the site works
 - **Static site, generated.** `python3 build.py` reads `src/` and writes the whole site to `prochuno-site/`
-  (home, a page per city with enough listings, a profile per installer, the quote desk, guides and tools, methodology, about,
+  (home, a page per city with enough listings, a profile per installer, an A-to-Z index of all installers by city, the quote desk, guides and tools, methodology, about,
   privacy, Claude connector, 404, sitemap.xml, robots.txt, llms.txt, mcp-data.json). Counts change with every PPIB import:
   read them from the build's summary line, don't hard-code them in docs. [README.md](README.md) has the full flow and page map.
 - **Cloudflare (Workers static assets) builds and deploys on every push to `main`** (see `wrangler.jsonc` and `worker.js`). Every other branch and PR gets a preview URL on `*.smanaqvi83.workers.dev`. Never commit `prochuno-site/` — it is gitignored.
@@ -44,6 +44,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 ## Commands
 - Build and check: `python3 build.py` → must print `records … current … cities … city pages … urls …` with no traceback.
 - Module checks: every `src/*.check.py` (python3) and `src/*.check.js` / `src/mcp.check.mjs` (node) must pass after a change to the module it covers; run them all before a design or template push.
+- Reachability: `python3 src/reach.check.py` after a build must pass; every sitemap URL needs a plain HTML link path from `/` (home and city pages load most cards with JavaScript, so `installers/index.html` carries the links).
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist. Skip links built inside `<script>` strings (e.g. `'../installers/'+esc(...)+'.html'` on the certificate check): they are not real hrefs.
 - Commit style: short imperative subject. News PRs and commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
 
