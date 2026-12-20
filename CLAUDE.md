@@ -76,5 +76,5 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - When a change adds or removes a page, module, workflow, secret or check, update [README.md](README.md) (flow, page map, layout) and this file in the same commit.
 
 ## Agents in this repo
-- `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`. It also owns the solar prices guide: every Monday it adds dated, linked price reports to `src/prices.json`. If the newest row is over 30 days old, adding fresh rows comes before news; if it finds no report, it says so in its summary rather than staying silent (rows over 60 days old hide and the prices page goes empty).
+- `solar-news` — news update on a fresh branch, then a PR for Syed to merge (runs every 3 days as a scheduled task). Run with `/daily-news`. It also owns the solar prices guide: whenever the newest row in `src/prices.json` is more than 14 days old, adding fresh dated, linked price reports comes before news; if it finds no report, it says so in its summary rather than staying silent (rows over 60 days old hide and the prices page goes empty).
 - `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked. Run with `/seo-audit`.

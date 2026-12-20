@@ -92,7 +92,7 @@ def _figures(fresh, age):
         lines.append(f"A-grade solar panels: about <strong>Rs {lo}–{hi} per watt</strong> (a 585 W panel at Rs 40/W is about Rs 23,400).")
     if batteries:
         lo, hi = _range(batteries)
-        lines.append(f"Lithium batteries: about <strong>Rs {lo}–{hi} per kWh</strong> installed, battery only.")
+        lines.append(f"Lithium batteries: about <strong>Rs {lo}–{hi} per kWh</strong>, battery only; see each report for what its price includes.")
     warn = ""
     if age > WARN_DAYS:
         warn = (f'<p class="worksheet-caveat" role="note"><strong>These prices may be out of date.</strong> '

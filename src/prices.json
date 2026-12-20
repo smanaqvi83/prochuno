@@ -3,69 +3,36 @@
   "rows": [
     {
       "item": "panels",
-      "spec": "A-grade N-type bifacial panels, 580–620 W, quoted by city (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta and others)",
-      "low": 38,
-      "high": 47,
+      "spec": "Bulk/company rates for main brands (LONGi, Jinko, JA Solar, Canadian Solar, Trina, Premier Energy); delivery charged separately",
+      "low": 46.5,
+      "high": 50,
       "unit": "per_watt",
-      "date": "2026-10-17",
-      "source": "Daily Qudrat",
-      "url": "https://en.dailyqudrat.pk/107842/",
+      "date": "2026-12-20",
+      "source": "UrduPoint",
+      "url": "https://www.urdupoint.com/business/solar-panel-price.html",
       "seller": false
     },
     {
       "item": "panels",
-      "spec": "A-grade Tier-1 N-type panels (LONGi, JA, Jinko, Canadian Solar, Trina, AstroEnergy, Inverex, Crown, AIKO), reference market rates",
-      "low": 38.5,
-      "high": 43,
+      "spec": "Brand-wise market rates (LONGi, Jinko, Canadian Solar, JA Solar, Trina, Astronergy, AIKO, Crown Solar)",
+      "low": 39,
+      "high": 46.75,
       "unit": "per_watt",
-      "date": "2026-10-01",
-      "source": "SolarPanelRates.net",
-      "url": "https://solarpanelrates.net/",
+      "date": "2026-12-06",
+      "source": "The Pakistan Connect",
+      "url": "https://thepakistanconnect.com/solar-panel-prices-in-pakistan-latest-rates-revealed/",
       "seller": false
-    },
-    {
-      "item": "panels",
-      "spec": "B-grade panels (limited or no import documentation)",
-      "low": 25,
-      "high": 26,
-      "unit": "per_watt",
-      "date": "2026-10-01",
-      "source": "SolarPanelRates.net",
-      "url": "https://solarpanelrates.net/",
-      "seller": false
-    },
-    {
-      "item": "panels",
-      "spec": "Tier-1 standard N-type TOPCon (Jinko, JA, Trina)",
-      "low": 39.3,
-      "high": 43.75,
-      "unit": "per_watt",
-      "date": "2026-10-01",
-      "source": "Solar Citizen",
-      "url": "https://www.solarcitizen.com.pk/solar-panel-price-pakistan-today/",
-      "seller": true
-    },
-    {
-      "item": "panels",
-      "spec": "Tier-1 premium HPBC / HJT / ABC (LONGi X10, AIKO, Canadian Solar HJT)",
-      "low": 41.65,
-      "high": 46.2,
-      "unit": "per_watt",
-      "date": "2026-10-01",
-      "source": "Solar Citizen",
-      "url": "https://www.solarcitizen.com.pk/solar-panel-price-pakistan-today/",
-      "seller": true
     },
     {
       "item": "batteries",
-      "spec": "Lithium battery bank, installed, GST included, battery only (no inverter)",
-      "low": 45000,
-      "high": 65000,
+      "spec": "51.2 V 100 Ah (about 5 kWh) LiFePO4 lithium battery, range of public dealer listings",
+      "low": 42003,
+      "high": 50781,
       "unit": "per_kwh",
-      "date": "2026-10-16",
-      "source": "Solar Citizen",
-      "url": "https://www.solarcitizen.com.pk/lithium-battery-price-pakistan/",
-      "seller": true
+      "date": "2026-12-20",
+      "source": "SolarRate.pk",
+      "url": "https://solarrate.pk/lithium-battery-price",
+      "seller": false
     }
   ]
 }
