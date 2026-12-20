@@ -178,7 +178,8 @@ def helper(p, city=''):
 </section>"""
 
 def nav(p):
-    return f'''<nav class="topbar" aria-label="Main">
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main">
   <a class="brand" href="/">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="/#installers">Installers</a><a href="/#cities">Cities</a><details class="navmenu"><summary>Guides &amp; tools</summary><div class="navmenu-panel"><div><p class="navmenu-h">Calculators</p><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}tools/solar-payback-calculator.html">Payback calculator</a><a href="{p}get-quotes.html">Get 3 quotes</a></div><div><p class="navmenu-h">Guides</p><a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a><a href="{p}guides/net-metering-pakistan.html">Net metering</a><a href="{p}{dha_lahore.FNAME}">DHA Lahore installers</a><a href="{p}tools/installer-certificate-check.html">Check a certificate</a><a href="{p}methodology.html">How this directory works</a></div><a class="navmenu-cta" href="{p}get-quotes.html"><strong>Get quotes from certified installers</strong><span>Compare up to three written quotes. Free for homeowners.</span></a></div></details><a href="/#news">News</a><a href="/#faq">FAQ</a></div>
   <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
@@ -494,7 +495,7 @@ def home_body(p='', home_json=''):
   <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></span></p>
   {quick_chips(True, recs)}
 </header>
-<main>
+<main id="main">
 {home_directory(recs, p, home_json)}
 {latest}
 {winter.home_widget_section(WINTER_CTX)}
@@ -621,7 +622,7 @@ def city_page(c, city_json=''):
   <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></span></p>
   {quick_chips(False, rs, c)}
 </header>
-<main>
+<main id="main">
 {city_guide(c, rs)}
 {quote_cta(c)}
 {home_directory(rs, '', city_json, CITY_INITIAL, city=c)}
@@ -678,7 +679,7 @@ def profile(r, others):
     body = f'''<div class="wrap">
 {nav('../')}
 <p class="crumb"><a href="/">Home</a> / {city_link} / {E(name)}</p>
-<main>
+<main id="main">
 <header class="phead">
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}{old_list_chip(r)}</div>
   <h1>{E(name)}</h1>
@@ -800,7 +801,7 @@ for f in os.listdir('static'): shutil.copy(f'static/{f}', f'{OUT}/assets/{f}')
 def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow', extra=''):
     prefix = '../' * fname.count('/')
     pathlib.Path(OUT, fname).parent.mkdir(parents=True, exist_ok=True)
-    body = f'<div class="wrap">{nav(prefix)}<main class="doc">{inner}</main>{footer(prefix)}</div>'
+    body = f'<div class="wrap">{nav(prefix)}<main id="main" class="doc">{inner}</main>{footer(prefix)}</div>'
     open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld, extra).replace('index, follow', robots), body))
 def all_installers_html():
     jump = ' · '.join(f'<a href="#{city_anchor(c)}">{E(c)} ({cities[c]})</a>' for c in sorted(cities))
@@ -1000,7 +1001,7 @@ _dha = dha_lahore.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'fdate
 simple_page(_dha['fname'], _dha['title'], _dha['desc'], _dha['inner'], _dha['ld'], extra=solar_tools.SOLAR_CSS)
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
-thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
+thanks_body = f'<div class="wrap">{nav("")}<main id="main"><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
 open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'Thanks for your review.', SITE+'thanks.html', []).replace('index, follow', 'noindex'), thanks_body))
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
