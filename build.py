@@ -139,6 +139,7 @@ N, NCUR = len(recs), sum(1 for r in recs if r['status'] == 'current')
 NHIST = N - NCUR
 NSVC = sum(1 for r in recs if r['svc'])
 def cslug(c): return 'solar-installers-' + re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')
+def city_anchor(c): return 'city-' + re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')
 # City pages only where a lead can be served: at least 3 installers with a validity date still
 # ahead (the quote desk sends each request to up to three). Installers elsewhere stay in the
 # directory and keep their profiles; their old city URLs redirect to the home page.
@@ -192,6 +193,7 @@ def footer(p):
     <a href="{p}tools/solar-payback-calculator.html">Payback calculator</a>
     <a href="{p}tools/installer-certificate-check.html">Certificate check</a>
     <a href="{p}methodology.html">How this directory works</a>
+    <a href="{p}installers/index.html">All installers</a>
     <a href="{p}{installer_stats.FNAME}">Installer numbers</a>
     <a href="{p}about.html">About</a>
     <a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a>
@@ -483,7 +485,7 @@ def cities_section(p, exclude=None):
         have = [c for c in cs if c in page_cities and c != exclude]
         if not have: continue
         out.append(f'<div><h3>{E(prov)}</h3><ul class="citytiles">' + ''.join(f'<li><a href="{p}{cslug(c)}.html"><b>{E(c)}</b><span>{cities[c]} listed{", " + str(cur_c[c]) + " valid" if cur_c.get(c) else ""}</span></a></li>' for c in have) + '</ul></div>')
-    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
+    return f'<section class="block" id="cities" aria-labelledby="cities-h"><div class="head"><h2 id="cities-h">Browse by city</h2><a href="{p}installers/index.html">All {len(cities)} cities ({N})</a></div><p class="hint">“Valid” = the validity date printed on the PPIB certified list is {fdate(TODAY.isoformat())} or later. The rest are lapsed: many renew, so ask for the current certificate.</p><div class="prov">{"".join(out)}</div></section>'
 
 def latest_and_news():
     return ('<section class="block" id="latest" aria-labelledby="latest-h" hidden><div class="head"><h2 id="latest-h">Latest solar news</h2><a href="#news">All news</a></div><ol class="latest" id="latest-list"></ol></section>',
@@ -734,8 +736,8 @@ def profile(r, others):
     name, c = r['name'], r['city']
     # Built here, not nested in the page f-string: Netlify runs Python 3.11, which rejects
     # an f-string nested inside another that uses the same quote character.
-    city_link = f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)
-    see_all = f'<a href="../{cslug(c)}.html">See all in {E(c)}</a>' if c in page_cities else ''
+    city_link = f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else f'<a href="index.html#{city_anchor(c)}">{E(c)}</a>'
+    see_all = f'<a href="../{cslug(c)}.html">See all in {E(c)}</a>' if c in page_cities else (f'<a href="index.html#{city_anchor(c)}">See all in {E(c)}</a>' if others else '')
     url = f"{SITE}installers/{r['slug']}.html"
     avg, cnt = rstats(r['slug'])
     hist = r['status'] == 'historical'
@@ -890,6 +892,41 @@ def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow', extra=
     pathlib.Path(OUT, fname).parent.mkdir(parents=True, exist_ok=True)
     body = f'<div class="wrap">{nav(prefix)}<main class="doc">{inner}</main>{footer(prefix)}</div>'
     open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld, extra).replace('index, follow', robots), body))
+def all_installers_html():
+    jump = ' · '.join(f'<a href="#{city_anchor(c)}">{E(c)} ({cities[c]})</a>' for c in sorted(cities))
+    groups = list(PROV.items())
+    extra_cities = sorted(set(cities) - set(CITY2PROV))
+    if extra_cities:
+        groups.append(('Other cities', extra_cities))
+    sections = []
+    for prov, cs in groups:
+        have = [c for c in cs if byc.get(c)]
+        if not have:
+            continue
+        p_id = 'prov-' + re.sub(r'[^a-z0-9]+', '-', prov.lower()).strip('-')
+        city_blocks = []
+        for c in have:
+            lst = sorted(byc[c], key=sortkey)
+            nv = cur_c.get(c, 0)
+            cnt = f'{len(lst)} listed' + (f', {nv} valid' if nv else ', 0 valid')
+            ch = f'<a href="../{cslug(c)}.html">{E(c)}</a>' if c in page_cities else E(c)
+            items = ''.join(
+                f'<li><a href="{r["slug"]}.html"><b>{E(r["name"])}</b>'
+                f'<span>{r["cat"]}, {STATUS_LABEL[r["status"]].lower()} ({fdate(r["valid"])})</span></a></li>'
+                for r in lst
+            )
+            city_blocks.append(f'<div id="{city_anchor(c)}"><h3>{ch} <span>({cnt})</span></h3><ul class="citytiles simlist">{items}</ul></div>')
+        sections.append(f'<section class="block" aria-labelledby="{p_id}"><div class="head"><h2 id="{p_id}">{E(prov)}</h2></div><div class="prov">{"".join(city_blocks)}</div></section>')
+    return (f'<p class="crumb"><a href="/">Home</a> / All installers by city</p>'
+            f'<header class="phead"><h1>All certified solar installers by city</h1>'
+            f'<p class="note">{N} companies across {len(cities)} cities from PPIB’s certified installer lists, grouped by registered office city ({NCUR} with a certificate date on or after {fdate(TODAY.isoformat())}). Valid certificates appear first; a lapsed printed date does not prove a company has not renewed.</p></header>'
+            f'<nav class="panel prose" aria-label="Jump to city"><p><strong>Cities A to Z:</strong> {jump}</p></nav>'
+            + ''.join(sections))
+
+simple_page('installers/index.html', 'All Certified Solar Installers in Pakistan | ProChuno',
+  f'All {N} PPIB/AEDB certified-list solar installers across {len(cities)} Pakistani cities, grouped by city with category and certificate validity ({NCUR} valid).',
+  all_installers_html(),
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"All installers by city","item":SITE+"installers/index.html"}]}])
 simple_page('methodology.html','How ProChuno works | Methodology and sources','How ProChuno builds its directory of certified solar installers in Pakistan: sources, checks, validity status and how to report a mistake.',
   f'<p class="crumb"><a href="/">Home</a> / How this directory works</p><header class="phead"><h1>How this directory works</h1><p class="note">Where every listing comes from, what “Valid” and “Lapsed” mean, and how to correct a detail.</p></header>{methodology_html("", True)}',
   [{"@context":"https://schema.org","@type":"Dataset","name":"ProChuno directory of certified solar installers in Pakistan","description":f"{N} solar installer listings from PPIB certified installer lists (C-1, C-2, C-3), with certificate number, validity date, coverage area, registered address and contact details.","url":SITE+"methodology.html","creator":{"@type":"Organization","name":"ProChuno","url":SITE},"isBasedOn":PPIB_FOLDER,"spatialCoverage":"Pakistan","dateModified":DATA_DATE.isoformat(),"license":"https://prochuno.com/methodology.html"}])
@@ -1046,7 +1083,7 @@ simple_page(_cc['fname'], _cc['title'], _cc['desc'], _cc['inner'], _cc['ld'], ex
 # Registry statistics: every figure computed from recs with the site's own Valid/Lapsed rule.
 _st = installer_stats.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'data_date': DATA_DATE, 'fdate': fdate,
     'latest_list': LATEST_LIST, 'ppib_folder': PPIB_FOLDER,
-    'city_url': lambda c: f'{cslug(c)}.html' if c in page_cities else ''})
+    'city_url': lambda c: f'{cslug(c)}.html' if c in page_cities else f'installers/index.html#{city_anchor(c)}'})
 simple_page(_st['fname'], _st['title'], _st['desc'], _st['inner'], _st['ld'], extra=solar_tools.SOLAR_CSS)
 # DHA Lahore's own approved list (src/dha-lahore.json) next to each company's PPIB record.
 _dha = dha_lahore.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'fdate': fdate, 'ppib_folder': PPIB_FOLDER})
@@ -1083,6 +1120,7 @@ Key facts:
 
 ## Main pages
 - [Home: search and compare all installers]({SITE})
+- [All certified solar installers by city: plain HTML index of all {N} records across {len(cities)} cities]({SITE}installers/index.html)
 - [How this directory works: methodology and sources]({SITE}methodology.html)
 - [About ProChuno: who runs it and how it stays independent]({SITE}about.html)
 - [Solar system size calculator: rough kW from monthly electricity units]({SITE}solar-calculator.html)
@@ -1110,6 +1148,6 @@ Each installer has a profile at {SITE}installers/<company-name>.html, listed in 
 ''')
 WINTER_URLS = ['winter-solar-calculator.html', 'solar-water-heaters-pakistan.html', 'solar-panel-cleaning-pakistan.html']
 SOLAR_URLS = ['tools/solar-quote-comparison.html', 'guides/choose-solar-installer.html', prices.FNAME, net_metering.FNAME, quote_desk.FNAME, payback.FNAME, cert_check.FNAME, installer_stats.FNAME, dha_lahore.FNAME]
-urls = [SITE, SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html', SITE+'claude-connector.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
+urls = [SITE, SITE+'installers/index.html', SITE+'methodology.html', SITE+'about.html', SITE+'privacy.html', SITE+'solar-calculator.html', SITE+'claude-connector.html'] + [SITE+u for u in SOLAR_URLS] + [SITE+u for u in WINTER_URLS] + [f'{SITE}{cslug(c)}.html' for c in page_cities] + [f"{SITE}installers/{r['slug']}.html" for r in recs]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('records', N, 'current', NCUR, 'cities', len(cities), 'city pages', len(page_cities), 'urls', len(urls))

@@ -52,6 +52,7 @@ news, reviews, prices, guides ──────┤
 |---|---|
 | Home with searchable directory, latest news | `build.py` (`src/home-directory.js`) |
 | City pages (`solar-installers-<city>.html`) for cities with enough listings; others redirect home | `build.py` |
+| All installers by city (`installers/index.html`), plain HTML index of every city and profile | `build.py` |
 | One profile per installer (`installers/<slug>.html`) with call/WhatsApp buttons and a review form | `build.py` |
 | Get 3 quotes (`get-quotes.html`, `thanks-quote.html`) | `src/quote_desk.py` |
 | Solar size calculator, winter solar calculator | `build.py`, `src/winter.py` |

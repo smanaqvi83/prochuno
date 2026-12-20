@@ -29,7 +29,7 @@ SITEMAP = pathlib.Path("prochuno-site/sitemap.xml")
 
 def urls(include_profiles):
     locs = re.findall(r"<loc>([^<]+)</loc>", SITEMAP.read_text())
-    return [u for u in locs if include_profiles or "/installers/" not in u]
+    return [u for u in locs if include_profiles or u.endswith("/installers/index.html") or "/installers/" not in u]
 
 
 def wait_for(sha, timeout=900, every=20):
