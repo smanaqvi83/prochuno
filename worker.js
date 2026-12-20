@@ -157,11 +157,20 @@ export default {
       url.hostname = 'prochuno.com';
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === '/mcp') return mcp(request, env);
-    if (url.pathname.endsWith('/')) {
+    let res;
+    if (url.pathname === '/mcp') {
+      res = await mcp(request, env);
+    } else if (url.pathname.endsWith('/')) {
       url.pathname += 'index.html';
-      return env.ASSETS.fetch(new Request(url, request));
+      res = await env.ASSETS.fetch(new Request(url, request));
+    } else {
+      res = await env.ASSETS.fetch(request);
     }
-    return env.ASSETS.fetch(request);
+    if (url.hostname !== 'prochuno.com') {
+      const out = new Response(res.body, res);
+      out.headers.set('x-robots-tag', 'noindex, nofollow');
+      return out;
+    }
+    return res;
   },
 };
