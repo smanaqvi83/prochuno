@@ -45,11 +45,12 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - Build and check: `python3 build.py` → must print `records … current … cities … city pages … urls …` with no traceback.
 - Module checks: every `src/*.check.py` (python3) and `src/*.check.js` / `src/mcp.check.mjs` (node) must pass after a change to the module it covers; run them all before a design or template push.
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist. Skip links built inside `<script>` strings (e.g. `'../installers/'+esc(...)+'.html'` on the certificate check): they are not real hrefs.
-- Commit style: short imperative subject. News commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
+- Commit style: short imperative subject. News PRs and commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
 
 ## Branches, PRs and parallel agents
-- **Straight to `main`:** only routine news (`src/news.html`) and price rows (`src/prices.json`) from the `solar-news` workflow.
-- **Everything else** (templates, CSS, `build.py`, `src/` modules, data imports, workflows, docs): a new branch from the newest `main`, push it, open a PR and leave the merge to Syed. Cloudflare posts a preview URL for the branch.
+- **`main` is protected** (repository ruleset): no direct pushes, force-pushes or deletion, and every change reaches `main` through a pull request. A direct push is rejected with "repository rule violations".
+- **Every change**, news and price rows included: a new branch from the newest `main`, push it, open a PR and leave the merge to Syed. Cloudflare posts a preview URL for the branch.
+- `gh` GraphQL is blocked in some agent sessions; open PRs with the REST API: `gh api repos/smanaqvi83/prochuno/pulls -f title=… -f head=<branch> -f base=main -f body=…`.
 - More than one agent may be working at once. Never check out, commit to, push to, rebase or delete a branch you did not create, and never force-push `main`.
 - Before pushing, rebase your own branch onto the newest `origin/main` (news lands on `main` every few days). If your change touches the same files as another open branch, say so in the PR.
 - Two agents on the same machine need separate folders: `git worktree add ../prochuno-<task> -b <task> origin/main`. Never switch branches in a folder another agent is using.
