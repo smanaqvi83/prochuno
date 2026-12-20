@@ -46,10 +46,11 @@ GJS = open('src/google-rating.js').read()
 HELPER_JS = open('src/helper.js.html').read()
 PREVIEW_JS = open('src/preview.js.html').read()
 THEME_JS = open('src/theme.js').read()
-# Home-only compact directory script (city pages keep the inline JS below).
+# Directory script for home and city pages: first cards server-rendered, the rest lazy-loaded.
 HOME_DIR_JS = open('src/home-directory.js').read()
 HOME_JS = '<script>\n' + HOME_DIR_JS + '\n</script>'
 HOME_INITIAL = 12  # cards server-rendered on the home page
+CITY_INITIAL = 24  # cards server-rendered on a city page; the rest load on demand
 
 # Winter solar scope. Evidence-gated service tags live in their own registry,
 # separate from PPIB source data; the strict validator raises on anything that
@@ -305,82 +306,6 @@ def rail(city=None, has_review=False):
 <button type="button" class="btn rail-done" id="rail-done">Show results</button>
 </aside>'''
 
-JS = r'''
-<script>
-(function(){
-  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  const list=$('#list'), cards=$$('#list .card');
-  const q=$('#q'), city=$('#city'), size=$('#size'), svc=$('#svc'), minr=$('#minrating'), sortSel=$('#sort'), count=$('#count'), empty=$('#empty'), note=$('#svc-note'), winterNote=$('#svc-winter-note');
-  const WINTER=['thermal','cleaning','lithium','tilt'], isWinter=k=>WINTER.includes(k);
-  const stBtns=$$('#status button'); let status='';
-  if(cards.some(c=>c.dataset.rating)){minr.disabled=false;minr.closest('.field').hidden=false;if(!sortSel.querySelector('option[value="rating"]'))sortSel.add(new Option('Highest rated','rating'));}
-  const sizeOk={'':()=>true,'250':c=>true,'500':c=>c!=='C-3','big':c=>c==='C-1'};
-  function apply(){
-    const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), cv=city?city.value:'', sv=svc.value, mr=parseFloat(minr.value||0), sz=size.value;
-    note.hidden=!sv||isWinter(sv); if(winterNote) winterNote.hidden=!isWinter(sv)||cards.some(c=>(c.dataset.wsvc||'').split(' ').includes(sv)); let n=0;
-    for(const c of cards){
-      const ok=(!cv||c.dataset.city===cv)&&(!status||c.dataset.status===status)&&sizeOk[sz](c.dataset.cat)
-        &&(!sv||(isWinter(sv)?(c.dataset.wsvc||'').split(' ').includes(sv):c.dataset.svc.split(' ').includes(sv)))&&(!mr||parseFloat(c.dataset.rating||0)>=mr)&&terms.every(t=>c.dataset.hay.includes(t));
-      c.hidden=!ok; if(ok) n++;
-    }
-    empty.hidden=n>0;
-    count.textContent=`${n} installer${n===1?'':'s'}`+(cv?` in ${cv}`:'');
-    // Hiding cards shrinks the page and the browser clamps the scroll to the bottom (news/footer): bring the results back into view.
-    const rs=$('.results'); if(rs&&rs.getBoundingClientRect().bottom<120) rs.scrollIntoView({block:'start',behavior:'instant'});
-  }
-  function sortCards(){
-    const by=sortSel.value, nm=c=>c.querySelector('h3').textContent;
-    const rank=c=>(c.dataset.status==='current'?0:2)+(c.dataset.svc?0:1);
-    const cmp={
-      recommended:(a,b)=>rank(a)-rank(b)||nm(a).localeCompare(nm(b)),
-      az:(a,b)=>nm(a).localeCompare(nm(b)),
-      valid:(a,b)=>(b.dataset.valid||'').localeCompare(a.dataset.valid||'')||nm(a).localeCompare(nm(b)),
-      rating:(a,b)=>(parseFloat(b.dataset.rating||0)-parseFloat(a.dataset.rating||0))||(parseInt(b.dataset.reviews||0)-parseInt(a.dataset.reviews||0))||rank(a)-rank(b)
-    }[by];
-    [...cards].sort(cmp).forEach(c=>list.append(c));
-  }
-  stBtns.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.v;stBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));
-  [q,size,svc,minr].forEach(el=>el.addEventListener(el===q?'input':'change',apply));
-  // Evidence badges exist only when the registry has a real source. Clicking
-  // one applies its precise winter service filter.
-  list.addEventListener('click',e=>{const b=e.target.closest('.wsvc-badge');if(!b)return;svc.value=b.dataset.wsvc||'';apply();});
-  if(city) city.addEventListener('change',()=>{apply();try{localStorage.setItem('city',city.value)}catch(e){}});
-  sortSel.addEventListener('change',sortCards);
-  $('#reset').addEventListener('click',()=>{q.value='';if(city)city.value='';size.value='';svc.value='';minr.value='0';status='';stBtns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));apply();});
-  if(city){let saved='';try{saved=localStorage.getItem('city')||''}catch(e){} if(saved&&[...city.options].some(o=>o.value===saved)) city.value=saved;}
-  sortCards(); apply();
-  const fin=$('#finder'); if(fin){ const fc=$('#fcity'); if(fc&&city) fc.value=city.value;
-    if(fc&&city) fc.addEventListener('change',()=>{city.value=fc.value;city.dispatchEvent(new Event('change'));});
-    fin.addEventListener('submit',e=>{e.preventDefault(); if(fc&&city) city.value=fc.value; apply(); $('#installers .results').scrollIntoView();}); }
-  // compare up to three
-  const bar=$('#cmpbar'), dlg=$('#cmpdlg'), boxes=$$('.cmpbox');
-  function chosen(){return boxes.filter(b=>b.checked);}
-  function refresh(){const c=chosen();bar.hidden=c.length===0;$('#cmpn').textContent=`${c.length} of 3 selected`;$('#cmpgo').disabled=c.length<2;boxes.forEach(b=>{if(!b.checked)b.disabled=c.length>=3;});}
-  boxes.forEach(b=>b.addEventListener('change',refresh));
-  $('#cmpclear').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false;b.disabled=false});refresh();});
-  $('#cmpgo').addEventListener('click',()=>{
-    const cs=chosen().map(b=>b.closest('.card'));
-    const get=(c,sel)=>{const el=c.querySelector(sel);return el?el.innerHTML:'—'};
-    const dd=(c,label)=>{const d=[...c.querySelectorAll('.dl div')].find(x=>x.querySelector('dt').textContent.startsWith(label));return d?d.querySelector('dd').innerHTML:'—'};
-    const chip=(c,word)=>{const ch=[...c.querySelectorAll('.chip')].find(x=>x.textContent.startsWith(word));return ch?ch.querySelector('b').innerHTML:'—'};
-    const rows=[['Status',c=>get(c,'.status')],['Category',c=>c.querySelector('.chip').textContent],['Certificate',c=>chip(c,'Certificate')],['City',c=>get(c,'.place')],
-      ['Coverage area',c=>dd(c,'Listed coverage')],['Services',c=>c.querySelector('.svc')?[...c.querySelectorAll('.svc span')].map(s=>s.textContent).join(', '):'Not confirmed yet'],
-      ['Rating',c=>c.querySelector('.rated')?c.querySelector('.rated').innerHTML:'No reviews yet'],['Phone',c=>dd(c,'Phone')],['Address',c=>dd(c,'Registered')],['Source',c=>dd(c,'Source')],
-      ['',c=>c.querySelector('.actions').innerHTML]];
-    $('#cmpbody').innerHTML='<table class="cmpt"><thead><tr><th></th>'+cs.map(c=>'<td>'+c.querySelector('h3').innerHTML+'</td>').join('')+'</tr></thead><tbody>'+rows.map(([l,f])=>'<tr><th>'+l+'</th>'+cs.map(c=>'<td>'+f(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-    dlg.showModal();
-  });
-  $('#cmpclose').addEventListener('click',()=>dlg.close());
-  refresh();
-  // latest news strip
-  const items=$$('#news-list .news-item').slice(0,3), out=$('#latest-list');
-  if(items.length&&out){const newest=items[0].querySelector('time')?.getAttribute('datetime');
-    for(const it of items){const li=document.createElement('li'),t=it.querySelector('time'),a=it.querySelector('h3 a'),s=it.querySelector('.src');
-      if(t&&t.getAttribute('datetime')===newest){const b=document.createElement('span');b.className='badge-new';b.textContent='New';li.append(b);}
-      if(t)li.append(t.cloneNode(true)); if(a)li.append(a.cloneNode(true)); if(s){const p=document.createElement('p');p.className='src';p.textContent=s.textContent;li.append(p);} out.append(li);}
-    $('#latest').hidden=false;}
-})();
-</script>'''
 
 def quick_chips(home, rs, city=None):
     """One-tap filters under the search bar. Each sets an existing rail control, so the
@@ -421,41 +346,22 @@ function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',Stri
 b.addEventListener('click',function(){var o=!d.classList.contains('open');set(o);if(o){r.scrollIntoView({block:'start'});r.focus({preventScroll:true});}});
 if(k)k.addEventListener('click',function(){set(false);res.scrollIntoView({block:'start'});b.focus({preventScroll:true});});})();</script>"""
 
-def directory(rs, p, city=None):
-    rs = sorted(rs, key=sortkey)
-    return f'''<section class="block" id="installers" aria-labelledby="inst-h">
-<div class="head"><h2 id="inst-h">{'All solar installers in ' + E(city) if city else 'Solar installers'}</h2></div>
-<div class="dir">
-{rail(city)}
-<div class="results">
-<div class="resbar"><p class="count" id="count" aria-live="polite">{len(rs)} installers</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name A–Z</option>{'<option value="rating">Highest rated</option>' if any_reviews(rs) else ''}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
-<ul class="list" id="list">
-{chr(10).join(card(r, p) for r in rs)}
-</ul>
-<p class="empty" id="empty" hidden>No installers match. Try a shorter search, or reset the filters.</p>
-</div>
-</div>
-</section>
-{FILTER_TOGGLE_JS}
-{QUICK_JS}
-<div class="cmpbar" id="cmpbar" hidden><span id="cmpn">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
-<dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
-
-def home_directory(rs, p, json_name):
-    """Home-only directory: server-render the first HOME_INITIAL recommended cards.
+def home_directory(rs, p, json_name, city=None, n=HOME_INITIAL):
+    """Directory for home and city pages: server-render the first n recommended cards.
 
     The rest of the records arrive lazily from the content-hashed payload named
-    on the section by home_directory_data()/the build script below. City pages
-    keep using directory() untouched.
+    on the section (home_directory_data() and the build script below), so a long
+    city list no longer buries the page under hundreds of cards. Every profile
+    stays reachable by plain links through installers/index.html.
     """
     srt = sorted(rs, key=sortkey)
-    initial = srt[:HOME_INITIAL]
+    initial = srt[:n]
     has_review = any_reviews(rs)
     rating_opt = '<option value="rating">Highest rated</option>' if has_review else ''
-    return f'''<section class="block" id="installers" aria-labelledby="inst-h" data-total="{len(srt)}" data-initial="{HOME_INITIAL}" data-src="assets/{E(json_name)}" data-has-review="{1 if has_review else 0}">
-<div class="head"><h2 id="inst-h">Solar installers</h2></div>
+    return f'''<section class="block" id="installers" aria-labelledby="inst-h" data-total="{len(srt)}" data-initial="{n}" data-src="assets/{E(json_name)}" data-has-review="{1 if has_review else 0}">
+<div class="head"><h2 id="inst-h">{'All solar installers in ' + E(city) if city else 'Solar installers'}</h2></div>
 <div class="dir">
-{rail(None, has_review=has_review)}
+{rail(city, has_review=has_review)}
 <div class="results">
 <div class="resbar"><p class="count" id="count" aria-live="polite">Showing {len(initial)} of {len(srt)} installers, recommended first</p><div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="recommended">Recommended</option><option value="valid">Latest validity date</option><option value="az">Name, A to Z</option>{rating_opt}</select></div><button type="button" class="btn ghost tofilters" id="tofilters" aria-controls="filters" aria-expanded="false">Filters</button></div>
 <div class="dir-status" id="dir-status" role="status" aria-live="polite"></div>
@@ -472,10 +378,10 @@ def home_directory(rs, p, json_name):
 <div class="cmpbar" id="cmpbar" hidden><span id="cmpn" aria-live="polite">0 of 3 selected</span><button type="button" class="btn" id="cmpgo" disabled>Compare side by side</button><button type="button" class="btn ghost" id="cmpclear">Clear</button></div>
 <dialog class="cmpdlg" id="cmpdlg" aria-labelledby="cmp-h"><div class="dlg-h"><h2 id="cmp-h">Compare installers</h2><button type="button" class="btn ghost" id="cmpclose">Close</button></div><div class="dlg-b" id="cmpbody"></div></dialog>'''
 
-def home_directory_data(rs):
+def home_directory_data(rs, n=HOME_INITIAL):
     """Every record's escaped card HTML plus filter/sort metadata, recommended-first."""
     srt = sorted(rs, key=sortkey)
-    return {'total': len(srt), 'initial': HOME_INITIAL, 'generated': DATA_DATE.isoformat(),
+    return {'total': len(srt), 'initial': n, 'generated': DATA_DATE.isoformat(),
             'records': [dict(card_meta(r), html=card(r, '')) for r in srt]}
 
 def cities_section(p, exclude=None):
@@ -694,7 +600,7 @@ def quote_cta(c):
             f'Send your bill details once; up to three installers listed for {E(c)} contact you. Free, and nobody is ranked.</p>'
             f'<a class="btn primary" href="get-quotes.html">Request 3 written quotes</a></section>')
 
-def city_page(c):
+def city_page(c, json_name):
     rs = [r for r in recs if r['city'] == c]
     latest, news = latest_and_news()
     url = f'{SITE}{cslug(c)}.html'
@@ -712,21 +618,21 @@ def city_page(c):
   {quick_chips(False, rs, c)}
 </header>
 <main>
-{quote_cta(c)}
-{directory(rs, '', c)}
-{winter.city_winter_section(WINTER_CTX, c)}
 {city_guide(c, rs)}
+{quote_cta(c)}
+{home_directory(rs, '', json_name, city=c, n=CITY_INITIAL)}
+{winter.city_winter_section(WINTER_CTX, c)}
 {latest}
 {cities_section('', exclude=c)}
 {news}
 </main>
 {footer('')}
 </div>
-{JS}
+{HOME_JS}
 {helper('', c)}
 {HELPER_JS}'''
     ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":f"Solar installers in {c}","item":url}]},
-          {"@context":"https://schema.org","@type":"ItemList","name":f"Certified solar installers in {c}","numberOfItems":len(rs),"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(rs,key=sortkey))]}]
+          {"@context":"https://schema.org","@type":"ItemList","name":f"Certified solar installers in {c}","numberOfItems":min(len(rs), CITY_INITIAL),"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(rs,key=sortkey)[:CITY_INITIAL])]}]
     return standalone(head(title, desc, url, ld), body)
 
 DHA_META, _dha_rows = dha_lahore.load(recs)
@@ -872,7 +778,10 @@ hb = home_body('', home_json)
 if os.environ.get('ARTIFACT'): open('page.html', 'w').write(head(HOME_TITLE, HOME_DESC, SITE, home_ld()) + '\n' + hb + '\n' + PREVIEW_JS + '\n')
 open(f'{OUT}/index.html', 'w').write(standalone(head(HOME_TITLE, HOME_DESC, SITE, home_ld()), hb))
 for c in page_cities:
-    open(f'{OUT}/{cslug(c)}.html', 'w').write(city_page(c))
+    _cp = json.dumps(home_directory_data([r for r in recs if r['city'] == c], CITY_INITIAL), ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    _cj = f'{cslug(c)}-{hashlib.sha256(_cp).hexdigest()[:16]}.json'
+    pathlib.Path(OUT, 'assets', _cj).write_bytes(_cp)
+    open(f'{OUT}/{cslug(c)}.html', 'w').write(city_page(c, _cj))
 # Cities without a page (fewer than PAGE_MIN_VALID valid installers) send their URL home.
 open(f'{OUT}/_redirects', 'w').write(''.join(f'/{cslug(c)}.html / 301\n' for c in sorted(cities) if c not in page_cities))
 byc = {}

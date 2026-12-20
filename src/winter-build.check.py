@@ -180,10 +180,18 @@ def main():
                     f"{slug}: exact company source not linked")
                 assert ws.KNOWN_SERVICES[entry["service"]] in profile, f"{slug}: service label missing"
     badges = 0
-    # One badge per evidence row on the city pages. The home page also shows whichever
-    # companies are in its first 12 cards, which changes with the data, so it is not counted.
+    # One badge per evidence row across the city directories. City pages render their first
+    # cards and lazy-load the full list from assets/solar-installers-<city>-<hash>.json, so the
+    # full city lists are counted from those payloads and the city HTML is skipped. The home
+    # page also shows whichever companies are in its first 12 cards, so it is not counted.
+    city_html = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(OUT, "solar-installers-*.html"))}
+    for path in glob.glob(os.path.join(OUT, "assets", "solar-installers-*.json")):
+        if os.path.basename(path).rsplit("-", 1)[0] in city_html:
+            badges += sum(r["html"].count('class="wsvc-badge"') for r in json.loads(read(path))["records"])
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
         if os.path.basename(path) == "index.html" and os.path.dirname(path) == OUT.rstrip("/"):
+            continue
+        if os.path.basename(path)[:-5] in city_html:
             continue
         badges += read(path).count('class="wsvc-badge"')
     assert badges == expected_badges, f"found {badges} winter badges for {expected_badges} evidence rows"
