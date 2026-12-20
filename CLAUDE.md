@@ -44,8 +44,15 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 ## Commands
 - Build and check: `python3 build.py` → must print `records … current … cities … city pages … urls …` with no traceback.
 - Module checks: every `src/*.check.py` (python3) and `src/*.check.js` / `src/mcp.check.mjs` (node) must pass after a change to the module it covers; run them all before a design or template push.
-- Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist.
-- Commit style: short imperative subject, e.g. `News: 13 Oct 2026 (2 new)`. Push to `main`.
+- Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist. Skip links built inside `<script>` strings (e.g. `'../installers/'+esc(...)+'.html'` on the certificate check): they are not real hrefs.
+- Commit style: short imperative subject. News commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
+
+## Branches, PRs and parallel agents
+- **Straight to `main`:** only routine news (`src/news.html`) and price rows (`src/prices.json`) from the `solar-news` workflow.
+- **Everything else** (templates, CSS, `build.py`, `src/` modules, data imports, workflows, docs): a new branch from the newest `main`, push it, open a PR and leave the merge to Syed. Cloudflare posts a preview URL for the branch.
+- More than one agent may be working at once. Never check out, commit to, push to, rebase or delete a branch you did not create, and never force-push `main`.
+- Before pushing, rebase your own branch onto the newest `origin/main` (news lands on `main` every few days). If your change touches the same files as another open branch, say so in the PR.
+- Two agents on the same machine need separate folders: `git worktree add ../prochuno-<task> -b <task> origin/main`. Never switch branches in a folder another agent is using.
 
 ## Design and copy
 - [DESIGN.md](DESIGN.md) is the design authority (tokens, voice, priority order, four working passes, rejected patterns, accessibility, review checklist). [PRODUCT.md](PRODUCT.md) says who the site is for and what it must never claim.
@@ -68,5 +75,5 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - When a change adds or removes a page, module, workflow, secret or check, update [README.md](README.md) (flow, page map, layout) and this file in the same commit.
 
 ## Agents in this repo
-- `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
-- `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked.
+- `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`. It also owns the solar prices guide: every Monday it adds dated, linked price reports to `src/prices.json`. If the newest row is over 30 days old, adding fresh rows comes before news; if it finds no report, it says so in its summary rather than staying silent (rows over 60 days old hide and the prices page goes empty).
+- `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked. Run with `/seo-audit`.
