@@ -13,7 +13,7 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - **Nightly rebuild:** `.github/workflows/daily-rebuild.yml` calls a Cloudflare deploy hook (secret `CF_DEPLOY_HOOK_URL`) at 00:07 Pakistan time, so Valid/Lapsed is recomputed every day even when nothing is pushed.
 - **Weekly report:** `.github/workflows/weekly-report.yml` posts an SEO report as a GitHub issue every Monday 09:00 PKT (secret `GOOGLE_SA_JSON`, script `.github/scripts/weekly_report.py`).
 - **Certificate status lives in one place:** `cert_status()` and `STATUS_LABEL` at the top of `build.py` ('current' = Valid, 'historical' = Lapsed, from the printed validity date and the build date in Pakistan time). City pages reuse it with the `PAGE_GRACE_DAYS` cutoff. `on_latest_list()` flags records from an older PPIB list than the newest one for their category. Change the rule there, not in templates.
-- **MCP endpoint:** `https://prochuno.com/mcp` is served by `worker.js` (tools `search_installers`, `estimate_solar_size`). It reads `mcp-data.json`, which `build.py` writes from `src/data.json`. The data honesty rules apply to it: PPIB fields only, no ratings. Check: `python3 build.py && node src/mcp.check.mjs`.
+- **MCP endpoint:** `https://prochuno.com/mcp` is served by `worker.js` (tools `search_installers`, `estimate_solar_size`) and documented at `claude-connector.html`. It reads `mcp-data.json`, which `build.py` writes from `src/data.json`. The data honesty rules apply to it: PPIB fields only, no ratings. Keep `claude-connector.html` in sync with `TOOLS` in `worker.js`. Check: `python3 build.py && node src/mcp.check.mjs`.
 - Forms (review, quote-request) post to Web3Forms using the public key in `src/forms.json`; submissions are emailed to info@prochuno.com.
 - **Quote desk** (`get-quotes.html`, built by `src/quote_desk.py`) is run by hand: see [docs/lead-desk.md](docs/lead-desk.md). `src/match_lead.py --log` writes `ops/leads.csv`, which holds customer phone numbers: it is gitignored, never commit it or paste its contents anywhere public.
 
@@ -24,7 +24,9 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 | `src/reviews.json` | Approved customer reviews `{slug: [{rating, name, text, date}]}` | Only add reviews Syed has approved |
 | `src/prices.json` | Dated, linked solar price reports for the prices guide | One row per public report, figures copied as published, `seller: true` for sellers. Rows over 60 days old drop out automatically; `python3 src/prices.check.py` must pass |
 | `src/data.json` | Installer records from PPIB lists | Only change when Syed provides a new PPIB list; never invent fields |
-| `src/site.css`, `build.py` | Design and templates | Only when Syed asks for a design or page change; follow [DESIGN.md](DESIGN.md) |
+| `src/dha-lahore.json` | DHA Lahore approved solar companies list | Only update from a newer official list on `dhalahore.org`; `python3 src/dha_lahore.check.py` must pass |
+| `src/winter-services.json` | Evidence-gated winter service tags | Exact HTTPS URL on the company's own domain + check date; validated by `src/winter-services.py` |
+| `src/site.css`, `build.py`, `src/*.py`, `src/*.js` | Design, page modules and client scripts | Only when Syed asks for a design or page change; follow [DESIGN.md](DESIGN.md) |
 | `static/analytics.js` | GA4 and Clarity IDs | Only paste IDs Syed gives you |
 
 ## News item markup (exact)
@@ -68,5 +70,5 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - When a change adds or removes a page, module, workflow, secret or check, update [README.md](README.md) (flow, page map, layout) and this file in the same commit.
 
 ## Agents in this repo
-- `solar-news` — daily news update (search, write, build, commit, push). Run with `/daily-news`.
-- `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site; reports fixes, changes nothing unless asked.
+- `solar-news` — daily news update (`src/news.html`) and solar price-report upkeep (`src/prices.json`); builds, checks, commits and pushes. Run with `/daily-news`.
+- `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site against [SEO-AEO-GEO-PLAN.md](SEO-AEO-GEO-PLAN.md); reports fixes, changes nothing unless asked. Run with `/seo-audit`.
