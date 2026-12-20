@@ -46,8 +46,9 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 ## Commands
 - Build and check: `python3 build.py` → must print `records … current … cities … city pages … urls …` with no traceback.
 - Module checks: every `src/*.check.py` (python3) and `src/*.check.js` / `src/mcp.check.mjs` (node) must pass after a change to the module it covers; run them all before a design or template push.
+- Reachability: `python3 src/reach.check.py` after a build must pass; every sitemap URL needs a plain HTML link path from `/` (home and city pages lazy-load most cards, so `installers/index.html` carries the links).
 - Quick link check after a build: every `href`/`src` ending in .html/.js/.png under `prochuno-site/` must exist. Skip links built inside `<script>` strings (e.g. `'../installers/'+esc(...)+'.html'` on the certificate check): they are not real hrefs.
-- Commit style: short imperative subject. News PRs and commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
+- Commit style: one logical change per commit, so each can be reverted alone; short imperative subject with an area prefix (`SEO:`, `Perf:`, `Ops:`, `Docs:`). News PRs and commits use exactly `News: D Mon YYYY (N new)`, price commits `Prices: D Mon YYYY (N new)`.
 
 ## Branches, PRs and parallel agents
 - **`main` is protected** (repository ruleset): no direct pushes, force-pushes or deletion, and every change reaches `main` through a pull request. A direct push is rejected with "repository rule violations".
@@ -78,5 +79,5 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 - When a change adds or removes a page, module, workflow, secret or check, update [README.md](README.md) (flow, page map, layout) and this file in the same commit.
 
 ## Agents in this repo
-- `solar-news` — daily news update (`src/news.html`) and solar price-report upkeep (`src/prices.json`); builds, checks, commits and pushes. Run with `/daily-news`.
+- `solar-news` — news update (`src/news.html`) and solar price-report upkeep (`src/prices.json`) on a fresh branch, then a PR for Syed to merge; runs every 3 days as a scheduled task. Run with `/daily-news`. Whenever the newest panels or batteries row is over 21 days old it adds fresh dated reports, and says so when it finds none (rows over 60 days old hide and the prices page goes empty).
 - `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site against [SEO-AEO-GEO-PLAN.md](SEO-AEO-GEO-PLAN.md); reports fixes, changes nothing unless asked. Run with `/seo-audit`.
