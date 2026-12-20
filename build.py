@@ -159,7 +159,7 @@ def city_href(p, c):
 def helper(p, city=''):
     cities_sorted = [c for c, _ in cities.most_common()]
     copts = ''.join(f'<button type="button" data-v="{E(c)}">{E(c)}</button>' for c in cities_sorted[:11]) + '<button type="button" data-v="Other city">Other city</button>'
-    return f"""<button type="button" class="hlp-launch" id="hlp-launch" aria-controls="hlp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Get matched with installers</button>
+    return f"""<button type="button" class="hlp-launch" id="hlp-launch" aria-controls="hlp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Get matched<span class="hlp-more"> with installers</span></button>
 <section class="hlp" id="hlp" role="dialog" aria-labelledby="hlp-h" hidden data-city="{E(city)}" data-base="{p}">
 <div class="hlp-top"><div><h2 id="hlp-h">Let us help you</h2><p>Four quick questions and we’ll take it from there.</p></div><button type="button" class="hlp-x" id="hlp-x" aria-label="Close">×</button>
 <div class="hlp-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>

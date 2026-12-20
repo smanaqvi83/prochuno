@@ -155,7 +155,7 @@ h3{font-size:var(--text-lg)}
 /* Quick filter chips */
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs)}
 .quick-l{font:500 var(--text-xs)/1 var(--font-display);color:var(--color-muted);margin-right:var(--space-2xs)}
-.qchip{font:500 var(--text-sm)/1 var(--font-display);padding:7px var(--space-sm);border-radius:999px;border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-sheet);color:var(--color-ink);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out)}
+.qchip{font:500 var(--text-sm)/1 var(--font-display);padding:7px var(--space-sm);border-radius:var(--radius-pill);border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-sheet);color:var(--color-ink);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out)}
 a.qchip{text-decoration:none;display:inline-block}
 .qchip .n{font-family:var(--font-outlier);font-size:var(--text-xs);color:var(--color-muted)}
 .qchip:hover{border-color:var(--color-ink)}
@@ -381,6 +381,7 @@ form.review button{justify-self:start}
 .hlp-launch:hover{background:var(--color-paper-2)}
 .hlp-launch:active{transform:translateY(1px)}
 .hlp-launch svg{width:20px;height:20px;color:var(--color-accent)}
+@media (max-width:40rem){.hlp-more{display:none}}
 /* --cmpbar-h is the compare bar's live height (set in helper.js.html); it wraps to two rows on phones */
 body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(var(--cmpbar-h,84px) + var(--space-sm))}
 .hlp{position:fixed;right:var(--space-md);bottom:calc(var(--space-md) + env(safe-area-inset-bottom,0px));z-index:calc(var(--z-modal) + 1);width:min(380px,calc(100% - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--color-sheet);border:var(--rule-bar) solid var(--color-ink)}
