@@ -13,6 +13,8 @@ for path in pages:
     city = re.search(r'<h1[^>]*>Solar companies and installers in ([^<]+)</h1>', s).group(1)
     g = re.search(r'<section class="block" id="guide".*?</section>', s, re.S)
     assert g, f'{city}: no city guide'
+    assert s.index('id="guide"') < s.index('id="installers"'), f'{city}: city guide must precede card list'
+    assert 'id="news-list"' not in s, f'{city}: city page must not duplicate the national news list'
     g = g.group(0)
     assert re.search(r'<strong>Electricity company:</strong> [A-Z]', g), f'{city}: no electricity company'
     if city in pv:

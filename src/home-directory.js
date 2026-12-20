@@ -1,12 +1,11 @@
-/* ProChuno compact home directory (home page only).
+/* ProChuno compact directory (home and city pages).
  *
- * The home page server-renders only the first 12 recommended cards. This
- * script applies filters/sorting to those cards immediately, and lazily
- * fetches the content-hashed payload named by data-src on the #installers
- * section (every record's escaped card HTML plus metadata) the first time the
- * visitor touches the directory or Show more. There is no unversioned
- * fallback: the build names its own hashed file. City pages keep their own
- * inline script from build.py, unchanged.
+ * Home server-renders the first 12 recommended cards; city pages render the
+ * first 24 (or all of them when a city has 24 or fewer). This script filters
+ * and sorts those cards immediately, and lazily fetches the content-hashed
+ * payload named by data-src on #installers the first time the visitor filters,
+ * sorts or clicks Show more. Cities with all cards already rendered set no
+ * data-src and run completely in memory.
  *
  * The matching/sorting/selection helpers below are pure and mirror the
  * existing city-page semantics. They are exported for Node when this file is
@@ -194,8 +193,9 @@
     var step = parseInt(section && section.getAttribute('data-initial'), 10) || SHOW_STEP;
     var total = parseInt(section && section.getAttribute('data-total'), 10) || 0;
     var dataSrc = section ? section.getAttribute('data-src') || '' : '';
+    var fixedCity = section ? section.getAttribute('data-city') || '' : '';
     // Generator-computed: an approved review exists somewhere in the whole set,
-    // not only among the 12 seeded cards.
+    // not only among the seeded cards.
     var sectionHasReview = !!(section && section.getAttribute('data-has-review') === '1');
 
     var records = [];
@@ -216,6 +216,7 @@
     });
     records = sortRecords(records, 'recommended');
     if (!total) total = records.length;
+    if (!dataSrc || records.length >= total) loaded = true;
 
     function selectedCount() { return Object.keys(selected).length; }
 
@@ -241,7 +242,7 @@
     }
 
     function countText(matchedCount) {
-      var cv = city ? city.value : '';
+      var cv = (city ? city.value : '') || fixedCity;
       if (!loaded) {
         return 'Showing ' + matchedCount + ' of ' + total + ' installers' + (cv ? ' in ' + cv : '') + SEP + 'recommended first';
       }
