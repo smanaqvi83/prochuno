@@ -324,6 +324,7 @@ Remove these when you see them; do not restyle them into something similar:
 - The same section layout repeated for different questions, and a summary of the page at the end of the page.
 - Invented figures, dates, savings, installer counts, interface states or quotes.
 - Hype words, urgency ("limited time", "act now") and rhetorical questions.
+- Full-screen splash screens or loading overlays that cover the page on arrival.
 
 When a new unwanted pattern turns up, add it to this list by name.
 
