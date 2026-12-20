@@ -267,9 +267,8 @@ def _worksheet_page(ctx):
     canonical = site + "tools/solar-quote-comparison.html"
     title = "Solar quote comparison worksheet for Pakistan | ProChuno"
     description = (
-        "Compare two or three written solar quotes side by side: PKR total, system kWp, "
-        "inverter, battery, warranties, scope, taxes and exclusions. Runs in your browser; "
-        "quote inputs are not uploaded."
+        "Compare two or three written solar quotes side by side in your browser: PKR total, "
+        "kWp, inverter, battery, warranties, scope, taxes and exclusions."
     )
     fieldsets = "".join(_quote_fieldset(n) for n in (1, 2, 3))
     inner = """<p class="crumb"><a href="/">Home</a> / Solar quote comparison</p>
@@ -336,9 +335,8 @@ def _guide_page(ctx):
     canonical = site + "guides/choose-solar-installer.html"
     title = "How to choose a solar installer in Pakistan | ProChuno"
     description = (
-        "A practical checklist for comparing solar quotes in Pakistan: equal size and backup, "
-        "itemized scope, model numbers, written warranties, certificate status, payment milestones "
-        "and exclusions."
+        "Checklist for comparing written solar quotes in Pakistan: system size, backup, "
+        "model numbers, warranties, PPIB certificate validity and payment stages."
     )
     inner = """<p class="crumb"><a href="/">Home</a> / Choosing a solar installer</p>
 <header class="phead">

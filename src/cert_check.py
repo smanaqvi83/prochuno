@@ -62,8 +62,8 @@ def build_page(ctx):
     ncur = sum(1 for r in recs if r["status"] == "current")
     cats = "".join(f"<li><strong>{c}</strong>: {E(t)}</li>" for c, t in ctx["catlong"].items())
     title = "Check a solar installer's PPIB/AEDB certificate | ProChuno"
-    desc = (f"Is your solar installer certified? Search {len(recs)} PPIB/AEDB certificate records by company name "
-            "or certificate number, and learn how to check a certificate yourself before you sign.")
+    desc = (f"Search {len(recs)} PPIB/AEDB solar installer certificate records by company name or number, "
+            "and see how to confirm validity before you sign.")
 
     inner = f"""<p class="crumb"><a href="/">Home</a> / Certificate check</p>
 <header class="phead">
