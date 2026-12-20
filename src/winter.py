@@ -488,9 +488,9 @@ def page_water(ctx):
     p = ctx["site_relative"]
     faq = WATER_FAQ
     canon = ctx["site"] + "solar-water-heaters-pakistan.html"
-    title = "Solar water heaters in Pakistan: ETC sizing and costs | ProChuno"
-    desc = ("Compare evacuated tube, electric storage, instant and heat-pump water heating for Pakistan. "
-            "Sizing assumptions, winter and freeze limits, and why a dated installed quote is required.")
+    title = "Solar water heaters in Pakistan: sizing and limits | ProChuno"
+    desc = ("Compare evacuated tube, electric and heat-pump water heaters in Pakistan: sizing "
+            "assumptions, winter limits, and why a dated quote is needed.")
     services = [
         {"name": "Solar thermal sizing help",
          "desc": "Ask whether a supplier is available who can size a collector and tank from your household's daily hot-water use.",
@@ -547,9 +547,9 @@ def page_water(ctx):
 def page_cleaning(ctx):
     faq = CLEANING_FAQ
     canon = ctx["site"] + "solar-panel-cleaning-pakistan.html"
-    title = "Solar panel cleaning in Pakistan: dust, soiling and washing | ProChuno"
-    desc = ("How dust and smog affect solar output in Pakistan, a city tilt scenario table, a 10 kW Lahore and "
-            "Islamabad winter comparison, and how to ask about cleaning or a qualified inspection.")
+    title = "Solar panel cleaning in Pakistan: dust and washing | ProChuno"
+    desc = ("How dust and smog affect solar output in Pakistan, city tilt tables, a 10 kW Lahore and "
+            "Islamabad winter comparison, and cleaning safety.")
     services = [
         {"name": "Panel cleaning",
          "desc": "Ask whether a cleaning service is available for deposited dust and soiling on the glass.",
@@ -615,9 +615,9 @@ def page_cleaning(ctx):
 def page_calculator(ctx):
     faq = CALC_FAQ
     canon = ctx["site"] + "winter-solar-calculator.html"
-    title = "Winter solar calculator for Pakistan: generation, heating, hot water | ProChuno"
-    desc = ("Modeled PVGIS winter generation and cleaning recovery, a daytime heating and battery schedule, and "
-            "hot-water sizing with payback. Your own inputs and tariffs; no invented prices or ratings.")
+    title = "Winter solar calculator for Pakistan | ProChuno"
+    desc = ("Modeled PVGIS winter solar output, daytime heating and battery schedule, and hot-water "
+            "sizing for Pakistan using your own bill and tariff.")
     pvgis_cities = city_names(ctx["pvgis"])
     city_opts = "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in pvgis_cities)
     modes = "".join(

@@ -521,7 +521,7 @@ def home_ld():
             {"@context":"https://schema.org","@type":"ItemList","name":"Certified solar installers in Pakistan","numberOfItems":HOME_INITIAL,"itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}installers/{r['slug']}.html","name":r['name']} for i,r in enumerate(sorted(recs,key=sortkey)[:HOME_INITIAL])]}]
 
 HOME_TITLE = 'Solar Companies & Installers in Pakistan | ProChuno Directory'
-HOME_DESC = f'Find solar companies and installers in {len(cities)} Pakistani cities. Compare {N} PPIB/AEDB certified-list records, certificate dates and contact details, then call or WhatsApp directly.'
+HOME_DESC = f'Compare {N} solar companies on PPIB/AEDB certified lists across {len(cities)} Pakistani cities. Check certificate validity dates, call or WhatsApp directly.'
 
 # Electricity company (DISCO) per city page, with the official page checked on 3 Nov 2026.
 # kind: 'page' = its own net-metering / net-billing page; 'site' = official website only
@@ -609,7 +609,7 @@ def city_page(c, city_json=''):
     shown = sorted(rs, key=sortkey)[:CITY_INITIAL]
     url = f'{SITE}{cslug(c)}.html'
     nv = sum(1 for r in rs if r['status'] == 'current')
-    title = f'Solar Companies in {c}: {nv} with Valid Certificates | ProChuno' if nv else f'Solar Companies & Installers in {c} | {len(rs)} listed | ProChuno'
+    title = f'Solar Companies in {c}: {nv} Valid | ProChuno' if nv else f'Solar Companies in {c} ({len(rs)} Listed) | ProChuno'
     desc = (f'{len(rs)} solar companies in {c} from official PPIB/AEDB lists, {nv} with valid certificates. Check the certificate, call or WhatsApp, or get 3 free quotes.' if nv and len(rs) > 1 else f'{len(rs)} solar {"company" if len(rs)==1 else "companies"} and {"installer" if len(rs)==1 else "installers"} in {c} from PPIB/AEDB certified lists{", " + str(nv) + " with a validity date still ahead" if nv else ""}. Certificate, validity date, address, phone and WhatsApp for each; contact them directly.')
     body = f'''{SUNLOAD_TPL if city_json else ''}<div class="wrap">
 {nav('')}
@@ -670,7 +670,7 @@ def profile(r, others):
            "address":{"@type":"PostalAddress","streetAddress":r['addr'],"addressLocality":c,"addressCountry":"PK"},"areaServed":r['area'] or c,"knowsAbout":"Solar PV installation",
            **({"aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":cnt,"bestRating":5,"worstRating":1}} if cnt else {})},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},crumb_mid,{"@type":"ListItem","position":3,"name":name,"item":url}]}]
-    title = next(t for t in (f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno', f'{name}, {c} | Solar installer | ProChuno', f'{name}, {c} | ProChuno', f'{name} | ProChuno') if len(t) <= 60 or t.endswith(f'{name} | ProChuno'))
+    title = next(t for t in (f'{name}, {c} | Solar installer ({r["cat"]}) | ProChuno', f'{name}, {c} | Solar installer | ProChuno', f'{name}, {c} | ProChuno', f'{name} | ProChuno', f'{name}, {c}', name) if len(t) <= 65 or t == name)
     _st = 'certificate valid' if r['status'] == 'current' else 'validity date passed'
     desc = next(d for d in (f'{name}, {c}: PPIB/AEDB certified solar installer ({r["cat"]}), {_st}. Certificate {r["cert"]}, address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer ({r["cat"]}), {_st}. Address, phone and WhatsApp.', f'{name}, {c}: PPIB/AEDB solar installer, {_st}. Phone and WhatsApp.') if len(d) <= 158 or d.endswith('Phone and WhatsApp.'))
     sim = ''.join(f'<li><a href="{o["slug"]}.html"><b>{E(o["name"])}</b><span>{o["cat"]}, {STATUS_LABEL[o["status"]].lower()}</span></a></li>' for o in others)
@@ -936,7 +936,7 @@ __CALC_JS__
 </script>"""
 CALC_BODY = CALC_BODY.replace('__CALC_JS__', CALC_JS).replace('__CITIES__', CALC_CITIES).replace('__WA__', WA_NUM).replace('__WAICON__', WAICON)
 simple_page('solar-calculator.html', 'Solar system size calculator for Pakistan | ProChuno',
-  'Enter your monthly electricity units to get a rough solar system size in kW, see the valid installers in your city, and check what to ask before you sign. An estimate only.',
+  'Enter your monthly electricity units for a rough solar system size in kW, see valid installers in your city, and check what to ask before signing.',
   CALC_BODY,
   [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProChuno","item":SITE},{"@type":"ListItem","position":2,"name":"Solar size calculator","item":SITE+"solar-calculator.html"}]}])
 # Public docs for the MCP endpoint in worker.js (the Claude directory needs a public docs page).
