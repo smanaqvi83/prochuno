@@ -525,9 +525,6 @@ button.btn{cursor:pointer}
 @keyframes sl-fill{0%,25%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.sunload *{animation:none!important}}
 .dir-status:not(:empty){display:flex;align-items:center;gap:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted)}
-#splash{display:none}
-.splash-on #splash{display:grid;place-content:center;justify-items:center;gap:var(--space-sm);position:fixed;inset:0;z-index:700;background:var(--color-paper)}
-.splash-t{font:800 1.25rem/1 var(--font-display);color:var(--color-ink);letter-spacing:.01em}
 
 /* Dropdowns: where the browser supports customizable selects (Chromium 135+), the open list is drawn in the site's own
    paper, ink and rule colours instead of the OS menu. Other browsers keep their native menu, which follows color-scheme. */
