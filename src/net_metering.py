@@ -42,7 +42,7 @@ def build_page(ctx):
     canonical = site + FNAME
     title = "Net metering and net billing in Pakistan (2026 guide) | ProChuno"
     description = ("How rooftop solar net billing works in Pakistan under NEPRA's Prosumer Regulations 2026, "
-                   "how it differs from net metering, what it means for system size, and how to apply through your DISCO.")
+                   "how it differs from net metering, and how to apply.")
     stale = ""
     if (today - REVIEWED).days > STALE_DAYS:
         stale = (f'<p class="worksheet-caveat" role="note"><strong>Check before you rely on this.</strong> '
