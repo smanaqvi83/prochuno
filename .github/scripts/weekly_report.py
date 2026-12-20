@@ -1,7 +1,38 @@
 #!/usr/bin/env python3
 """ProChuno weekly report (Search Console + GA4). Reads the service account JSON from env GOOGLE_SA_JSON.
-Prints Markdown to stdout. Read-only: only reads Google data."""
-import json, os, datetime
+Prints Markdown to stdout. Read-only: only reads Google data and local repo freshness dates."""
+import json, os, datetime, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+import net_metering, payback
+
+def freshness_lines(today):
+    lines = ["", "## Content freshness"]
+    rows = json.loads((ROOT / "src/prices.json").read_text())["rows"]
+    for item, label in (("panels", "Solar panel prices"), ("batteries", "Lithium battery prices")):
+        dates = sorted((datetime.date.fromisoformat(r["date"]) for r in rows if r["item"] == item), reverse=True)
+        if not dates:
+            lines.append(f"- **ACTION NEEDED:** {label} has no rows in `src/prices.json`")
+            continue
+        age = (today - dates[0]).days
+        flag = " (**HIDDEN >60d: refill now**)" if age > 60 else (" (**refresh due >21d**)" if age > 21 else "")
+        lines.append(f"- {label}: newest {dates[0]} ({age}d old){flag}")
+    dha_checked = datetime.date.fromisoformat(json.loads((ROOT / "src/dha-lahore.json").read_text())["checked"])
+    for label, rev, limit in (
+        ("Net-metering guide (`src/net_metering.py`)", net_metering.REVIEWED, net_metering.STALE_DAYS),
+        ("Payback calculator (`src/payback.py`)", payback.REVIEWED, payback.STALE_DAYS),
+        ("DHA Lahore guide (`src/dha-lahore.json`)", dha_checked, 90),
+    ):
+        age = (today - rev).days
+        flag = f" (**STALE >{limit}d**)" if age > limit else (f" (**re-check soon, {limit - age}d left**)" if age > limit - 15 else "")
+        lines.append(f"- {label}: checked {rev} ({age}d old){flag}")
+    return lines
+
+if __name__ == "__main__" and os.environ.get("FRESHNESS_ONLY") == "1":
+    print("\n".join(freshness_lines(datetime.date.today())).strip())
+    raise SystemExit(0)
+
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
@@ -81,4 +112,5 @@ for u in ["/", "/solar-installers-lahore.html", "/solar-installers-karachi.html"
     st = ix.get("coverageState") or i.get("error") or "?"
     if ix.get("lastCrawlTime"): st += f" (last crawl {ix['lastCrawlTime'][:10]})"
     L.append(f"- {u}: {st}")
+L += freshness_lines(today)
 print("\n".join(L))
