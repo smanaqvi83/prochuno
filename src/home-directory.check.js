@@ -197,4 +197,31 @@ assert.ok(fs.existsSync(homePath), 'Run python3 build.py before the generated-ou
     console.log('home payload: ' + rel + ', ' + data.total + ' records, ' + initial + ' initial cards');
 }
 
+// --- city pages: compact payload when total > initial, inline otherwise ----
+const cityFiles = fs.readdirSync(path.join(root, 'prochuno-site'))
+  .filter(f => /^solar-installers-.+\.html$/.test(f))
+  .sort();
+assert.ok(cityFiles.length >= 5, 'expected generated city pages');
+for (const file of cityFiles) {
+  const html = fs.readFileSync(path.join(root, 'prochuno-site', file), 'utf8');
+  const total = parseInt((html.match(/data-total="(\d+)"/) || [])[1], 10);
+  const initial = parseInt((html.match(/data-initial="(\d+)"/) || [])[1], 10);
+  const slugs = (html.match(/data-slug="[^"]+"/g) || []).map(s => s.slice(11, -1));
+  const ref = html.match(/data-src="(assets\/solar-installers-[a-z0-9-]+-[0-9a-f]{16}\.json)"/);
+  assert.strictEqual(slugs.length, Math.min(total, initial), file + ': rendered card count mismatch');
+  if (total > initial) {
+    assert.ok(ref, file + ': city with >' + initial + ' records must set content-hashed data-src');
+    const payloadPath = path.join(root, 'prochuno-site', ref[1]);
+    assert.ok(fs.existsSync(payloadPath), file + ': missing city payload ' + ref[1]);
+    const bytes = fs.readFileSync(payloadPath);
+    const hash = crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+    assert.ok(path.basename(ref[1]).endsWith('-' + hash + '.json'), file + ': city payload hash mismatch');
+    const data = JSON.parse(bytes.toString('utf8'));
+    assert.strictEqual(data.total, total, file + ': city payload total mismatch');
+    assert.deepStrictEqual(slugs, data.records.slice(0, initial).map(r => r.slug), file + ': initial cards order mismatch');
+  } else {
+    assert.strictEqual(ref, null, file + ': small city page should not emit a lazy payload');
+  }
+}
+
 console.log('home-directory ok');

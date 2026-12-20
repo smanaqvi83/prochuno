@@ -180,12 +180,25 @@ def main():
                     f"{slug}: exact company source not linked")
                 assert ws.KNOWN_SERVICES[entry["service"]] in profile, f"{slug}: service label missing"
     badges = 0
-    # One badge per evidence row on the city pages. The home page also shows whichever
-    # companies are in its first 12 cards, which changes with the data, so it is not counted.
+    # One badge per evidence row across the full directory payload, and across
+    # city pages (from each city's lazy payload when compact, else inline HTML)
+    # plus non-home/non-city HTML pages.
+    home_ref = re.search(r'data-src="(assets/home-installers-[0-9a-f]+\.json)"', home)
+    assert home_ref, "home: missing data-src payload"
+    home_payload = json.loads(read(os.path.join(OUT, home_ref.group(1))))
+    home_badges = sum(r["html"].count('class="wsvc-badge"') for r in home_payload["records"])
+    assert home_badges == expected_badges, f"home payload has {home_badges} winter badges for {expected_badges} evidence rows"
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
-        if os.path.basename(path) == "index.html" and os.path.dirname(path) == OUT.rstrip("/"):
+        base = os.path.basename(path)
+        if base == "index.html" and os.path.dirname(path) == OUT.rstrip("/"):
             continue
-        badges += read(path).count('class="wsvc-badge"')
+        doc = read(path)
+        city_ref = re.search(r'data-src="(assets/solar-installers-[a-z0-9-]+-[0-9a-f]+\.json)"', doc)
+        if city_ref:
+            cp = json.loads(read(os.path.join(OUT, city_ref.group(1))))
+            badges += sum(r["html"].count('class="wsvc-badge"') for r in cp["records"])
+        else:
+            badges += doc.count('class="wsvc-badge"')
     assert badges == expected_badges, f"found {badges} winter badges for {expected_badges} evidence rows"
     # scan every generated HTML once for NaN/Infinity tokens
     for path in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
