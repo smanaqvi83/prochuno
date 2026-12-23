@@ -3,6 +3,9 @@
  * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P pass H pass E pass S pass R pass V pass · weakest: card rows on pages with many results stay dense, kept because the rows are the product */
 /* Hallmark · waive 37 · the fourth family is only the Urdu tagline's installed-font fallback and no webfont loads for it · the ProChuno wordmark carries an Urdu line that needs a Nastaliq face */
+@font-face{font-family:"Hanken Grotesk";src:url(/assets/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/ibm-plex-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/ibm-plex-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -93,6 +96,8 @@ h3{font-size:var(--text-lg)}
 
 /* Top bar */
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:var(--z-sticky-nav);background:var(--color-sheet);display:flex;align-items:center;gap:var(--space-lg);padding-block:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule)}
+.skip{position:absolute;left:var(--space-md);top:-100px;z-index:var(--z-modal);padding:var(--space-sm) var(--space-md);background:var(--color-sheet);color:var(--color-ink);border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-display)}
+.skip:focus{top:var(--space-sm)}
 .brand{display:inline-flex;align-items:center;gap:var(--space-sm);font:600 1.25rem/1 var(--font-display);letter-spacing:var(--tracking-display);color:var(--color-ink);text-decoration:none;margin-right:auto}
 .brand svg{width:32px;height:32px;flex:none}
 .lg-bg{fill:var(--color-ink)} .lg-sun{fill:var(--color-sheet)} .lg-ray{stroke:var(--color-sheet);fill:none}
@@ -152,7 +157,7 @@ h3{font-size:var(--text-lg)}
 /* Quick filter chips */
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs)}
 .quick-l{font:500 var(--text-xs)/1 var(--font-display);color:var(--color-muted);margin-right:var(--space-2xs)}
-.qchip{font:500 var(--text-sm)/1 var(--font-display);padding:7px var(--space-sm);border-radius:999px;border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-sheet);color:var(--color-ink);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out)}
+.qchip{font:500 var(--text-sm)/1 var(--font-display);padding:7px var(--space-sm);border-radius:var(--radius-pill);border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-sheet);color:var(--color-ink);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out)}
 a.qchip{text-decoration:none;display:inline-block}
 .qchip .n{font-family:var(--font-outlier);font-size:var(--text-xs);color:var(--color-muted)}
 .qchip:hover{border-color:var(--color-ink)}
@@ -378,6 +383,7 @@ form.review button{justify-self:start}
 .hlp-launch:hover{background:var(--color-paper-2)}
 .hlp-launch:active{transform:translateY(1px)}
 .hlp-launch svg{width:20px;height:20px;color:var(--color-accent)}
+@media (max-width:40rem){.hlp-more{display:none}}
 /* --cmpbar-h is the compare bar's live height (set in helper.js.html); it wraps to two rows on phones */
 body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(var(--cmpbar-h,84px) + var(--space-sm))}
 .hlp{position:fixed;right:var(--space-md);bottom:calc(var(--space-md) + env(safe-area-inset-bottom,0px));z-index:calc(var(--z-modal) + 1);width:min(380px,calc(100% - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--color-sheet);border:var(--rule-bar) solid var(--color-ink)}
@@ -410,6 +416,8 @@ body.cmp-on .hlp-launch,body.cmp-on .hlp{bottom:calc(var(--cmpbar-h,84px) + var(
 .stwrap.open,.stwrap:hover,.stwrap:focus-within,.card .stwrap.open,.card .stwrap:hover,.card .stwrap:focus-within{z-index:var(--z-tooltip)}
 .card:has(.stwrap.open),.card:has(.stwrap:hover),.card:has(.stwrap:focus-within){z-index:2}
 .info{width:22px;height:22px;border-radius:var(--radius-pill);border:var(--rule-hair) solid var(--color-muted);background:transparent;color:var(--color-muted);font:500 var(--text-xs)/1 var(--font-outlier);padding:0;cursor:pointer;display:inline-grid;place-items:center}
+.info{position:relative}
+.info::before{content:"";position:absolute;inset:-11px}
 .info:hover,.info:focus-visible{border-color:var(--color-ink);color:var(--color-ink)}
 .tip{position:absolute;left:0;top:calc(100% + 8px);z-index:var(--z-tooltip);width:max-content;max-width:min(280px,calc(100% - 32px));background:var(--color-ink);color:var(--color-sheet);border-radius:var(--radius-pill);box-shadow:0 4px 16px rgb(0 0 0 / .35);font:400 var(--text-xs)/1.4 var(--font-body);padding:var(--space-sm);display:none;white-space:normal}
 .tip.r{left:auto;right:0}

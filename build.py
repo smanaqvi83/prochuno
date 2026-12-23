@@ -131,7 +131,7 @@ WA_NUM = '923254967648'
 PPIB_FOLDER = 'https://drive.google.com/drive/folders/14HJp92Ea7l4-GvaU9H7zsYyOotyq53ZO'
 ANALYTICS = '<script src="/assets/analytics.js" defer></script>'
 ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230D1821%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23E8ECF1%27/%3E%3C/svg%3E">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">'
+FONTS = '<link rel="preload" href="/assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>'  # self-hosted, see static/FONTS-OFL.txt; @font-face is in src/site.css
 RESET = '<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>'
 
 cities = Counter(r['city'] for r in recs)
@@ -159,7 +159,7 @@ def city_href(p, c):
 def helper(p, city=''):
     cities_sorted = [c for c, _ in cities.most_common()]
     copts = ''.join(f'<button type="button" data-v="{E(c)}">{E(c)}</button>' for c in cities_sorted[:11]) + '<button type="button" data-v="Other city">Other city</button>'
-    return f"""<button type="button" class="hlp-launch" id="hlp-launch" aria-controls="hlp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Get matched with installers</button>
+    return f"""<button type="button" class="hlp-launch" id="hlp-launch" aria-controls="hlp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Get matched<span class="hlp-more"> with installers</span></button>
 <section class="hlp" id="hlp" role="dialog" aria-labelledby="hlp-h" hidden data-city="{E(city)}" data-base="{p}">
 <div class="hlp-top"><div><h2 id="hlp-h">Let us help you</h2><p>Four quick questions and we’ll take it from there.</p></div><button type="button" class="hlp-x" id="hlp-x" aria-label="Close">×</button>
 <div class="hlp-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
@@ -178,8 +178,9 @@ def helper(p, city=''):
 </section>"""
 
 def nav(p):
-    return f'''<nav class="topbar" aria-label="Main">
-  <a class="brand" href="/" aria-label="ProChuno home">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="/">{LOGO}<span class="brand-txt"><span>Pro<b>Chuno</b></span><small class="brand-sub">Choose a Pro, <span lang="ur" dir="rtl">پرو چُنو</span></small></span></a>
   <div class="nav"><a href="/#installers">Installers</a><a href="/#cities">Cities</a><details class="navmenu"><summary>Guides &amp; tools</summary><div class="navmenu-panel"><div><p class="navmenu-h">Calculators</p><a href="{p}solar-calculator.html">Size calculator</a><a href="{p}tools/solar-payback-calculator.html">Payback calculator</a><a href="{p}get-quotes.html">Get 3 quotes</a></div><div><p class="navmenu-h">Guides</p><a href="{p}guides/solar-system-prices-pakistan.html">Solar prices</a><a href="{p}guides/net-metering-pakistan.html">Net metering</a><a href="{p}{dha_lahore.FNAME}">DHA Lahore installers</a><a href="{p}tools/installer-certificate-check.html">Check a certificate</a><a href="{p}methodology.html">How this directory works</a></div><a class="navmenu-cta" href="{p}get-quotes.html"><strong>Get quotes from certified installers</strong><span>Compare up to three written quotes. Free for homeowners.</span></a></div></details><a href="/#news">News</a><a href="/#faq">FAQ</a></div>
   <button class="themetoggle" id="themetoggle" type="button" aria-label="Switch colour theme" title="Light or dark. Follows your system setting until you choose."><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <a class="topcall" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp ProChuno on {PHONE_DISP}">{WAICON}<span>{PHONE_DISP}</span></a>
@@ -494,7 +495,7 @@ def home_body(p='', home_json=''):
   <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{NCUR}</b> with a certificate date still valid · data checked {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> For the rest the printed date has passed; many renew, so confirm the current certificate before you book.</span></span></p>
   {quick_chips(True, recs)}
 </header>
-<main>
+<main id="main">
 {home_directory(recs, p, home_json)}
 {latest}
 {winter.home_widget_section(WINTER_CTX)}
@@ -621,7 +622,7 @@ def city_page(c, city_json=''):
   <p class="factline"><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f'<b>{nv}</b> with a certificate date still valid · data checked' if nv else 'Data checked'} {fdate(DATA_DATE.isoformat())}.<span class="fl-more"> {'For the rest' if nv else 'For these listings'} the printed date has passed; many renew, so ask for the current certificate.</span></span></p>
   {quick_chips(False, rs, c)}
 </header>
-<main>
+<main id="main">
 {city_guide(c, rs)}
 {quote_cta(c)}
 {home_directory(rs, '', city_json, CITY_INITIAL, city=c)}
@@ -678,7 +679,7 @@ def profile(r, others):
     body = f'''<div class="wrap">
 {nav('../')}
 <p class="crumb"><a href="/">Home</a> / {city_link} / {E(name)}</p>
-<main>
+<main id="main">
 <header class="phead">
   <div class="badges">{status_badge(r)}<span class="chip cat-{r['cat'].lower()}"><b>{r['cat']}</b>, {CATTXT[r['cat']][0].lower()+CATTXT[r['cat']][1:]}</span>{'' if r['tech']=='Solar' else f'<span class="chip">{E(r["tech"])}</span>'}{'<span class="chip">Services confirmed</span>' if r['svc'] else ''}{old_list_chip(r)}</div>
   <h1>{E(name)}</h1>
@@ -800,7 +801,7 @@ for f in os.listdir('static'): shutil.copy(f'static/{f}', f'{OUT}/assets/{f}')
 def simple_page(fname, title, desc, inner, ld=[] ,robots='index, follow', extra=''):
     prefix = '../' * fname.count('/')
     pathlib.Path(OUT, fname).parent.mkdir(parents=True, exist_ok=True)
-    body = f'<div class="wrap">{nav(prefix)}<main class="doc">{inner}</main>{footer(prefix)}</div>'
+    body = f'<div class="wrap">{nav(prefix)}<main id="main" class="doc">{inner}</main>{footer(prefix)}</div>'
     open(f'{OUT}/{fname}', 'w').write(standalone(head(title, desc, SITE+fname, ld, extra).replace('index, follow', robots), body))
 def all_installers_html():
     jump = ' · '.join(f'<a href="#{city_anchor(c)}">{E(c)} ({cities[c]})</a>' for c in sorted(cities))
@@ -1000,7 +1001,7 @@ _dha = dha_lahore.build_page({'site': SITE, 'recs': recs, 'today': TODAY, 'fdate
 simple_page(_dha['fname'], _dha['title'], _dha['desc'], _dha['inner'], _dha['ld'], extra=solar_tools.SOLAR_CSS)
 simple_page('404.html','Page not found | ProChuno','This page doesn’t exist.',
   '<header class="phead"><h1>Page not found</h1><p class="note">The page may have moved. Search all installers from the home page, or pick a city.</p><p><a class="btn" href="/">Go to the home page</a></p></header>', robots='noindex')
-thanks_body = f'<div class="wrap">{nav("")}<main><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
+thanks_body = f'<div class="wrap">{nav("")}<main id="main"><header class="phead"><h1>Thank you for your review</h1><p class="note">We check every review before it appears on the company’s page, usually within a few days.</p><p><a class="btn" href="/">Back to ProChuno</a></p></header></main>{footer("")}</div>'
 open(f'{OUT}/thanks.html', 'w').write(standalone(head('Thank you | ProChuno', 'Thanks for your review.', SITE+'thanks.html', []).replace('index, follow', 'noindex'), thanks_body))
 # IndexNow key file and deployed-commit marker (read by src/indexnow.py after deploy).
 open(f'{OUT}/{indexnow.KEY}.txt', 'w').write(indexnow.KEY)
