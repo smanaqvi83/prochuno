@@ -90,6 +90,7 @@ news, reviews, prices, guides ──────┤
 | `src/*.check.py`, `src/*.check.js`, `src/mcp.check.mjs` | Small runnable checks, one per module; `src/reach.check.py` fails if any sitemap URL can't be reached from `/` by plain links |
 | `src/site.css`, `static/` | Styles; logo, icons, `analytics.js` (GA4 and Clarity IDs) |
 | `docs/lead-desk.md`, `ops/` | Quote desk runbook and lead-sheet template |
+| `scripts/blind-loop.sh` | Blind doer/checker loop for coding agents; rules in `CLAUDE.md`, commands in `scripts/blind-loop.conf` |
 | `.github/workflows/` | Nightly rebuild, IndexNow, weekly report |
 | `.claude/` | Agents and commands: `/daily-news`, `/seo-audit` |
 | `CLAUDE.md`, `AGENTS.md` | Rules for AI agents working in this repo |

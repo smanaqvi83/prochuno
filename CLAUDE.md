@@ -81,3 +81,12 @@ Owner: Syed (info@prochuno.com, WhatsApp +92 325 4967648). Repo: github.com/sman
 ## Agents in this repo
 - `solar-news` — news update (`src/news.html`) and solar price-report upkeep (`src/prices.json`) on a fresh branch, then a PR for Syed to merge; runs every 3 days as a scheduled task. Run with `/daily-news`. Whenever the newest panels or batteries row is over 21 days old it adds fresh dated reports, and says so when it finds none (rows over 60 days old hide and the prices page goes empty).
 - `seo-geo-auditor` — read-only audit of SEO / AEO / GEO health of the built site against [SEO-AEO-GEO-PLAN.md](SEO-AEO-GEO-PLAN.md); reports fixes, changes nothing unless asked. Run with `/seo-audit`.
+
+## Blind doer/checker loop
+Use it for any change with behaviour that can be tested; skip it for tiny edits and for copy or visual design, which need a person's eye.
+- Write a spec file outside the repo: the goal, exact expected behaviour with examples, edge cases, and what must not change. It is the only thing both sides see, so a wrong spec gives wrong work that passes. Leave out ideas on how to build it.
+- Commit your own work first, then run `scripts/blind-loop.sh <name> <spec.md>`. The checker writes hidden checks before the doer starts; the doer gets back only the failures; it stops after 3 rounds.
+- Never pass the doer's report, reasoning or diff to the checker, or the check code to the doer.
+- The result is local branch `blind/<name>`, with one commit per round. Read its diff yourself, squash it, and follow this repo's normal branch and PR rules. Passing the loop is not approval to merge.
+- If it stops without passing, decide whether the work, the checks or the spec is wrong. Do not just raise `ROUNDS`.
+- Setup and test commands are in `scripts/blind-loop.conf`. Self-check: `bash scripts/blind-loop.test.sh`.
