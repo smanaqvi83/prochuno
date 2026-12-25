@@ -3,6 +3,17 @@
   "rows": [
     {
       "item": "panels",
+      "spec": "Indicative retail rates for most mainstream panels, late December 2026 (including Lahore)",
+      "low": 34.0,
+      "high": 44.0,
+      "unit": "per_watt",
+      "date": "2026-12-24",
+      "source": "Pakistan Observer",
+      "url": "https://pakobserver.net/will-solar-panel-prices-increase-in-pakistan-in-2027-government-clarifies-tax-position/",
+      "seller": false
+    },
+    {
+      "item": "panels",
       "spec": "Middle range across 111 public dealer listings (most listings; full stock runs Rs 33–57.5/W, median Rs 40/W)",
       "low": 37.5,
       "high": 47.0,
